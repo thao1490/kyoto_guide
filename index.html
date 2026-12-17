@@ -1,30 +1,23 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-season="winter">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cẩm nang khám phá Kyoto theo bốn mùa dành cho du khách Việt Nam.">
-    <title>ThaHiKyo — Cẩm nang bốn mùa & Góc bình yên tại Kyoto</title>
+    <meta name="description" content="ThaHiKyo — Tha hồ du hí Kyoto: Cẩm nang bốn mùa, góc đẹp ít người biết và lịch trình gọn gàng cho người Việt.">
+    <title>ThaHiKyo — Tha hồ du hí Kyoto</title>
     
-    <!-- Google Fonts: Be Vietnam Pro cho hiển thị tiếng Việt sắc nét, hiện đại -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons (SVG Icons sắc nét, nhẹ) -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Cấu hình bảng màu nền tảng & biến CSS động theo mùa -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] },
                     colors: {
                         seasonBg: 'var(--bg-main)',
                         seasonSurface: 'var(--bg-surface)',
@@ -40,10 +33,7 @@
         }
     </script>
 
-    <!-- =====================================================================
-         1. GOOGLE ANALYTICS 4 (GA4)
-         Dán mã G-XXXXXXXXXX của nhóm vào biến GA4_ID bên dưới
-    ====================================================================== -->
+    <!-- 1. GOOGLE ANALYTICS 4 (GA4) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -58,10 +48,7 @@
         }
     </script>
 
-    <!-- =====================================================================
-         2. MICROSOFT CLARITY (HEATMAP & SESSION RECORDING)
-         Dán Project ID từ clarity.microsoft.com vào biến CLARITY_ID bên dưới
-    ====================================================================== -->
+    <!-- 2. MICROSOFT CLARITY -->
     <script type="text/javascript">
         (function(){
             const CLARITY_ID = 'CLARITY_PROJECT_ID';
@@ -71,8 +58,34 @@
     </script>
 
     <style>
-        /* Biến màu dịu mắt theo từng mùa — mặc định Mùa Lá Đỏ (Autumn) */
         :root,
+        [data-season="winter"] {
+            --bg-main: #F5F8FC;
+            --bg-surface: #FFFFFF;
+            --accent-primary: #3B5978;
+            --accent-hover: #2C445D;
+            --accent-soft: #EAF1F8;
+            --deep-tone: #24384D;
+            --border-soft: #DCE6F0;
+        }
+        [data-season="spring"] {
+            --bg-main: #FDF8F6;
+            --bg-surface: #FFFFFF;
+            --accent-primary: #C97A8A;
+            --accent-hover: #B06272;
+            --accent-soft: #F9ECEF;
+            --deep-tone: #4A6B5D;
+            --border-soft: #EFE0E4;
+        }
+        [data-season="summer"] {
+            --bg-main: #F5F9F8;
+            --bg-surface: #FFFFFF;
+            --accent-primary: #2E6F73;
+            --accent-hover: #225659;
+            --accent-soft: #E6F2F2;
+            --deep-tone: #1F4E51;
+            --border-soft: #D6E6E5;
+        }
         [data-season="autumn"] {
             --bg-main: #FAF6F0;
             --bg-surface: #FFFDF9;
@@ -83,300 +96,302 @@
             --border-soft: #E8DDD2;
         }
 
-        [data-season="winter"] {
-            --bg-main: #F6F9FC;
-            --bg-surface: #FFFFFF;
-            --accent-primary: #3B5978;
-            --accent-hover: #2C445D;
-            --accent-soft: #EAF1F8;
-            --deep-tone: #2C445D;
-            --border-soft: #DCE6F0;
-        }
-
-        [data-season="spring"] {
-            --bg-main: #FDF8F6;
-            --bg-surface: #FFFFFF;
-            --accent-primary: #C97A8A;
-            --accent-hover: #B06272;
-            --accent-soft: #F9ECEF;
-            --deep-tone: #4A6B5D;
-            --border-soft: #EFE0E4;
-        }
-
-        [data-season="summer"] {
-            --bg-main: #F5F9F8;
-            --bg-surface: #FFFFFF;
-            --accent-primary: #2E6F73;
-            --accent-hover: #225659;
-            --accent-soft: #E6F2F2;
-            --deep-tone: #225659;
-            --border-soft: #D6E6E5;
-        }
-
         body {
             background-color: var(--bg-main);
             color: #24292F;
             transition: background-color 0.35s ease, color 0.25s ease;
         }
-
         .glass-nav {
-            background: color-mix(in srgb, var(--bg-main) 88%, white 12%);
+            background: color-mix(in srgb, var(--bg-main) 90%, white 10%);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-color: var(--border-soft);
         }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Cỡ chữ dễ đọc trên điện thoại, máy tính bảng và máy tính */
-        html { font-size: 17px; }
+        /* Cỡ chữ dễ đọc, thoáng mắt trên cả máy tính và điện thoại */
+        html { font-size: 18px; }
         body { font-size: 1rem; line-height: 1.65; }
         p, li { line-height: 1.7; }
-        .text-xs { font-size: .9rem !important; line-height: 1.55 !important; }
-        .text-sm { font-size: 1rem !important; line-height: 1.6 !important; }
-        [class~="text-[10px]"] { font-size: .82rem !important; line-height: 1.45 !important; }
-        [class~="text-[11px]"] { font-size: .86rem !important; line-height: 1.5 !important; }
-        button, input, select, textarea { font: inherit; }
-        button, a { -webkit-tap-highlight-color: transparent; }
-        input, select, textarea { min-height: 46px; }
+        .text-xs { font-size: 0.92rem !important; line-height: 1.55 !important; }
+        .text-sm { font-size: 1.02rem !important; line-height: 1.6 !important; }
+        [class~="text-[10px]"] { font-size: 0.8rem !important; line-height: 1.4 !important; }
+        [class~="text-[11px]"] { font-size: 0.86rem !important; line-height: 1.45 !important; }
         @media (max-width: 640px) {
-            html { font-size: 16px; }
-            main { padding-top: 1rem !important; }
-            header nav { font-size: .95rem; }
-            .season-tab { min-height: 46px; }
+            html { font-size: 16.5px; }
+        }
+
+        /* Canvas hiệu ứng thời tiết/mùa phủ nhẹ trên nền */
+        #season-fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
         }
     </style>
 </head>
 <body class="antialiased pb-20">
+    <!-- Hiệu ứng tuyết / hoa anh đào / lá phong / đom đóm mùa hè -->
+    <canvas id="season-fx-canvas" aria-hidden="true"></canvas>
 
     <!-- =====================================================================
-         1. HEADER & THANH THỜI TIẾT KYOTO
+         1. HEADER GỌN NHẸ (TỐI ƯU MOBILE - KHÔNG TRÀN MÀN HÌNH)
     ====================================================================== -->
     <header class="sticky top-0 z-40 glass-nav border-b transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div 
-                    class="w-11 h-11 rounded-2xl border border-dashed flex flex-col items-center justify-center text-center px-1 select-none shrink-0"
-                    style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);"
-                >
-                    <span class="text-sm font-bold tracking-tight">THK</span>
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+            <!-- Logo & Tên -->
+            <a href="#" class="flex items-center gap-2 shrink-0">
+                <div class="w-9 h-9 rounded-xl border border-dashed flex items-center justify-center font-bold text-xs"
+                     style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);">
+                    THK
                 </div>
+                <div class="leading-tight">
+                    <span class="font-bold text-base sm:text-lg tracking-tight text-inkMain block">ThaHiKyo</span>
+                    <span class="hidden sm:block text-[11px] text-inkMuted">Tha hồ du hí Kyoto</span>
+                </div>
+            </a>
 
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-bold text-xl tracking-tight text-inkMain">ThaHiKyo</span>
-                    </div>
-                    <p class="text-xs text-inkMuted">Cẩm nang Kyoto dành cho người Việt</p>
-                </div>
-            </div>
-
-            <!-- Widget Thời tiết Kyoto Real-time (Open-Meteo API) -->
-            <div class="flex items-center gap-3 px-3.5 py-2 rounded-2xl border shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                <div id="weather-icon" style="color: var(--accent-primary);">
-                    <i data-lucide="sun-medium" class="w-5 h-5 animate-pulse"></i>
-                </div>
-                <div class="text-xs">
-                    <div class="flex items-center gap-1.5 font-semibold text-inkMain">
-                        <span>Kyoto: <span id="kyoto-temp" class="text-sm" style="color: var(--accent-primary);">--°C</span></span>
-                        <span class="text-slate-300">|</span>
-                        <span id="kyoto-desc" class="text-inkMuted font-normal">Đang tải...</span>
-                    </div>
-                    <div class="flex items-center gap-1 text-[10px] text-inkMuted mt-0.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block"></span>
-                        <span>Thời tiết hiện tại tại Kyoto</span>
-                    </div>
-                </div>
-            </div>
-
+            <!-- Điều hướng nhanh trên desktop -->
             <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-inkMuted" aria-label="Điều hướng chính">
+                <a class="hover:text-inkMain" href="#now-in-kyoto">Đi ngay lúc này</a>
+                <a class="hover:text-inkMain" href="#hidden-gems">Góc ít người biết</a>
                 <a class="hover:text-inkMain" href="#seasons-section">Bốn mùa</a>
-                <a class="hover:text-inkMain" href="#monthly-highlights">Theo tháng</a>
-                <a class="hover:text-inkMain" href="#hidden-gems">Góc đẹp ít người biết</a>
-                <a class="hover:text-inkMain" href="#forecast-map-section">Bản đồ khu vực</a>
+                <a class="hover:text-inkMain" href="#forecast-map-section">Bản đồ &amp; Lộ trình</a>
                 <a class="hover:text-inkMain" href="#community-section">Cộng đồng</a>
             </nav>
+
+            <!-- Widget Thời tiết gọn 1 dòng bên phải (không rớt dòng trên mobile) -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border shrink-0 text-xs"
+                 style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                <span id="weather-icon" style="color: var(--accent-primary);">
+                    <i data-lucide="sun-medium" class="w-4 h-4"></i>
+                </span>
+                <span class="font-bold text-inkMain" id="kyoto-temp">--°C</span>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <span class="hidden sm:inline text-inkMuted" id="kyoto-desc">Kyoto</span>
+            </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-12">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-7 space-y-10 relative z-10">
 
         <!-- =====================================================================
-             2. HERO SECTION & FORM NHẬN CẨM NANG (GOOGLE FORM)
+             2. HERO CÓ ẢNH NỀN KYOTO + THANH TÌM KIẾM TOÀN TRANG
         ====================================================================== -->
-        <section 
-            class="relative overflow-hidden rounded-3xl text-white p-6 sm:p-8 lg:p-10 shadow-sm transition-colors duration-300"
-            style="background: linear-gradient(135deg, var(--deep-tone) 0%, var(--accent-primary) 100%);"
-        >
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                <!-- Cột trái -->
+        <section id="hero-section"
+                 class="relative overflow-hidden rounded-3xl text-white p-5 sm:p-8 lg:p-10 shadow-sm transition-all duration-500 bg-cover bg-center"
+                 style="background-image: linear-gradient(135deg, rgba(36,56,77,0.88) 0%, rgba(59,89,120,0.72) 100%), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80');">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div class="lg:col-span-7 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-medium backdrop-blur-xs">
-                        <i data-lucide="leaf" class="w-3.5 h-3.5 text-amber-200"></i>
-                        <span>CẨM NANG KYOTO THEO MÙA</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-xs">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-200"></i>
+                        <span>ThaHiKyo · Tha hồ du hí Kyoto</span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-                        Khám phá Kyoto theo mùa <span class="text-amber-200">theo cách riêng của bạn.</span>
+                        Đi Kyoto đúng mùa, <span class="text-amber-200">né đông &amp; chạm góc bình yên.</span>
                     </h1>
-                    <p class="text-sm sm:text-base text-white/90 leading-relaxed">
-                        ThaHiKyo là cẩm nang du lịch Kyoto dành cho người Việt: khám phá bốn mùa, tìm hiểu điểm đến theo từng tháng và lưu lại những góc chụp ít được biết đến.
+                    <p class="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
+                        Tổng hợp gợi ý từ cộng đồng địa phương tại Kyoto dành riêng cho người Việt: điểm đang đẹp ngay lúc này, lộ trình tiện đi và cập nhật thực tế.
                     </p>
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-white/90">
-                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-200"></i> Gợi ý theo mùa và từng tháng</span>
-                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-200"></i> Góc đẹp ít người biết &amp; thông tin di chuyển</span>
+
+                    <!-- THANH TÌM KIẾM TOÀN TRANG (ĐƯA LÊN NGAY ĐẦU) -->
+                    <div class="pt-1 max-w-lg">
+                        <label for="global-search-input" class="sr-only">Tìm địa điểm, hoa, mùa hoặc khu vực tại Kyoto</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text"
+                                   id="global-search-input"
+                                   oninput="runGlobalSearch()"
+                                   placeholder="Tìm nhanh: hoa trà, Enko-ji, Arashiyama, tuyết..."
+                                   class="w-full pl-10 pr-9 py-3 text-sm rounded-2xl bg-white text-inkMain shadow-md focus:outline-none focus:ring-2 focus:ring-amber-300">
+                            <button type="button"
+                                    id="global-search-clear"
+                                    onclick="clearGlobalSearch()"
+                                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-inkMain px-1.5 py-0.5 cursor-pointer">
+                                ✕
+                            </button>
+                        </div>
+                        <div id="global-search-results" class="hidden mt-2 bg-white text-inkMain rounded-2xl shadow-lg border p-3 space-y-2 max-h-64 overflow-y-auto" style="border-color: var(--border-soft);"></div>
                     </div>
                 </div>
 
-                <!-- Cột phải: Đăng ký nhận Cẩm nang qua Google Form -->
-                <div class="lg:col-span-5 rounded-2xl p-5 sm:p-6 shadow-md text-inkMain" style="background-color: var(--bg-surface);">
-                    <div class="flex items-start gap-3 mb-3">
-                        <div class="p-2.5 rounded-xl shrink-0" style="background-color: var(--accent-soft); color: var(--accent-primary);">
-                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                <!-- Cột phải: Nhận cẩm nang gọn gàng -->
+                <div class="lg:col-span-5 rounded-2xl p-5 shadow-md text-inkMain" style="background-color: rgba(255,255,255,0.96);">
+                    <div class="flex items-start gap-2.5 mb-2.5">
+                        <div class="p-2 rounded-xl shrink-0" style="background-color: var(--accent-soft); color: var(--accent-primary);">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">CẨM NANG DU LỊCH</span>
-                            <h2 class="font-bold text-base sm:text-lg leading-snug text-inkMain">
-                                Cẩm nang khám phá Kyoto
-                            </h2>
+                            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Chia sẻ cùng cộng đồng</span>
+                            <h2 class="font-bold text-base leading-snug text-inkMain">Cẩm nang đi Kyoto gọn nhẹ</h2>
                         </div>
                     </div>
-                    <p class="text-xs text-inkMuted mb-4 leading-relaxed">
-                        Nhận cẩm nang miễn phí với gợi ý điểm đến theo mùa, góc chụp đẹp và mẹo di chuyển tại Kyoto.
-                    </p>
-
-                    <form id="lead-magnet-form" class="space-y-3" novalidate>
-                        <div>
-                            <label for="user-email" class="sr-only">Địa chỉ Email của bạn</label>
-                            <input 
-                                type="email" 
-                                id="user-email" 
-                                required
-                                placeholder="Nhập email của bạn (vd: linh.kyoto@gmail.com)" 
-                                class="w-full px-4 py-3 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 transition"
-                                style="--tw-ring-color: var(--accent-primary);"
-                            >
-                            <p id="email-error" class="text-xs text-rose-600 mt-1 hidden">Vui lòng nhập một địa chỉ email hợp lệ.</p>
-                        </div>
-                        <button 
-                            type="submit" 
-                            class="w-full py-3 px-4 text-white font-semibold text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
-                            style="background-color: var(--accent-primary);"
-                            onmouseover="this.style.backgroundColor='var(--accent-hover)'"
-                            onmouseout="this.style.backgroundColor='var(--accent-primary)'"
-                        >
-                            <span>Nhận cẩm nang miễn phí</span>
+                    <p class="text-xs text-inkMuted mb-2.5">Gợi ý lộ trình, khung giờ ít đông và lưu ý di chuyển. Phần phí 500円 chỉ góp một phần nhỏ duy trì và cập nhật tài liệu cho nhóm.</p>
+                    <form id="lead-magnet-form" class="space-y-2.5" novalidate>
+                        <input type="email" id="user-email" required placeholder="Email của bạn (vd: linh@gmail.com)"
+                               class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2"
+                               style="--tw-ring-color: var(--accent-primary);">
+                        <p id="email-error" class="text-xs text-rose-600 hidden">Vui lòng nhập email hợp lệ.</p>
+                        <button type="submit"
+                                class="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                                style="background-color: var(--accent-primary);">
+                            <span>Nhận thông tin cẩm nang</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </form>
-
-                    <div id="lead-magnet-success" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1.5">
-                        <p class="font-semibold flex items-center gap-1.5">
-                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                            <span>Đã ghi nhận đăng ký của bạn!</span>
-                        </p>
-                        <p class="text-emerald-800 leading-relaxed">
-                            Cảm ơn bạn đã quan tâm. Nhấn vào nút bên dưới để hoàn tất biểu mẫu nhận bản PDF cẩm nang Kyoto nhé.
-                        </p>
-                        <a 
-                            id="google-form-direct-link"
-                            href="https://docs.google.com/forms" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 font-semibold underline text-emerald-800 pt-0.5"
-                        >
-                            <span>Mở biểu mẫu đăng ký (Google Form)</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </a>
+                    <div id="lead-magnet-success" class="hidden mt-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                        Đã ghi nhận! <a id="google-form-direct-link" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Mở Google Form nhận PDF &rarr;</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================================
-             3. TIÊU ĐIỂM MÙA & BỘ CHUYỂN ĐỔI 4 MÙA
+             3. ĐANG ĐẸP & ÍT NGƯỜI BIẾT NGAY LÚC NÀY (ĐẨY LÊN ĐẦU CHO CATCHY)
         ====================================================================== -->
-        <section id="seasons-section" class="space-y-6">
-            <div 
-                id="season-spotlight-banner"
-                class="rounded-3xl border p-5 sm:p-7 shadow-2xs transition-colors duration-300"
-                style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-            >
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="space-y-2">
-                        <div 
-                            id="spotlight-pill"
-                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold"
-                            style="background-color: var(--accent-soft); color: var(--accent-primary);"
-                        >
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            <span id="spotlight-label">MÙA ĐÔNG (THÁNG 12 — THÁNG 2)</span>
-                        </div>
-                        <h2 id="spotlight-title" class="text-xl sm:text-2xl font-bold text-inkMain">
-                            Không khí se lạnh, hoa trà &amp; khoảnh khắc tuyết nhẹ
-                        </h2>
-                        <p id="spotlight-desc" class="text-sm text-inkMuted max-w-2xl leading-relaxed">
-                            Mùa đông ở Kyoto yên ắng và nhẹ nhàng hơn nhiều so với mùa lá đỏ hay hoa anh đào, nổi bật với sắc hoa trà và cơ hội gặp tuyết ở vùng núi phía Bắc.
-                        </p>
-                    </div>
-                    <div class="shrink-0 rounded-2xl p-4 text-center min-w-[185px] border" style="background-color: var(--accent-soft); border-color: var(--border-soft);">
-                        <span class="text-xs text-inkMuted block">Nhịp khách mùa này</span>
-                        <span id="spotlight-crowd-summary" class="text-base font-bold mt-0.5 block" style="color: var(--deep-tone);">Nhìn chung nhẹ nhàng</span>
-                        <span id="spotlight-crowd-sub" class="text-[11px] text-inkMuted block mt-0.5">Đông hơn vào cuối tuần &amp; dịp lễ</span>
-                    </div>
+        <section id="now-in-kyoto" class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Gợi ý nổi bật · Tháng 12/2026</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Đang đẹp &amp; ít người biết ngay lúc này</h2>
                 </div>
             </div>
 
-            <!-- Thanh chuyển đổi 4 Mùa -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                    <div>
+                        <div class="h-40 overflow-hidden bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=700&q=80" alt="Hoa trà Tsubaki mùa đông tại Kyoto" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-700 text-white">Ít người biết</span>
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <h3 class="font-bold text-base text-inkMain">Mùa hoa trà (Tsubaki)</h3>
+                            <p class="text-xs text-inkMuted leading-relaxed">Đầu mùa nở rộ ở các chùa phía Bắc và Sakyo-ku. Rất yên tĩnh, hợp đi buổi sáng trời quang.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <a href="https://tsubaki-fan.com/camellia-trip-list/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Xem danh sách địa điểm hoa trà &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                    <div>
+                        <div class="h-40 overflow-hidden bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=700&q=80" alt="Đền Kifune mùa đông" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-700 text-white">Hot mùa đông</span>
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <h3 class="font-bold text-base text-inkMain">Đền Kifune (Bắc Kyoto)</h3>
+                            <p class="text-xs text-inkMuted leading-relaxed">Lạnh hơn trung tâm 2–4°C, đèn lồng đỏ dọc bậc đá cực đẹp nếu gặp hôm có tuyết nhẹ.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Kifune+Shrine+Kyoto" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps chỉ đường &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                    <div>
+                        <div class="h-40 overflow-hidden bg-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80" alt="Chùa Tenju-an yên tĩnh gần Nanzen-ji" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-700 text-white">Dễ đi · Ít đông</span>
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <h3 class="font-bold text-base text-inkMain">Chùa Tenju-an (khu Nanzen-ji)</h3>
+                            <p class="text-xs text-inkMuted leading-relaxed">Nằm sát ga tàu điện ngầm Keage, đi bộ chỉ 7 phút. Vườn rêu và hồ cá koi yên tĩnh hơn nhiều so với khu trung tâm.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Tenju-an+Temple+Kyoto" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps chỉ đường &rarr;</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Thanh tình hình hoa & cảnh sắc (nhóm tự chỉnh nhanh 1 lần/tuần) -->
+            <div class="rounded-2xl border p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                        <span>Tình hình hoa &amp; lá tuần này</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-inkMuted">Thanh trạng thái để nhóm cập nhật nhanh tiến độ hoa nở / tuyết nhẹ mỗi tuần.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs shrink-0">
+                    <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <span class="block text-inkMuted">Hoa trà (Tsubaki)</span>
+                        <span class="font-bold text-emerald-700">● Đang nở rải rác</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <span class="block text-inkMuted">Lá đỏ muộn (Momiji)</span>
+                        <span class="font-bold text-amber-700">● Cuối mùa</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <span class="block text-inkMuted">Tuyết vùng núi Bắc</span>
+                        <span class="font-bold text-sky-700">● Chưa dày, dễ đi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. KHÁM PHÁ BỐN MÙA (THỨ TỰ XUÂN-HẠ-THU-ĐÔNG + MÔ TẢ Ở DƯỚI TAB)
+        ====================================================================== -->
+        <section id="seasons-section" class="space-y-4">
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-base sm:text-lg font-bold text-inkMain">Khám phá Kyoto qua bốn mùa</h3>
-                    <span class="text-xs text-inkMuted">Chọn mùa để xem cảm hứng và các điểm đến gợi ý</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá Kyoto qua bốn mùa</h2>
+                    
                 </div>
 
+                <!-- Tab ngắn gọn đúng thứ tự Xuân -> Hạ -> Thu -> Đông -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
-                    <button onclick="switchSeason('autumn')" id="tab-autumn" class="season-tab flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                        <span>🍁 Mùa Thu · Lá Đỏ</span>
-                    </button>
-                    <button onclick="switchSeason('winter')" id="tab-winter" class="season-tab flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
-                        <span>❄️ Mùa Đông · Tuyết &amp; Hoa Trà</span>
-                    </button>
-                    <button onclick="switchSeason('spring')" id="tab-spring" class="season-tab flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
-                        <span>🌸 Mùa Xuân · Sakura</span>
-                    </button>
-                    <button onclick="switchSeason('summer')" id="tab-summer" class="season-tab flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
-                        <span>🌿 Mùa Hè · Tú Cầu &amp; Lễ Hội</span>
-                    </button>
+                    <button onclick="switchSeason('spring')" id="tab-spring" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">🌸 Mùa Xuân</button>
+                    <button onclick="switchSeason('summer')" id="tab-summer" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">🌿 Mùa Hè</button>
+                    <button onclick="switchSeason('autumn')" id="tab-autumn" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">🍁 Mùa Thu</button>
+                    <button onclick="switchSeason('winter')" id="tab-winter" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">❄️ Mùa Đông</button>
                 </div>
             </div>
 
-            <!-- Vùng hiển thị thông tin chi tiết của mùa đang chọn -->
-            <div id="season-overview-banner" class="p-4 sm:p-5 rounded-3xl border transition-colors duration-300" style="background-color: var(--accent-soft); border-color: var(--border-soft);">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-2xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+            <!-- PHẦN MIÊU TẢ MÙA ĐÃ ĐƯỢC CHUYỂN XUỐNG DƯỚI Ô CHỌN -->
+            <div id="season-spotlight-banner" class="rounded-3xl border p-5 sm:p-6 shadow-2xs space-y-5 transition-colors duration-300" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--accent-soft); color: var(--accent-primary);">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            <span id="spotlight-label"></span>
+                        </div>
+                        <h3 id="spotlight-title" class="text-lg sm:text-xl font-bold text-inkMain"></h3>
+                        <p id="spotlight-desc" class="text-xs sm:text-sm text-inkMuted max-w-2xl leading-relaxed"></p>
+                    </div>
+                    <div class="shrink-0 rounded-2xl p-3.5 text-center min-w-[175px] border" style="background-color: var(--accent-soft); border-color: var(--border-soft);">
+                        <span class="text-[11px] text-inkMuted block">Nhịp khách mùa này</span>
+                        <span id="spotlight-crowd-summary" class="text-sm font-bold mt-0.5 block" style="color: var(--deep-tone);"></span>
+                        <span id="spotlight-crowd-sub" class="text-[11px] text-inkMuted block mt-0.5"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+                    <div class="p-4 rounded-2xl border space-y-1" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
                             <i data-lucide="flower-2" class="w-4 h-4"></i>
-                            <span>Hoa &amp; Sự kiện nổi bật</span>
+                            <span>Hoa &amp; Sự kiện</span>
                         </div>
                         <p id="season-flowers-tag" class="text-xs sm:text-sm text-inkMain leading-relaxed"></p>
                     </div>
-
-                    <div class="p-4 rounded-2xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                    <div class="p-4 rounded-2xl border space-y-1" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
                             <i data-lucide="shirt" class="w-4 h-4"></i>
                             <span>Thời tiết &amp; Trang phục</span>
                         </div>
                         <p id="season-weather-outfit" class="text-xs sm:text-sm text-inkMain leading-relaxed"></p>
                     </div>
-
-                    <div class="p-4 rounded-2xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                    <div class="p-4 rounded-2xl border space-y-1" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
                             <i data-lucide="compass" class="w-4 h-4"></i>
-                            <span>Kinh nghiệm &amp; Nhịp khách</span>
+                            <span>Mẹo né đông</span>
                         </div>
                         <p id="season-forecast-note" class="text-xs sm:text-sm text-inkMain leading-relaxed"></p>
                     </div>
@@ -385,657 +400,189 @@
         </section>
 
         <!-- =====================================================================
-             4. ĐIỂM NHẤN THEO THÁNG
-        ====================================================================== -->
-        <section id="monthly-highlights" class="rounded-3xl border p-5 sm:p-7 lg:p-8 space-y-5" style="background:var(--bg-surface);border-color:var(--border-soft)">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-wider" style="color:var(--accent-primary)">Kyoto qua từng tháng</p>
-                    <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Điểm nhấn theo tháng</h2>
-                    <p class="text-sm text-inkMuted mt-1">Lịch gợi ý để bắt đầu lên kế hoạch. Thời điểm hoa nở và sự kiện có thể thay đổi theo thời tiết từng năm.</p>
-                </div>
-                <span id="month-current-label" class="text-xs font-semibold px-3 py-2 rounded-xl" style="background:var(--accent-soft);color:var(--deep-tone)">Tháng hiện tại</span>
-            </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <article class="rounded-2xl p-4" style="background:var(--accent-soft)">
-                    <span class="text-2xl">🌸</span>
-                    <h3 class="font-bold text-sm mt-2">Tháng 3–4</h3>
-                    <p class="text-xs text-inkMuted mt-1">Hoa xuân, dạo bộ ven sông và các khu vườn truyền thống.</p>
-                </article>
-                <article class="rounded-2xl p-4" style="background:var(--accent-soft)">
-                    <span class="text-2xl">🌿</span>
-                    <h3 class="font-bold text-sm mt-2">Tháng 5–6</h3>
-                    <p class="text-xs text-inkMuted mt-1">Đầu hè, hoa tú cầu và những khoảng xanh mát.</p>
-                </article>
-                <article class="rounded-2xl p-4" style="background:var(--accent-soft)">
-                    <span class="text-2xl">🎐</span>
-                    <h3 class="font-bold text-sm mt-2">Tháng 7–8</h3>
-                    <p class="text-xs text-inkMuted mt-1">Lễ hội mùa hè; lưu ý nắng nóng và lịch sự kiện.</p>
-                </article>
-                <article class="rounded-2xl p-4" style="background:var(--accent-soft)">
-                    <span class="text-2xl">🍁</span>
-                    <h3 class="font-bold text-sm mt-2">Tháng 11–12</h3>
-                    <p class="text-xs text-inkMuted mt-1">Sắc thu chuyển đông, lá đỏ và hoa trà tùy khu vực.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- =====================================================================
              5. GÓC ĐẸP ÍT NGƯỜI BIẾT & ĐIỂM ĐẾN TIÊU BIỂU
         ====================================================================== -->
         <div id="hidden-gems" class="space-y-3">
-            <div class="flex flex-wrap items-end justify-between gap-2">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent-primary)">Đi chậm, khám phá sâu</p>
-                    <h3 class="text-lg font-bold text-inkMain">Góc đẹp ít người biết &amp; điểm chụp ảnh</h3>
-                </div>
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Đi chậm, khám phá sâu</p>
+                <h2 class="text-xl font-bold text-inkMain">Góc đẹp ít người biết &amp; điểm chụp ảnh</h2>
             </div>
-            <div id="hidden-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div id="hidden-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
 
         <div id="popular-spots" class="space-y-3">
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--accent-primary)">Điểm đến tiêu biểu</p>
-                <h3 class="text-lg font-bold text-inkMain">Những nơi Kyoto được yêu thích</h3>
+                <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Điểm đến tiêu biểu</p>
+                <h2 class="text-xl font-bold text-inkMain">Những nơi Kyoto được yêu thích</h2>
             </div>
-            <div id="popular-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div id="popular-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
 
         <!-- =====================================================================
-             6. KHÁM PHÁ KYOTO THEO KHU VỰC (GOOGLE MAPS + MÔ TẢ CHI TIẾT TỪNG VÙNG)
+             6. BẢN ĐỒ KHU VỰC + LỘ TRÌNH GỢI Ý (ROUTE) TIỆN ĐI
         ====================================================================== -->
-        <section id="forecast-map-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-6 transition-colors duration-300" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-4" style="border-color: var(--border-soft);">
-                <div class="space-y-1.5">
-                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">
-                        <i data-lucide="map" class="w-4 h-4"></i>
-                        <span>KHÁM PHÁ KYOTO THEO KHU VỰC</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-inkMain">
-                        Bản đồ &amp; Đặc trưng từng vùng Kyoto
-                    </h2>
-                    <p class="text-xs sm:text-sm text-inkMuted max-w-2xl">
-                        Chọn từng khu vực bên dưới để xem bản đồ Google Maps tương ứng, đặc điểm cảnh quan, tuyến đi lại và gợi ý điểm dừng chân.
-                    </p>
+        <section id="forecast-map-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                    <span>Bản đồ &amp; Tuyến đi gợi ý</span>
                 </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Chọn khu vực để xem bản đồ &amp; lộ trình tiện nhất</h2>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <!-- Cột trái: Google Maps nhúng trực tiếp + Nút chọn 4 cụm khu vực -->
-                <div class="lg:col-span-7 rounded-2xl border p-4 sm:p-5 flex flex-col justify-between space-y-4" style="background-color: var(--accent-soft); border-color: var(--border-soft);">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="lg:col-span-7 rounded-2xl border p-4 flex flex-col justify-between space-y-3" style="background-color: var(--accent-soft); border-color: var(--border-soft);">
                     <div class="flex items-center justify-between text-xs text-inkMuted">
                         <span class="font-semibold text-inkMain flex items-center gap-1.5">
                             <i data-lucide="map-pin" class="w-4 h-4" style="color: var(--accent-primary);"></i>
-                            <span id="gmap-zone-title">Google Maps: Đông Kyoto (Higashiyama)</span>
+                            <span id="gmap-zone-title"></span>
                         </span>
-                        <a id="gmap-external-link" class="underline font-medium hover:text-inkMain" href="https://www.google.com/maps/search/?api=1&query=Higashiyama+Kyoto" target="_blank" rel="noopener noreferrer" onclick="trackCustomEvent('zone_gmap_external_open')">
-                            Mở trên Google Maps &rarr;
-                        </a>
+                        <a id="gmap-external-link" class="underline font-medium hover:text-inkMain" href="#" target="_blank" rel="noopener noreferrer">Mở Google Maps &rarr;</a>
                     </div>
-
-                    <div class="w-full rounded-2xl overflow-hidden border bg-white shadow-2xs" style="border-color: var(--border-soft);">
-                        <iframe 
-                            id="kyoto-google-map"
-                            title="Bản đồ Google Maps khu vực Kyoto" 
-                            src="https://maps.google.com/maps?q=Higashiyama%20Kyoto&t=&z=13&ie=UTF8&iwloc=&output=embed" 
-                            class="w-full" 
-                            style="height: 390px; border: 0;" 
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                        ></iframe>
+                    <div class="w-full rounded-2xl overflow-hidden border bg-white" style="border-color: var(--border-soft);">
+                        <iframe id="kyoto-google-map" title="Bản đồ khu vực Kyoto" src="" class="w-full" style="height: 360px; border: 0;" loading="lazy"></iframe>
                     </div>
-                    
-                    <div class="space-y-2">
-                        <span class="text-xs font-semibold text-inkMain block">Chọn nhanh khu vực muốn xem:</span>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button type="button" onclick="selectZone('higashiyama')" id="pin-higashiyama" class="zone-pin px-3 py-2.5 rounded-xl text-xs font-semibold border bg-white text-left transition cursor-pointer">
-                                <span class="block text-[10px] text-inkMuted">Phía Đông</span>
-                                <span>Higashiyama</span>
-                            </button>
-                            <button type="button" onclick="selectZone('arashiyama')" id="pin-arashiyama" class="zone-pin px-3 py-2.5 rounded-xl text-xs font-semibold border bg-white text-left transition cursor-pointer">
-                                <span class="block text-[10px] text-inkMuted">Phía Tây</span>
-                                <span>Arashiyama</span>
-                            </button>
-                            <button type="button" onclick="selectZone('north')" id="pin-north" class="zone-pin px-3 py-2.5 rounded-xl text-xs font-semibold border bg-white text-left transition cursor-pointer">
-                                <span class="block text-[10px] text-inkMuted">Phía Bắc</span>
-                                <span>Kibune &amp; Ohara</span>
-                            </button>
-                            <button type="button" onclick="selectZone('south')" id="pin-south" class="zone-pin px-3 py-2.5 rounded-xl text-xs font-semibold border bg-white text-left transition cursor-pointer">
-                                <span class="block text-[10px] text-inkMuted">Phía Nam</span>
-                                <span>Fushimi &amp; Uji</span>
-                            </button>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectZone('higashiyama')" id="pin-higashiyama" class="zone-pin px-3 py-2 rounded-xl text-xs font-semibold border bg-white text-left cursor-pointer">
+                            <span class="block text-[10px] text-inkMuted">Phía Đông</span>Higashiyama
+                        </button>
+                        <button type="button" onclick="selectZone('arashiyama')" id="pin-arashiyama" class="zone-pin px-3 py-2 rounded-xl text-xs font-semibold border bg-white text-left cursor-pointer">
+                            <span class="block text-[10px] text-inkMuted">Phía Tây</span>Arashiyama
+                        </button>
+                        <button type="button" onclick="selectZone('north')" id="pin-north" class="zone-pin px-3 py-2 rounded-xl text-xs font-semibold border bg-white text-left cursor-pointer">
+                            <span class="block text-[10px] text-inkMuted">Phía Bắc</span>Kibune &amp; Ohara
+                        </button>
+                        <button type="button" onclick="selectZone('south')" id="pin-south" class="zone-pin px-3 py-2 rounded-xl text-xs font-semibold border bg-white text-left cursor-pointer">
+                            <span class="block text-[10px] text-inkMuted">Phía Nam</span>Fushimi &amp; Uji
+                        </button>
                     </div>
                 </div>
 
-                <!-- Cột phải: Thẻ mô tả chi tiết từng khu vực -->
-                <div id="zone-detail-card" class="lg:col-span-5 rounded-2xl border p-5 sm:p-6 flex flex-col justify-between space-y-4" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                    <!-- Render động qua JS -->
-                </div>
+                <!-- Thẻ chi tiết khu vực + Lộ trình A -> B -> C -->
+                <div id="zone-detail-card" class="lg:col-span-5 rounded-2xl border p-5 flex flex-col justify-between space-y-4" style="background-color: var(--bg-main); border-color: var(--border-soft);"></div>
             </div>
         </section>
 
         <!-- =====================================================================
-             7. GÓC ĐÓNG GÓP CỘNG ĐỒNG (GOOGLE FORM + CHIA SẺ NHANH)
+             7. CỘNG ĐỒNG CHIA SẺ (CARD NEXT/PREV + CHIA SẺ NHANH)
         ====================================================================== -->
-        <section id="community-section" class="rounded-3xl border p-5 sm:p-7 lg:p-8 shadow-2xs space-y-6 transition-colors duration-300" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-5" style="border-color: var(--border-soft);">
+        <section id="community-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4" style="border-color: var(--border-soft);">
                 <div>
                     <div class="inline-flex items-center gap-1.5 text-xs font-semibold mb-1" style="color: var(--accent-primary);">
                         <i data-lucide="users" class="w-4 h-4"></i>
-                        <span>GÓC CHIA SẺ CỘNG ĐỒNG VIỆT TẠI KYOTO</span>
+                        <span>Cộng đồng Việt tại Kyoto</span>
                     </div>
                     <h2 class="text-xl font-bold text-inkMain">Ghi nhận thực tế từ người đi trước</h2>
-                    <p class="text-xs sm:text-sm text-inkMuted mt-1">
-                        Khi đi qua điểm nào tại Kyoto, bạn có thể gửi lại ghi chú nhanh về tình hình hoa, thời tiết hoặc độ đông đúc cho người đi sau.
-                    </p>
+                    <p class="text-xs text-inkMuted mt-1">Gửi nhanh trực tiếp trên trang hoặc gắn thẻ <b>#ThaHiKyo</b> trên mạng xã hội — không bắt buộc điền Google Form.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 shrink-0">
-                    <button 
-                        onclick="toggleUgcForm()" 
-                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-2xs transition cursor-pointer"
-                        style="background-color: var(--accent-primary);"
-                        onmouseover="this.style.backgroundColor='var(--accent-hover)'"
-                        onmouseout="this.style.backgroundColor='var(--accent-primary)'"
-                    >
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span>Chia sẻ nhanh</span>
+                    <button onclick="toggleUgcForm()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold cursor-pointer" style="background-color: var(--accent-primary);">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Chia sẻ nhanh
                     </button>
-                    <a 
-                        id="community-google-form-btn"
-                        href="https://docs.google.com/forms" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        onclick="trackCustomEvent('ugc_google_form_click', {source: 'community_header'})"
-                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition"
-                        style="border-color: var(--accent-primary); color: var(--deep-tone); background-color: var(--accent-soft);"
-                    >
-                        <span>Gửi qua Google Form</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <a id="community-google-form-btn" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold"
+                       style="border-color: var(--accent-primary); color: var(--deep-tone); background-color: var(--accent-soft);">
+                        Gửi kèm ảnh (tùy chọn) <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
             </div>
 
-            <!-- Form đóng góp nhanh ngay trên trang -->
-            <div id="ugc-form-container" class="hidden p-5 rounded-2xl border space-y-4" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                <div class="flex items-center justify-between">
-                    <span class="text-sm font-semibold text-inkMain">Gửi cập nhật nhanh tại điểm đến</span>
-                    <button onclick="toggleUgcForm()" class="text-inkMuted hover:text-inkMain cursor-pointer" aria-label="Đóng biểu mẫu"><i data-lucide="x" class="w-4 h-4"></i></button>
-                </div>
+            <div id="ugc-form-container" class="hidden p-4 rounded-2xl border space-y-3" style="background-color: var(--bg-main); border-color: var(--border-soft);">
                 <form id="ugc-quick-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-inkMuted mb-1">Địa điểm tại Kyoto</label>
-                        <input type="text" id="ugc-location" required placeholder="Vd: Chùa Enko-ji, Arashiyama..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-inkMuted mb-1">Cảm nhận thực tế</label>
-                        <select id="ugc-status" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                            <option value="Khá vắng, dễ chụp ảnh">🟢 Khá vắng, dễ chụp ảnh</option>
-                            <option value="Màu lá / hoa đang đẹp">🍁 Màu lá / hoa đang đẹp</option>
-                            <option value="Bắt đầu đông, nên đi sớm">🟡 Bắt đầu đông, nên đi sớm</option>
-                            <option value="Rất đông khách tham quan">🔴 Rất đông khách tham quan</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-inkMuted mb-1">Tên hoặc biệt danh</label>
-                        <div class="flex gap-2">
-                            <input type="text" id="ugc-author" placeholder="Vd: Huy (Kyoto)" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                            <button type="submit" class="px-4 py-2 text-white text-sm font-semibold rounded-xl shrink-0 cursor-pointer" style="background-color: var(--deep-tone);">
-                                Đăng
-                            </button>
-                        </div>
+                    <input type="text" id="ugc-location" required placeholder="Địa điểm (vd: Enko-ji...)" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
+                    <select id="ugc-status" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
+                        <option value="Khá vắng, dễ chụp ảnh">🟢 Khá vắng, dễ chụp ảnh</option>
+                        <option value="Màu lá / hoa đang đẹp">🍁 Màu lá / hoa đang đẹp</option>
+                        <option value="Bắt đầu đông, nên đi sớm">🟡 Bắt đầu đông, nên đi sớm</option>
+                        <option value="Rất đông khách tham quan">🔴 Rất đông khách tham quan</option>
+                    </select>
+                    <div class="flex gap-2">
+                        <input type="text" id="ugc-author" placeholder="Tên bạn" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
+                        <button type="submit" class="px-4 py-2 text-white text-sm font-semibold rounded-xl cursor-pointer shrink-0" style="background-color: var(--deep-tone);">Đăng</button>
                     </div>
                 </form>
-                <div class="text-xs text-inkMuted flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span>Muốn gửi kèm ảnh chụp thực tế? Bạn có thể điền qua Google Form của nhóm.</span>
-                    <a id="ugc-google-form-inline" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" onclick="trackCustomEvent('ugc_google_form_click', {source: 'inline_form'})" class="underline font-medium" style="color: var(--accent-primary);">
-                        Mở Google Form đính kèm ảnh &rarr;
-                    </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="ugc-filter-chips">
+                    <button type="button" onclick="setUgcFilter('all')" data-ugc-filter="all" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Tất cả</button>
+                    <button type="button" onclick="setUgcFilter('vắng')" data-ugc-filter="vắng" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">🟢 Khá vắng</button>
+                    <button type="button" onclick="setUgcFilter('đẹp')" data-ugc-filter="đẹp" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">🍁 Cảnh đẹp</button>
+                    <button type="button" onclick="setUgcFilter('đông')" data-ugc-filter="đông" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">🟡 Lưu ý đông</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="ugc-page-indicator" class="text-xs text-inkMuted"></span>
+                    <button type="button" id="ugc-prev-btn" onclick="slideUgcCards(-1)" class="px-3 py-1.5 rounded-xl border text-xs font-semibold bg-white disabled:opacity-40 cursor-pointer">← Trước</button>
+                    <button type="button" id="ugc-next-btn" onclick="slideUgcCards(1)" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white disabled:opacity-40 cursor-pointer" style="background-color: var(--accent-primary);">Tiếp →</button>
                 </div>
             </div>
 
-            <!-- Danh sách ghi chú cộng đồng -->
-            <div id="ugc-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="p-4 rounded-2xl border space-y-2" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-inkMain">Chùa Enko-ji</span>
-                    </div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800">
-                        🟢 Khá vắng, dễ chụp ảnh
-                    </span>
-                    <p class="text-xs text-inkMuted leading-relaxed">
-                        "Khu vườn nhìn từ phòng thiền rất yên tĩnh. Nên kiểm tra lịch mở cửa và đi sớm để tránh chờ lượt."
-                    </p>
-                    <div class="text-[11px] text-inkMuted pt-1 flex items-center gap-1">
-                        <i data-lucide="user-check" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
-                        <span>Minh Anh — Thành viên cộng đồng</span>
-                    </div>
-                </div>
-
-                <div class="p-4 rounded-2xl border space-y-2" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-inkMain">Khu vực Arashiyama</span>
-                    </div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800">
-                        🟡 Bắt đầu đông, nên đi sớm
-                    </span>
-                    <p class="text-xs text-inkMuted leading-relaxed">
-                        "Tuyến đường chính khá nhộn nhịp từ giữa buổi sáng. Đi lùi sâu vào các lối nhỏ phía sau sẽ thoáng hơn nhiều."
-                    </p>
-                    <div class="text-[11px] text-inkMuted pt-1 flex items-center gap-1">
-                        <i data-lucide="user-check" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
-                        <span>Hoàng Nam — Người Việt tại Kyoto</span>
-                    </div>
-                </div>
-
-                <div class="p-4 rounded-2xl border space-y-2" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-inkMain">Đền Kifune (Phía Bắc)</span>
-                    </div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sky-100 text-sky-800">
-                        🍁 Không khí se lạnh, cảnh đẹp
-                    </span>
-                    <p class="text-xs text-inkMuted leading-relaxed">
-                        "Đường lên núi mát hơn trung tâm vài độ. Nếu đi chuyến tàu sớm thì bậc thang đèn lồng khá dễ chụp hình."
-                    </p>
-                    <div class="text-[11px] text-inkMuted pt-1 flex items-center gap-1">
-                        <i data-lucide="user-check" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
-                        <span>Thu Thảo — Thành viên cộng đồng</span>
-                    </div>
-                </div>
-            </div>
+            <div id="ugc-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </section>
 
     </main>
 
-    <!-- =====================================================================
-         FOOTER ĐƠN GIẢN, TRỌN VẸN
-    ====================================================================== -->
-    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 pt-6 border-t text-xs text-inkMuted flex flex-col sm:flex-row items-center justify-between gap-3" style="border-color: var(--border-soft);">
-        <div class="flex items-center gap-2 font-semibold text-inkMain">
-            <span>ThaHiKyo</span>
-            <span class="text-slate-300">·</span>
-            <span class="font-normal text-inkMuted">Cẩm nang bốn mùa tại Kyoto dành cho cộng đồng người Việt</span>
-        </div>
-        <div>
-            <span>© 2026 ThaHiKyo Kyoto Guide</span>
-        </div>
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 pt-5 border-t text-xs text-inkMuted flex flex-col sm:flex-row items-center justify-between gap-2" style="border-color: var(--border-soft);">
+        <span><b>ThaHiKyo</b> · Tha hồ du hí Kyoto</span>
+        <span>© 2026 ThaHiKyo Community Guide</span>
     </footer>
 
-    <!-- =====================================================================
-         JAVASCRIPT: BẢN ĐỒ VÙNG, DỮ LIỆU 4 MÙA, THỜI TIẾT & ĐO LƯỜNG
-    ====================================================================== -->
     <script>
         lucide.createIcons();
-
-        // -----------------------------------------------------------------
-        // CẤU HÌNH GOOGLE FORM CỦA NHÓM (DÁN LINK VÀO ĐÂY KHI CÓ FORM THẬT)
-        // -----------------------------------------------------------------
         const LEAD_GOOGLE_FORM_URL = 'https://docs.google.com/forms';
         const COMMUNITY_GOOGLE_FORM_URL = 'https://docs.google.com/forms';
-
-        // Cập nhật tự động các nút link Google Form trên giao diện
         document.getElementById('google-form-direct-link').href = LEAD_GOOGLE_FORM_URL;
         document.getElementById('community-google-form-btn').href = COMMUNITY_GOOGLE_FORM_URL;
-        document.getElementById('ugc-google-form-inline').href = COMMUNITY_GOOGLE_FORM_URL;
 
-        // -----------------------------------------------------------------
-        // A. HỆ THỐNG ĐO LƯỜNG SỰ KIỆN (GA4 + UTM TRACKING)
-        // -----------------------------------------------------------------
-        const sessionMetrics = {
-            eventsCount: 0,
-            mapsClicks: 0,
-            emailLeads: 0,
-            utmSource: 'Direct / Organic'
-        };
-
-        (function detectUTM() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const source = urlParams.get('utm_source');
-            const medium = urlParams.get('utm_medium');
-            const campaign = urlParams.get('utm_campaign');
-            if (source) {
-                sessionMetrics.utmSource = [source, medium, campaign].filter(Boolean).join(' / ');
-            }
-        })();
-
-        function trackCustomEvent(eventName, params = {}) {
-            sessionMetrics.eventsCount++;
-
-            if (eventName === 'maps_outbound_click') {
-                sessionMetrics.mapsClicks++;
-            }
-            if (eventName === 'lead_magnet_signup') {
-                sessionMetrics.emailLeads++;
-            }
-
-            if (typeof gtag === 'function' && GA4_ID !== 'G-XXXXXXXXXX') {
-                gtag('event', eventName, {
-                    ...params,
-                    utm_source: sessionMetrics.utmSource
-                });
-            }
-
-            // In ra Console trình duyệt (F12 -> Console) để nhóm dễ kiểm tra khi test
-            console.log(`[ThaHiKyo Analytics] ${eventName}`, {
-                ...params,
-                utm: sessionMetrics.utmSource,
-                totalSessionEvents: sessionMetrics.eventsCount
-            });
+        function trackCustomEvent(name, params = {}) {
+            if (typeof gtag === 'function' && GA4_ID !== 'G-XXXXXXXXXX') gtag('event', name, params);
+            console.log('[ThaHiKyo]', name, params);
         }
 
-        trackCustomEvent('page_view', { page: 'kyoto_seasonal_guide' });
-
-        // -----------------------------------------------------------------
-        // B. THỜI TIẾT KYOTO THỰC TẾ (OPEN-METEO API)
-        // -----------------------------------------------------------------
+        // 1. Thời tiết thực tế (Open-Meteo API)
         async function fetchKyotoWeather() {
-            const url = 'https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FTokyo';
             try {
-                const response = await fetch(url);
-                const data = await response.json();
-                const current = data.current;
-
-                const temp = Math.round(current.temperature_2m);
-                const humidity = current.relative_humidity_2m;
-                const code = current.weather_code;
-
-                let desc = 'Trời quang';
-                let iconName = 'sun';
-                if (code >= 1 && code <= 3) { desc = 'Ít mây'; iconName = 'cloud-sun'; }
-                else if (code >= 45 && code <= 48) { desc = 'Sương nhẹ'; iconName = 'cloud-fog'; }
-                else if (code >= 51 && code <= 67) { desc = 'Mưa nhẹ'; iconName = 'cloud-rain'; }
-                else if (code >= 71 && code <= 77) { desc = 'Có tuyết'; iconName = 'snowflake'; }
-                else if (code >= 80 && code <= 99) { desc = 'Mưa rào'; iconName = 'cloud-drizzle'; }
-
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FTokyo');
+                const data = await res.json();
+                const temp = Math.round(data.current.temperature_2m);
+                const code = data.current.weather_code;
+                let desc = 'Quang đãng', icon = 'sun';
+                if (code >= 1 && code <= 3) { desc = 'Ít mây'; icon = 'cloud-sun'; }
+                else if (code >= 51 && code <= 67) { desc = 'Mưa nhẹ'; icon = 'cloud-rain'; }
+                else if (code >= 71 && code <= 77) { desc = 'Có tuyết'; icon = 'snowflake'; }
                 document.getElementById('kyoto-temp').textContent = `${temp}°C`;
-                document.getElementById('kyoto-desc').textContent = `${desc} · Ẩm ${humidity}%`;
-                document.getElementById('weather-icon').innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5"></i>`;
+                document.getElementById('kyoto-desc').textContent = desc;
+                document.getElementById('weather-icon').innerHTML = `<i data-lucide="${icon}" class="w-4 h-4"></i>`;
                 lucide.createIcons();
-            } catch (error) {
+            } catch (e) {
                 document.getElementById('kyoto-temp').textContent = '--°C';
-                document.getElementById('kyoto-desc').textContent = 'Chưa tải được dữ liệu';
             }
         }
         fetchKyotoWeather();
 
-        // -----------------------------------------------------------------
-        // C. BẢN ĐỒ GOOGLE MAPS & MÔ TẢ CHI TIẾT 4 KHU VỰC KYOTO
-        // -----------------------------------------------------------------
-        const forecastZones = {
-            higashiyama: {
-                name: 'Đông Kyoto — Higashiyama & Sakyo-ku',
-                mapTitle: 'Google Maps: Đông Kyoto (Higashiyama)',
-                mapQuery: 'Higashiyama Kyoto',
-                vibeBadge: 'Cổ kính · Nhiều đền chùa & vườn thiền',
-                vibeBadgeClass: 'bg-orange-100 text-orange-800',
-                overview: 'Khu vực tập trung dày đặc các di sản, phố cổ lát đá và nhiều ngôi chùa có vườn rêu, phong đỏ nổi tiếng nhất Kyoto.',
-                highlights: [
-                    'Chùa Enko-ji & Shisen-do (vùng Ichijoji yên tĩnh hơn trung tâm)',
-                    'Đường Triết Học (Philosopher’s Path) & Nanzen-ji',
-                    'Khu phố cổ Gion & Higashiyama'
-                ],
-                transport: 'Tuyến Keihan Main Line (ga Demachiyanagi, Gion-Shijo) hoặc xe buýt thành phố số 5, 17, 100.',
-                tip: 'Các điểm lớn rất đông từ 10h sáng; nên ghé các chùa nhỏ ở phía Bắc Sakyo-ku hoặc đi từ đầu giờ mở cửa.'
-            },
-            arashiyama: {
-                name: 'Tây Kyoto — Arashiyama & Saga',
-                mapTitle: 'Google Maps: Tây Kyoto (Arashiyama)',
-                mapQuery: 'Arashiyama Kyoto',
-                vibeBadge: 'Sông núi · Rừng tre & cảnh quan rộng',
-                vibeBadgeClass: 'bg-amber-100 text-amber-800',
-                overview: 'Nổi bật với cầu Togetsukyo bắc qua sông Katsura, rừng tre Sagano và các ngôi chùa nằm dọc sườn núi phía Tây.',
-                highlights: [
-                    'Bờ sông Katsura & công viên Kameyama',
-                    'Chùa Tenryu-ji & khu vực Saga-Toriimoto cổ kính',
-                    'Tuyến tàu ngắm cảnh Sagano Romantic Train'
-                ],
-                transport: 'Tuyến JR Sagano Line (từ ga Kyoto mất ~17 phút đến ga Saga-Arashiyama) hoặc tuyến Hankyu / Randen.',
-                tip: 'Trục đường chính quanh rừng tre thường đông kín khách; đi bộ sâu lên hướng Saga-Toriimoto sẽ thoáng và dễ chụp ảnh hơn.'
-            },
-            north: {
-                name: 'Bắc Kyoto — Kibune, Kurama & Ohara',
-                mapTitle: 'Google Maps: Bắc Kyoto (Kibune & Ohara)',
-                mapQuery: 'Kibune Kyoto',
-                vibeBadge: 'Vùng núi · Không khí mát & yên bình',
-                vibeBadgeClass: 'bg-sky-100 text-sky-800',
-                overview: 'Nằm ở vùng đồi núi phía Bắc nên nhiệt độ thường thấp hơn trung tâm 2–4°C; mùa thu lá chuyển màu sớm và mùa đông dễ có tuyết phủ.',
-                highlights: [
-                    'Đền Kifune với hàng đèn lồng đỏ dọc bậc đá',
-                    'Làng cổ Ohara & chùa Sanzen-in giữa rừng tuyết tùng',
-                    'Cung đường leo núi nhẹ nối Kurama sang Kibune'
-                ],
-                transport: 'Tàu Eizan Electric Railway (từ ga Demachiyanagi) đi Kibune/Kurama, hoặc xe buýt Kyoto Bus số 17 đi Ohara.',
-                tip: 'Thời gian di chuyển mất khoảng 45–60 phút từ trung tâm; nên mặc ấm hơn nội đô và kiểm tra giờ chuyến xe buýt chiều về.'
-            },
-            south: {
-                name: 'Nam Kyoto — Fushimi & Uji',
-                mapTitle: 'Google Maps: Nam Kyoto (Fushimi & Uji)',
-                mapQuery: 'Uji Kyoto',
-                vibeBadge: 'Văn hóa trà · Sông nước & nhịp chậm',
-                vibeBadgeClass: 'bg-emerald-100 text-emerald-800',
-                overview: 'Kéo dài từ khu vực đền Fushimi Inari xuống cố đô trà xanh Uji bên dòng sông Uji rộng thoáng, nhịp độ tham quan thoải mái.',
-                highlights: [
-                    'Đền Fushimi Inari Taisha & khu phố rượu sake Fushimi',
-                    'Chùa Byodo-in & phố trà xanh Matcha tại Uji',
-                    'Đền Fujinomori (nổi tiếng với vườn hoa tú cầu đầu hè)'
-                ],
-                transport: 'Tuyến JR Nara Line hoặc Keihan Main Line kết nối thẳng từ trung tâm Kyoto chỉ mất 15–25 phút.',
-                tip: 'Rất hợp cho lịch trình nửa ngày nhẹ nhàng; tại Fushimi Inari, càng leo lên cao qua các cổng Torii lượng khách càng thưa dần.'
-            }
-        };
-
-        function selectZone(zoneKey) {
-            const z = forecastZones[zoneKey];
-            if (!z) return;
-
-            // Cập nhật trạng thái nút chọn khu vực
-            document.querySelectorAll('.zone-pin').forEach(pin => {
-                pin.style.outline = 'none';
-                pin.style.backgroundColor = '#FFFFFF';
-                pin.style.borderColor = 'var(--border-soft)';
-            });
-            const activePin = document.getElementById(`pin-${zoneKey}`);
-            if (activePin) {
-                activePin.style.outline = '2px solid var(--accent-primary)';
-                activePin.style.outlineOffset = '1px';
-                activePin.style.backgroundColor = 'var(--bg-surface)';
-            }
-
-            // Cập nhật iframe Google Maps sang đúng khu vực
-            const mapFrame = document.getElementById('kyoto-google-map');
-            if (mapFrame) {
-                mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(z.mapQuery)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
-            }
-            const mapTitleEl = document.getElementById('gmap-zone-title');
-            if (mapTitleEl) mapTitleEl.textContent = z.mapTitle;
-
-            const extLink = document.getElementById('gmap-external-link');
-            if (extLink) extLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z.mapQuery)}`;
-
-            // Render thẻ mô tả chi tiết khu vực
-            const highlightsHtml = z.highlights.map(item => `
-                <li class="flex items-start gap-2 text-xs text-inkMuted">
-                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--accent-primary);"></span>
-                    <span>${item}</span>
-                </li>
-            `).join('');
-
-            const card = document.getElementById('zone-detail-card');
-            card.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Đặc trưng khu vực</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${z.vibeBadgeClass}">
-                            ${z.vibeBadge}
-                        </span>
-                    </div>
-
-                    <div>
-                        <h3 class="text-lg font-bold text-inkMain">${z.name}</h3>
-                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed mt-1.5">${z.overview}</p>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <span class="text-xs font-semibold text-inkMain block">Điểm dừng chân tiêu biểu:</span>
-                        <ul class="space-y-1">
-                            ${highlightsHtml}
-                        </ul>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl border space-y-2 text-xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                        <div>
-                            <span class="font-semibold text-inkMain block">Cách di chuyển:</span>
-                            <span class="text-inkMuted">${z.transport}</span>
-                        </div>
-                        <div class="pt-1.5 border-t" style="border-color: var(--border-soft);">
-                            <span class="font-semibold text-inkMain block">Kinh nghiệm đi lại:</span>
-                            <span class="text-inkMuted">${z.tip}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-2">
-                    <a 
-                        href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z.mapQuery)}" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        onclick="trackCustomEvent('maps_outbound_click', { spot: '${z.name}', source: 'zone_detail_card' })"
-                        class="w-full py-2.5 px-4 rounded-xl border font-semibold text-xs transition flex items-center justify-center gap-2"
-                        style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);"
-                    >
-                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                        <span>Xem chỉ đường khu vực này trên Google Maps</span>
-                    </a>
-                </div>
-            `;
-            lucide.createIcons();
-            trackCustomEvent('forecast_zone_select', { zone: zoneKey });
-        }
-
-        // Mặc định chọn Đông Kyoto khi tải trang
-        selectZone('higashiyama');
-
-        // -----------------------------------------------------------------
-        // D. DỮ LIỆU 4 MÙA & ĐỔI MÀU DỊU MẮT THEO MÙA
-        // -----------------------------------------------------------------
+        // 2. Dữ liệu 4 mùa (cập nhật ảnh lối đi Nakaragi-no-Michi rõ ràng hơn)
         const seasonsData = {
-            autumn: {
-                spotlightLabel: 'MÙA THU · LÁ ĐỎ (THÁNG 11 — ĐẦU THÁNG 12)',
-                spotlightTitle: 'Sắc phong đỏ & vàng rực rỡ — Tìm góc yên tĩnh để thưởng ngoạn',
-                spotlightDesc: 'Mùa lá đỏ thu hút rất đông du khách tại Kyoto. ThaHiKyo gợi ý các điểm có không gian thoáng hơn hoặc khung giờ sớm để trải nghiệm nhẹ nhàng.',
-                crowdSummary: 'Cao điểm ở điểm hot',
-                crowdSub: 'Gợi ý: nên đi trước 8h30 sáng',
-                flowersTag: 'Lá phong đỏ (Momiji) & lá bạch quả vàng chuyển màu từ vùng núi phía Bắc (giữa T11) xuống nội đô (cuối T11 – đầu T12).',
-                weatherOutfit: 'Nhiệt độ dao động 8–18°C, trời khô ráo nhưng tối lạnh nhanh. Nên mặc áo len mỏng kết hợp áo khoác dáng dài hoặc cardigan.',
-                forecastNote: 'Mùa cao điểm nhất năm; các điểm nổi tiếng thường đông từ 9h30 sáng. Nên đi sớm hoặc chọn các chùa nhỏ vùng Sakyo-ku.',
-                spots: [
-                    {
-                        type: 'hidden',
-                        badge: 'Góc ít đông hơn gợi ý',
-                        name: 'Chùa Enko-ji (Ichijoji)',
-                        status: 'Vườn lá đỏ · Không gian gọn gàng',
-                        statusColor: 'bg-emerald-100 text-emerald-800',
-                        crowdNote: 'Thường dễ chịu hơn các điểm lớn nếu đi sớm; nên kiểm tra lịch mở cửa theo mùa.',
-                        bestTime: 'Khoảng 08:00 — 09:30 sáng',
-                        description: 'Ngôi chùa nhỏ ở vùng Ichijoji với khung cửa nhìn ra khu vườn lá đỏ và rêu xanh, mang lại cảm giác tĩnh tại hơn so với các điểm du lịch đại trà.',
-                        image: 'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=800&q=80',
-                        mapsQuery: 'Enko-ji Temple Kyoto'
-                    },
-                    {
-                        type: 'popular',
-                        badge: 'Điểm nổi bật mùa lá đỏ',
-                        name: 'Chùa Tofuku-ji (Cầu Tsutenkyo)',
-                        status: 'Rất nổi tiếng · Dễ đông giữa ngày',
-                        statusColor: 'bg-amber-100 text-amber-800',
-                        crowdNote: 'Thường đông khách vào khung giờ cao điểm buổi sáng và trưa; có thể xem trực tiếp độ đông trên Google Maps.',
-                        bestTime: 'Ngay đầu giờ mở cửa buổi sáng',
-                        description: 'Nổi tiếng với thung lũng phong đỏ trải rộng dưới tầm nhìn từ cầu gỗ. Nếu đi đúng mùa cao điểm, nên đi sớm hoặc rẽ sang các lối phụ xung quanh.',
-                        image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=800&q=80',
-                        mapsQuery: 'Tofuku-ji Temple Kyoto'
-                    },
-                    {
-                        type: 'hidden',
-                        badge: 'Góc dạo bộ nhẹ nhàng',
-                        name: 'Khu vực làng Ohara (Phía Bắc)',
-                        status: 'Thoáng đãng · Không khí vùng núi',
-                        statusColor: 'bg-emerald-100 text-emerald-800',
-                        crowdNote: 'Rộng rãi và ít xô bồ hơn trung tâm, phù hợp dành trọn một buổi sáng dạo bộ.',
-                        bestTime: '09:00 — 11:30 sáng',
-                        description: 'Cách trung tâm một chặng xe buýt, Ohara mang nét bình yên của vùng núi phía Bắc với những con đường nhỏ và khuôn viên đền chùa cổ kính.',
-                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80',
-                        mapsQuery: 'Sanzen-in Temple Kyoto'
-                    },
-                    {
-                        type: 'popular',
-                        badge: 'Điểm nổi bật mùa lá đỏ',
-                        name: 'Khu vực Arashiyama & Bờ sông Katsura',
-                        status: 'Cảnh rộng · Đông ở trục chính',
-                        statusColor: 'bg-rose-100 text-rose-800',
-                        crowdNote: 'Trục đường chính thường đông khách; đi dạt ra ven sông hoặc đi sớm sẽ thoải mái hơn.',
-                        bestTime: 'Trước 08:30 sáng',
-                        description: 'Sự kết hợp giữa đồi núi, mặt nước và sắc lá thu tạo nên khung cảnh đặc trưng của phía Tây Kyoto.',
-                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
-                        mapsQuery: 'Arashiyama Kyoto'
-                    }
-                ]
-            },
-            winter: {
-                spotlightLabel: 'MÙA ĐÔNG (THÁNG 12 — THÁNG 2)',
-                spotlightTitle: 'Không khí se lạnh, hoa trà & khoảnh khắc tuyết nhẹ',
-                spotlightDesc: 'Mùa đông ở Kyoto yên ắng và nhẹ nhàng hơn nhiều so với mùa lá đỏ hay hoa anh đào, nổi bật với sắc hoa trà (Tsubaki) và cơ hội gặp tuyết ở vùng núi phía Bắc.',
-                crowdSummary: 'Nhìn chung nhẹ nhàng',
-                crowdSub: 'Đông hơn vào cuối tuần & dịp lễ',
-                flowersTag: 'Hoa trà đỏ (Tsubaki) nở rải rác trong các vườn chùa, hoa mơ nở sớm từ tháng 2 và tuyết nhẹ thỉnh thoảng phủ mái đền phía Bắc.',
-                weatherOutfit: 'Nhiệt độ 1–10°C, gió lạnh buốt đặc biệt ở Kibune hay Ohara. Cần áo giữ nhiệt (Heattech), áo phao ấm, khăn choàng và giày chống trượt.',
-                forecastNote: 'Lượng khách nhẹ nhàng nhất năm, dễ tận hưởng không gian yên tĩnh; lưu ý giờ đóng cửa của một số chùa thường sớm hơn vào mùa đông.',
-                spots: [
-                    {
-                        type: 'hidden',
-                        badge: 'Góc yên tĩnh mùa đông',
-                        name: 'Chùa Shisen-do (Sakyo-ku)',
-                        status: 'Yên tĩnh · Vườn thiền & hoa trà',
-                        statusColor: 'bg-emerald-100 text-emerald-800',
-                        crowdNote: 'Thường ít khách hơn các điểm trung tâm vào mùa đông, không gian rất tĩnh lặng.',
-                        bestTime: '09:30 — 11:30 sáng',
-                        description: 'Không gian nhỏ xinh nằm trên sườn đồi, thích hợp để ngồi ngắm sân vườn và tận hưởng sự tĩnh lặng của mùa đông Kyoto.',
-                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
-                        mapsQuery: 'Shisen-do Temple Kyoto'
-                    },
-                    {
-                        type: 'popular',
-                        badge: 'Điểm đặc trưng mùa đông',
-                        name: 'Đền Kifune (Kibune)',
-                        status: 'Cảnh sắc đặc trưng · Lạnh hơn nội đô',
-                        statusColor: 'bg-sky-100 text-sky-800',
-                        crowdNote: 'Dễ đông vào ngày cuối tuần trời quang hoặc có tuyết; nên kiểm tra Google Maps trước khi đi.',
-                        bestTime: 'Buổi sáng sớm',
-                        description: 'Hàng đèn lồng dọc lối lên đền tạo khung cảnh đặc trưng cho mùa lạnh ở phía Bắc Kyoto.',
-                        image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=800&q=80',
-                        mapsQuery: 'Kifune Shrine Kyoto'
-                    }
-                ]
-            },
             spring: {
-                spotlightLabel: 'MÙA XUÂN (THÁNG 3 — THÁNG 5)',
-                spotlightTitle: 'Hoa anh đào nở ngắn ngày & nhịp xuân rộn ràng',
-                spotlightDesc: 'Mùa xuân mở đầu bằng hoa mơ, tiếp nối là hoa anh đào (Sakura) nở rộ trong khoảng 1–2 tuần rồi sang mùa đỗ quyên, tử đằng.',
-                crowdSummary: 'Cao điểm khi hoa nở rộ',
-                crowdSub: 'Gợi ý: đi sớm sẽ bớt đông',
-                flowersTag: 'Hoa mơ đầu tháng 3, tiếp nối là hoa anh đào Sakura (cuối T3 – đầu T4), rồi đến hoa đỗ quyên và tử đằng (cuối T4 – T5).',
-                weatherOutfit: 'Nhiệt độ 10–20°C, ban ngày nắng ấm dễ chịu nhưng sáng sớm và tối vẫn se lạnh. Phù hợp áo sơ mi, váy dài phối áo khoác nhẹ.',
-                forecastNote: 'Sakura nở rộ chỉ trong 7–10 ngày nên lượng khách dồn về rất lớn; ưu tiên dạo bộ ven sông Kamo hoặc đi trước 8h30 sáng.',
+                heroBg: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1400&q=80',
+                spotlightLabel: 'MÙA XUÂN · THÁNG 3 — THÁNG 5',
+                spotlightTitle: 'Hoa mơ, Sakura & nhịp xuân dịu nhẹ ven sông Kamo',
+                spotlightDesc: 'Hoa anh đào nở rộ khá ngắn (khoảng 7–10 ngày), tiếp nối là hoa đỗ quyên và tử đằng.',
+                crowdSummary: 'Cao điểm khi hoa nở',
+                crowdSub: 'Nên đi trước 8h30 sáng',
+                flowersTag: 'Hoa mơ (đầu T3), Sakura (cuối T3 – đầu T4), đỗ quyên & tử đằng (cuối T4 – T5).',
+                weatherOutfit: '10–20°C, ngày ấm tối se lạnh. Hợp sơ mi, váy dài phối áo khoác nhẹ.',
+                forecastNote: 'Ưu tiên dạo bộ ven sông Kamo sáng sớm để tránh dồn khách ở phố cổ trung tâm.',
                 spots: [
                     {
                         type: 'hidden',
-                        badge: 'Góc dạo bộ ven sông',
+                        badge: 'Lối đi dạo ven sông',
                         name: 'Lối đi Nakaragi-no-Michi (Bờ sông Kamo)',
                         status: 'Hoa anh đào rủ · Đường dạo thoáng',
                         statusColor: 'bg-emerald-100 text-emerald-800',
-                        crowdNote: 'Dễ chịu hơn nhiều so với các con hẻm nhỏ đông khách ở khu trung tâm.',
                         bestTime: '07:30 — 09:30 sáng',
-                        description: 'Hàng cây anh đào rủ dọc bờ sông tạo lối đi dạo mát mẻ, thuận tiện kết hợp đi bộ quanh khu vực phía Bắc.',
-                        image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80',
+                        description: 'Con đường lát đá dọc bờ sông rợp tán hoa anh đào rủ xuống hai bên, rất thoáng để đi bộ chậm và chụp ảnh toàn cảnh lối đi.',
+                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
                         mapsQuery: 'Nakaragi Path Kyoto'
                     },
                     {
@@ -1044,249 +591,548 @@
                         name: 'Đường Triết Học (Philosopher’s Path)',
                         status: 'Rất được yêu thích · Đông từ giữa sáng',
                         statusColor: 'bg-rose-100 text-rose-800',
-                        crowdNote: 'Thường đông khách chụp ảnh từ sau 9h30–10h sáng.',
                         bestTime: 'Trước 08:30 sáng',
-                        description: 'Con đường ven kênh đào rợp sắc hoa xuân, phù hợp để đi dạo sớm khi không khí còn mát lành.',
-                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
+                        description: 'Con đường ven kênh đào rợp sắc hoa xuân, hợp đi dạo sớm khi không khí còn mát lành.',
+                        image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80',
                         mapsQuery: 'Philosophers Path Kyoto'
                     }
                 ]
             },
             summer: {
-                spotlightLabel: 'MÙA HÈ (THÁNG 6 — THÁNG 8)',
-                spotlightTitle: 'Sắc xanh mùa hè, hoa tú cầu & không khí lễ hội',
-                spotlightDesc: 'Mùa hè ở Kyoto gắn với sắc xanh mướt của cây lá, hoa tú cầu đầu hè và các lễ hội truyền thống đặc trưng như Gion Matsuri hay Gozan Okuribi.',
-                crowdSummary: 'Đông vào dịp lễ hội lớn',
-                crowdSub: 'Lưu ý: chú ý nắng nóng & giữ nước',
-                flowersTag: 'Hoa tú cầu Ajisai nở rộ tháng 6, sắc xanh mướt của rừng trúc/vườn rêu và chuỗi lễ hội lớn: Gion Matsuri (T7), Gozan Okuribi (16/8).',
-                weatherOutfit: 'Nhiệt độ 25–35°C, độ ẩm cao và nắng gắt. Nên chọn trang phục vải linen/cotton thoáng mát, mang theo ô che nắng và nước uống.',
-                forecastNote: 'Tránh di chuyển ngoài trời khung 11h–15h; các tối diễn ra lễ hội lớn khu vực trung tâm và ven sông Kamo sẽ rất đông.',
+                heroBg: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80',
+                spotlightLabel: 'MÙA HÈ · THÁNG 6 — THÁNG 8',
+                spotlightTitle: 'Hoa tú cầu, sắc xanh mướt & lễ hội Gion Matsuri',
+                spotlightDesc: 'Mùa hè Kyoto rộn ràng lễ hội truyền thống nhưng ban ngày khá oi nóng, phù hợp đi sớm hoặc chiều muộn.',
+                crowdSummary: 'Đông dịp lễ hội lớn',
+                crowdSub: 'Tránh đi ngoài trời 11h–15h',
+                flowersTag: 'Hoa tú cầu Ajisai (T6), lễ hội Gion Matsuri (T7) và Gozan Okuribi (16/8).',
+                weatherOutfit: '25–35°C, độ ẩm cao. Ưu tiên đồ linen thoáng mát, ô che nắng và nước uống.',
+                forecastNote: 'Tối diễn ra lễ hội lớn khu trung tâm & ven sông Kamo sẽ rất đông.',
                 spots: [
                     {
                         type: 'hidden',
-                        badge: 'Góc tham khảo mùa tú cầu',
+                        badge: 'Góc mùa tú cầu',
                         name: 'Đền Fujinomori (Fushimi)',
-                        status: 'Nhiều khóm tú cầu · Không gian rộng',
+                        status: 'Nhiều tú cầu · Không gian rộng',
                         statusColor: 'bg-emerald-100 text-emerald-800',
-                        crowdNote: 'Thường ít bị dồn ứ hơn một số điểm quá nổi tiếng.',
                         bestTime: '08:30 — 10:30 sáng',
-                        description: 'Một lựa chọn nhẹ nhàng ở phía Nam Kyoto để ngắm sắc hoa đầu hè trong không gian truyền thống.',
+                        description: 'Góc nhẹ nhàng ở phía Nam Kyoto để ngắm hoa tú cầu đầu hè trong khuôn viên thoáng đãng.',
                         image: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80',
                         mapsQuery: 'Fujinomori Shrine Kyoto'
                     },
                     {
                         type: 'popular',
-                        badge: 'Sự kiện mùa hè đặc trưng',
-                        name: 'Ven sông Kamo (Dịp lễ hội mùa hè)',
-                        status: 'Không khí lễ hội · Đông vào ngày sự kiện',
+                        badge: 'Không khí lễ hội',
+                        name: 'Ven sông Kamo',
+                        status: 'Rộn ràng vào chiều tối',
                         statusColor: 'bg-amber-100 text-amber-800',
-                        crowdNote: 'Rất đông người dân và du khách vào các tối diễn ra sự kiện lớn.',
-                        bestTime: 'Đến sớm trước giờ sự kiện',
-                        description: 'Bờ sông Kamo là nơi nhiều người chọn tụ họp ngắm cảnh và tận hưởng không khí mùa hè tại Kyoto.',
+                        bestTime: 'Sau 17:00 chiều',
+                        description: 'Nơi người dân địa phương tụ họp hóng mát và tận hưởng không khí mùa hè Kyoto.',
                         image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80',
                         mapsQuery: 'Kamo River Kyoto'
+                    }
+                ]
+            },
+            autumn: {
+                heroBg: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=1400&q=80',
+                spotlightLabel: 'MÙA THU · THÁNG 11 — ĐẦU THÁNG 12',
+                spotlightTitle: 'Lá phong đỏ (Momiji) & bạch quả vàng rực rỡ',
+                spotlightDesc: 'Mùa cao điểm nhất năm tại Kyoto. Chọn các chùa vùng Sakyo-ku hoặc đi sớm sẽ dễ chịu hơn nhiều.',
+                crowdSummary: 'Cao điểm điểm hot',
+                crowdSub: 'Nên đi trước 8h30 sáng',
+                flowersTag: 'Lá phong đỏ & bạch quả chuyển màu từ vùng núi phía Bắc (giữa T11) xuống nội đô (cuối T11).',
+                weatherOutfit: '8–18°C, trời khô ráo, tối lạnh nhanh. Hợp áo len mỏng và áo khoác dáng dài.',
+                forecastNote: 'Kiểm tra biểu đồ độ đông trên Google Maps trước khi khởi hành.',
+                spots: [
+                    {
+                        type: 'hidden',
+                        badge: 'Góc ít đông hơn',
+                        name: 'Chùa Enko-ji (Ichijoji)',
+                        status: 'Vườn lá đỏ · Không gian gọn gàng',
+                        statusColor: 'bg-emerald-100 text-emerald-800',
+                        bestTime: '08:00 — 09:30 sáng',
+                        description: 'Ngôi chùa nhỏ với khung cửa nhìn ra vườn phong đỏ và thảm rêu xanh yên tĩnh.',
+                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80',
+                        mapsQuery: 'Enko-ji Temple Kyoto'
+                    },
+                    {
+                        type: 'popular',
+                        badge: 'Điểm nổi bật mùa lá đỏ',
+                        name: 'Chùa Tofuku-ji',
+                        status: 'Rất nổi tiếng · Dễ đông giữa ngày',
+                        statusColor: 'bg-amber-100 text-amber-800',
+                        bestTime: 'Đầu giờ mở cửa',
+                        description: 'Cầu gỗ Tsutenkyo nhìn xuống thung lũng lá phong đỏ rực.',
+                        image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=800&q=80',
+                        mapsQuery: 'Tofuku-ji Temple Kyoto'
+                    }
+                ]
+            },
+            winter: {
+                heroBg: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=1400&q=80',
+                spotlightLabel: 'MÙA ĐÔNG · THÁNG 12 — THÁNG 2',
+                spotlightTitle: 'Tuyết nhẹ vùng núi phía Bắc & sắc hoa trà (Tsubaki)',
+                spotlightDesc: 'Mùa yên bình nhất năm tại Kyoto, rất dễ tận hưởng không gian tĩnh lặng của các khu vườn thiền.',
+                crowdSummary: 'Nhìn chung nhẹ nhàng',
+                crowdSub: 'Đông nhẹ vào cuối tuần',
+                flowersTag: 'Hoa trà đỏ (Tsubaki) trong các vườn chùa, hoa mơ sớm từ tháng 2 và tuyết nhẹ ở Kibune/Ohara.',
+                weatherOutfit: '1–10°C, gió lạnh. Cần áo giữ nhiệt (Heattech), áo phao, khăn choàng và giày chống trượt.',
+                forecastNote: 'Lưu ý giờ đóng cửa của một số chùa thường sớm hơn vào mùa đông.',
+                spots: [
+                    {
+                        type: 'hidden',
+                        badge: 'Góc yên tĩnh mùa đông',
+                        name: 'Chùa Shisen-do (Sakyo-ku)',
+                        status: 'Yên tĩnh · Vườn thiền & hoa trà',
+                        statusColor: 'bg-emerald-100 text-emerald-800',
+                        bestTime: '09:30 — 11:30 sáng',
+                        description: 'Không gian nhỏ xinh trên sườn đồi, thích hợp ngồi ngắm vườn thiền giữa ngày đông.',
+                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80',
+                        mapsQuery: 'Shisen-do Temple Kyoto'
+                    },
+                    {
+                        type: 'popular',
+                        badge: 'Điểm đặc trưng mùa đông',
+                        name: 'Đền Kifune (Kibune)',
+                        status: 'Cảnh đẹp · Lạnh hơn nội đô',
+                        statusColor: 'bg-sky-100 text-sky-800',
+                        bestTime: 'Buổi sáng sớm',
+                        description: 'Hàng đèn lồng dọc bậc đá lên đền tạo khung cảnh đặc trưng phía Bắc Kyoto.',
+                        image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=800&q=80',
+                        mapsQuery: 'Kifune Shrine Kyoto'
                     }
                 ]
             }
         };
 
+        // 3. Bản đồ & Lộ trình A -> B -> C cho từng khu vực
+        const forecastZones = {
+            higashiyama: {
+                name: 'Đông Kyoto — Higashiyama & Sakyo-ku',
+                mapTitle: 'Google Maps: Đông Kyoto (Higashiyama)',
+                mapQuery: 'Higashiyama Kyoto',
+                route: ['08:00 Chùa Enko-ji (né đông sáng sớm)', '09:30 Shisen-do (đi bộ 5 phút)', '11:00 Dạo đường Triết Học & ăn trưa gần Nanzen-ji'],
+                transport: 'Keihan Main Line hoặc xe buýt thành phố số 5, 17.',
+                tip: 'Đi từ phía Bắc (Ichijoji) đi xuống trung tâm sẽ ngược dòng khách đông.'
+            },
+            arashiyama: {
+                name: 'Tây Kyoto — Arashiyama & Saga',
+                mapTitle: 'Google Maps: Tây Kyoto (Arashiyama)',
+                mapQuery: 'Arashiyama Kyoto',
+                route: ['08:00 Bờ sông Katsura & cầu Togetsukyo', '09:00 Rừng tre Sagano -> đi sâu lên Saga-Toriimoto', '11:30 Nghỉ chân & café khu yên tĩnh phía Bắc'],
+                transport: 'JR Sagano Line (~17 phút từ ga Kyoto).',
+                tip: 'Trục đường chính đông từ 9h30; rẽ lên Saga-Toriimoto sẽ thoáng hơn hẳn.'
+            },
+            north: {
+                name: 'Bắc Kyoto — Kibune & Ohara',
+                mapTitle: 'Google Maps: Bắc Kyoto (Kibune)',
+                mapQuery: 'Kibune Kyoto',
+                route: ['08:30 Tàu Eizan đi ga Kibuneguchi', '09:15 Tham quan đền Kifune & chụp bậc đèn lồng', '11:30 Quay về hoặc kết hợp làng cổ Ohara buổi chiều'],
+                transport: 'Tàu Eizan từ ga Demachiyanagi hoặc bus số 17 đi Ohara.',
+                tip: 'Nhiệt độ thấp hơn trung tâm 2–4°C; nhớ kiểm tra giờ chuyến bus về.'
+            },
+            south: {
+                name: 'Nam Kyoto — Fushimi & Uji',
+                mapTitle: 'Google Maps: Nam Kyoto (Uji)',
+                mapQuery: 'Uji Kyoto',
+                route: ['08:30 Đền Fushimi Inari (đi sớm thoáng cổng Torii)', '10:30 Xuống tàu đến Uji (~20 phút)', '11:00 Chùa Byodo-in & thưởng thức Matcha ven sông Uji'],
+                transport: 'JR Nara Line hoặc Keihan Main Line.',
+                tip: 'Lộ trình 1 tuyến tàu thẳng, rất dễ đi và không phải đổi xe nhiều.'
+            }
+        };
+
+        function selectZone(key) {
+            const z = forecastZones[key];
+            if (!z) return;
+            document.querySelectorAll('.zone-pin').forEach(p => {
+                p.style.outline = 'none';
+                p.style.backgroundColor = '#FFFFFF';
+            });
+            const active = document.getElementById(`pin-${key}`);
+            if (active) {
+                active.style.outline = '2px solid var(--accent-primary)';
+                active.style.backgroundColor = 'var(--bg-surface)';
+            }
+            document.getElementById('kyoto-google-map').src = `https://maps.google.com/maps?q=${encodeURIComponent(z.mapQuery)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+            document.getElementById('gmap-zone-title').textContent = z.mapTitle;
+            document.getElementById('gmap-external-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z.mapQuery)}`;
+
+            document.getElementById('zone-detail-card').innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Tuyến đi gợi ý tiện &amp; né đông</span>
+                        <h3 class="text-lg font-bold text-inkMain mt-0.5">${z.name}</h3>
+                    </div>
+                    <ol class="space-y-2">
+                        ${z.route.map((step, i) => `
+                            <li class="flex items-start gap-2.5 text-xs sm:text-sm text-inkMain">
+                                <span class="w-5 h-5 rounded-full text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--accent-primary);">${i+1}</span>
+                                <span>${step}</span>
+                            </li>
+                        `).join('')}
+                    </ol>
+                    <div class="p-3.5 rounded-xl border text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                        <div><b>Di chuyển:</b> <span class="text-inkMuted">${z.transport}</span></div>
+                        <div><b>Mẹo nhỏ:</b> <span class="text-inkMuted">${z.tip}</span></div>
+                    </div>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z.mapQuery)}" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-2.5 px-4 rounded-xl border font-semibold text-xs text-center block"
+                   style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);">
+                    Xem chỉ đường trên Google Maps
+                </a>
+            `;
+        }
+
         function renderSpots(seasonKey) {
             const data = seasonsData[seasonKey];
-
             document.getElementById('spotlight-label').textContent = data.spotlightLabel;
             document.getElementById('spotlight-title').textContent = data.spotlightTitle;
             document.getElementById('spotlight-desc').textContent = data.spotlightDesc;
             document.getElementById('spotlight-crowd-summary').textContent = data.crowdSummary;
             document.getElementById('spotlight-crowd-sub').textContent = data.crowdSub;
-
             document.getElementById('season-flowers-tag').textContent = data.flowersTag;
             document.getElementById('season-weather-outfit').textContent = data.weatherOutfit;
             document.getElementById('season-forecast-note').textContent = data.forecastNote;
+
+            // Đổi ảnh nền Hero theo mùa
+            const hero = document.getElementById('hero-section');
+            hero.style.backgroundImage = `linear-gradient(135deg, rgba(20,30,40,0.82) 0%, rgba(45,60,75,0.62) 100%), url('${data.heroBg}')`;
 
             const hiddenGrid = document.getElementById('hidden-spots-grid');
             const popularGrid = document.getElementById('popular-spots-grid');
             hiddenGrid.innerHTML = '';
             popularGrid.innerHTML = '';
 
-            data.spots.forEach(spot => {
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.mapsQuery)}`;
-                const isHidden = spot.type === 'hidden';
-
+            data.spots.forEach(s => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery)}`;
+                const isHidden = s.type === 'hidden';
                 const card = document.createElement('article');
-                card.className = 'group rounded-3xl border overflow-hidden shadow-2xs hover:shadow-sm transition flex flex-col justify-between';
+                card.className = 'rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs';
                 card.style.backgroundColor = 'var(--bg-surface)';
                 card.style.borderColor = 'var(--border-soft)';
-
                 card.innerHTML = `
                     <div>
-                        <div class="relative h-52 overflow-hidden bg-slate-100">
-                            <img 
-                                src="${spot.image}" 
-                                alt="${spot.name}" 
-                                onerror="this.src='https://placehold.co/800x500/E8DDD2/24292F?text=Kyoto+Guide'"
-                                class="w-full h-full object-cover group-hover:scale-103 transition duration-500"
-                            >
-                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                                <span 
-                                    class="px-3 py-1 rounded-full text-xs font-semibold shadow-2xs ${isHidden ? 'text-white' : 'bg-white/95 text-inkMain'}"
-                                    style="${isHidden ? 'background-color: var(--deep-tone);' : ''}"
-                                >
-                                    ${spot.badge}
-                                </span>
-                            </div>
+                        <div class="relative h-48 overflow-hidden bg-slate-100">
+                            <img src="${s.image}" alt="${s.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold ${isHidden ? 'text-white' : 'bg-white text-inkMain'}"
+                                  style="${isHidden ? 'background-color: var(--deep-tone);' : ''}">${s.badge}</span>
                         </div>
-
-                        <div class="p-5 space-y-3">
-                            <h4 class="font-bold text-lg text-inkMain leading-snug">${spot.name}</h4>
-
-                            <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span class="px-2.5 py-1 rounded-lg font-medium ${spot.statusColor}">
-                                    ${spot.status}
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 border" style="background-color: var(--bg-main); border-color: var(--border-soft); color: var(--inkMain);">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
-                                    Khung giờ gợi ý: ${spot.bestTime}
-                                </span>
+                        <div class="p-4 sm:p-5 space-y-2.5">
+                            <h3 class="font-bold text-lg text-inkMain">${s.name}</h3>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <span class="px-2.5 py-0.5 rounded-lg font-medium ${s.statusColor}">${s.status}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg border" style="background-color: var(--bg-main); border-color: var(--border-soft);">⏰ ${s.bestTime}</span>
                             </div>
-
-                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-                                ${spot.description}
-                            </p>
-
-                            <p class="text-[11px] text-inkMuted bg-black/[0.025] px-3 py-2 rounded-xl leading-relaxed">
-                                ${spot.crowdNote}
-                            </p>
+                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${s.description}</p>
                         </div>
                     </div>
-
-                    <div class="px-5 pb-5 pt-2">
-                        <a 
-                            href="${mapsUrl}" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            onclick="trackCustomEvent('maps_outbound_click', { spot: '${spot.name}', season: '${seasonKey}' })"
-                            class="w-full py-2.5 px-4 rounded-xl border font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2"
-                            style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);"
-                        >
-                            <i data-lucide="map-pin" class="w-4 h-4"></i>
-                            <span>Mở Google Maps xem độ đông &amp; đường đi</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-75"></i>
+                    <div class="px-4 sm:px-5 pb-4">
+                        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-2.5 rounded-xl border font-semibold text-xs text-center block"
+                           style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);">
+                            Mở Google Maps xem độ đông &amp; đường đi
                         </a>
                     </div>
                 `;
                 (isHidden ? hiddenGrid : popularGrid).appendChild(card);
             });
-
-            document.getElementById('popular-spots').classList.toggle('hidden', !data.spots.some(s => s.type === 'popular'));
             lucide.createIcons();
         }
 
-        function styleSeasonTabs(activeKey) {
-            document.querySelectorAll('.season-tab').forEach(btn => {
-                const isSelected = btn.id === `tab-${activeKey}`;
-                if (isSelected) {
-                    btn.classList.add('font-semibold', 'text-white', 'shadow-2xs');
-                    btn.classList.remove('font-medium', 'text-inkMuted');
-                    btn.style.backgroundColor = 'var(--accent-primary)';
-                    btn.style.borderColor = 'var(--accent-primary)';
-                } else {
-                    btn.classList.remove('font-semibold', 'text-white', 'shadow-2xs');
-                    btn.classList.add('font-medium', 'text-inkMuted');
-                    btn.style.backgroundColor = 'var(--bg-surface)';
-                    btn.style.border = '1px solid var(--border-soft)';
-                }
-            });
+        // 4. Hiệu ứng theo mùa êm mắt, mật độ thấp, không emoji lớn gây rối
+        let fxSeason = 'winter';
+        const canvas = document.getElementById('season-fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let fireworks = [];
+        let lastFireworkSpawn = 0;
+
+        function resizeFx() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
+        window.addEventListener('resize', resizeFx);
+        resizeFx();
+
+        function initParticles() {
+            // Mật độ nhẹ để nền chuyển động vừa đủ, dễ đọc chữ
+            const count = window.innerWidth < 640 ? 11 : 16;
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4.5 + 5.5,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: Math.random() * 0.45 + 0.32,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.012,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function drawSnowflake(r) {
+            ctx.strokeStyle = 'rgba(92, 132, 177, 0.42)';
+            ctx.lineWidth = 1.25;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 6; i++) {
+                ctx.save();
+                ctx.rotate((Math.PI / 3) * i);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -r);
+                // 2 nhánh nhỏ hai bên trục chính
+                ctx.moveTo(0, -r * 0.55);
+                ctx.lineTo(-r * 0.28, -r * 0.78);
+                ctx.moveTo(0, -r * 0.55);
+                ctx.lineTo(r * 0.28, -r * 0.78);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function drawSakuraPetal(r) {
+            ctx.fillStyle = 'rgba(218, 128, 148, 0.36)';
+            ctx.beginPath();
+            ctx.moveTo(0, -r * 0.85);
+            ctx.bezierCurveTo(r * 0.85, -r * 0.45, r * 0.75, r * 0.65, 0, r * 0.9);
+            ctx.bezierCurveTo(-r * 0.75, r * 0.65, -r * 0.85, -r * 0.45, 0, -r * 0.85);
+            ctx.fill();
+        }
+
+        function drawMapleLeaf(r) {
+            ctx.fillStyle = 'rgba(196, 96, 66, 0.36)';
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.lineTo(r * 0.32, -r * 0.35);
+            ctx.lineTo(r * 0.92, -r * 0.32);
+            ctx.lineTo(r * 0.48, r * 0.12);
+            ctx.lineTo(r * 0.65, r * 0.72);
+            ctx.lineTo(0, r * 0.42);
+            ctx.lineTo(-r * 0.65, r * 0.72);
+            ctx.lineTo(-r * 0.48, r * 0.12);
+            ctx.lineTo(-r * 0.92, -r * 0.32);
+            ctx.lineTo(-r * 0.32, -r * 0.35);
+            ctx.closePath();
+            ctx.fill();
+            // Cuống lá mảnh
+            ctx.strokeStyle = 'rgba(166, 76, 50, 0.34)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(0, r * 0.42);
+            ctx.lineTo(0, r * 1.05);
+            ctx.stroke();
+        }
+
+        function spawnFireworkBurst() {
+            const palette = [
+                'rgba(224, 138, 92, 0.58)',
+                'rgba(82, 168, 164, 0.58)',
+                'rgba(218, 178, 86, 0.58)',
+                'rgba(196, 112, 148, 0.55)'
+            ];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            const cx = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+            const cy = Math.random() * (canvas.height * 0.42) + 80;
+            const rays = 14;
+            const sparks = Array.from({ length: rays }, (_, idx) => {
+                const angle = (Math.PI * 2 * idx) / rays + (Math.random() - 0.5) * 0.15;
+                const speed = Math.random() * 1.1 + 0.85;
+                return {
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color
+                };
+            });
+            fireworks.push({ sparks, alpha: 0.75, age: 0, maxAge: 95 });
+        }
+
+        function animateFx(now = 0) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (fxSeason === 'summer') {
+                // Mùa hè: xuất hiện các chùm pháo hoa nhẹ nhàng, màu sắc hài hòa, tần suất vừa đủ
+                if (now - lastFireworkSpawn > 1650 && fireworks.length < 3) {
+                    spawnFireworkBurst();
+                    lastFireworkSpawn = now;
+                }
+                fireworks = fireworks.filter(fw => fw.age < fw.maxAge);
+                fireworks.forEach(fw => {
+                    fw.age += 1;
+                    const progress = fw.age / fw.maxAge;
+                    const fade = Math.max(0, (1 - progress) * 0.72);
+                    fw.sparks.forEach(sp => {
+                        sp.x += sp.vx;
+                        sp.y += sp.vy + 0.012 * fw.age;
+                        sp.vx *= 0.985;
+                        sp.vy *= 0.985;
+
+                        ctx.save();
+                        ctx.globalAlpha = fade;
+                        ctx.fillStyle = sp.color;
+                        ctx.beginPath();
+                        ctx.arc(sp.x, sp.y, 2.3, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                });
+            } else {
+                fireworks = [];
+                particles.forEach(p => {
+                    p.x += p.vx + Math.sin(p.y * 0.01 + p.phase) * 0.35;
+                    p.y += p.vy;
+                    p.rot += p.vrot;
+                    if (p.y > canvas.height + 24) { p.y = -20; p.x = Math.random() * canvas.width; }
+                    if (p.x > canvas.width + 24) p.x = -20;
+                    if (p.x < -24) p.x = canvas.width + 20;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    if (fxSeason === 'winter') {
+                        drawSnowflake(p.r);
+                    } else if (fxSeason === 'spring') {
+                        drawSakuraPetal(p.r * 1.15);
+                    } else if (fxSeason === 'autumn') {
+                        drawMapleLeaf(p.r * 1.05);
+                    }
+                    ctx.restore();
+                });
+            }
+            requestAnimationFrame(animateFx);
+        }
+        initParticles();
+        requestAnimationFrame(animateFx);
 
         function switchSeason(seasonKey) {
-            const season = seasonsData[seasonKey];
-            if (!season) return;
+            fxSeason = seasonKey;
             document.documentElement.setAttribute('data-season', seasonKey);
-            styleSeasonTabs(seasonKey);
+            document.querySelectorAll('.season-tab').forEach(btn => {
+                const active = btn.id === `tab-${seasonKey}`;
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('font-semibold', active);
+                btn.style.backgroundColor = active ? 'var(--accent-primary)' : 'var(--bg-surface)';
+                btn.style.border = active ? '1px solid var(--accent-primary)' : '1px solid var(--border-soft)';
+                btn.style.color = active ? '#FFFFFF' : '#57606A';
+            });
             renderSpots(seasonKey);
-            trackCustomEvent('season_tab_switch', { selected_season: seasonKey });
+            trackCustomEvent('season_tab_switch', { season: seasonKey });
         }
 
-        // Mặc định hiển thị mùa theo tháng hiện tại
-        const currentMonth = new Date().getMonth() + 1;
-        const currentSeason = (currentMonth === 12 || currentMonth <= 2) ? 'winter'
-            : (currentMonth >= 3 && currentMonth <= 5) ? 'spring'
-            : (currentMonth >= 6 && currentMonth <= 8) ? 'summer' : 'autumn';
-        switchSeason(currentSeason);
+        // 5. Community UGC Carousel
+        let ugcPosts = [
+            { location: 'Chùa Enko-ji', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Khu vườn nhìn từ phòng thiền rất yên tĩnh, đi sớm cực thích.', author: 'Minh Anh', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80' },
+            { location: 'Khu vực Arashiyama', status: 'Bắt đầu đông, nên đi sớm', badgeClass: 'bg-amber-100 text-amber-800', note: 'Tuyến chính đông từ giữa sáng, đi lên phía sau thoáng hơn hẳn.', author: 'Hoàng Nam', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80' },
+            { location: 'Đền Kifune', status: 'Màu lá / hoa đang đẹp', badgeClass: 'bg-sky-100 text-sky-800', note: 'Đường lên núi lạnh hơn trung tâm, bậc thang đèn lồng rất đẹp.', author: 'Thu Thảo', image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=600&q=80' },
+            { location: 'Làng cổ Ohara', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Không khí vùng núi phía Bắc nhẹ nhàng, rất hợp đi chậm.', author: 'Lan Phương', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=600&q=80' }
+        ];
+        let ugcStartIndex = 0;
+        let ugcActiveFilter = 'all';
 
-        const monthNames = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
-        const monthLabel = document.getElementById('month-current-label');
-        if (monthLabel) monthLabel.textContent = `Hiện tại: ${monthNames[new Date().getMonth()]}`;
-
-        // -----------------------------------------------------------------
-        // E. XỬ LÝ FORM NHẬN CẨM NANG QUA GOOGLE FORM
-        // -----------------------------------------------------------------
-        document.getElementById('lead-magnet-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const emailInput = document.getElementById('user-email');
-            const errorMsg = document.getElementById('email-error');
-            const successBox = document.getElementById('lead-magnet-success');
-            const emailVal = emailInput.value.trim();
-            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
-
-            if (!isValid) {
-                errorMsg.classList.remove('hidden');
-                emailInput.focus();
-                return;
-            }
-            errorMsg.classList.add('hidden');
-            successBox.classList.remove('hidden');
-
-            trackCustomEvent('lead_magnet_signup', { offer: 'kyoto_guidebook' });
-
-            // Nếu đã gắn link Google Form thật (khác link mặc định), tự động mở tab Form
-            if (LEAD_GOOGLE_FORM_URL && LEAD_GOOGLE_FORM_URL !== 'https://docs.google.com/forms') {
-                window.open(LEAD_GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
-            }
-        });
-
-        // -----------------------------------------------------------------
-        // F. ĐÓNG GÓP CỘNG ĐỒNG TRÊN TRANG
-        // -----------------------------------------------------------------
-        function toggleUgcForm() {
-            document.getElementById('ugc-form-container').classList.toggle('hidden');
+        function getFilteredUgc() {
+            return ugcPosts.filter(i => ugcActiveFilter === 'all' || i.status.toLowerCase().includes(ugcActiveFilter));
         }
 
-        document.getElementById('ugc-quick-form').addEventListener('submit', function(e) {
+        function renderUgcFeed() {
+            const perPage = window.innerWidth < 768 ? 1 : 3;
+            const list = getFilteredUgc();
+            const maxStart = Math.max(0, list.length - perPage);
+            ugcStartIndex = Math.min(maxStart, Math.max(0, ugcStartIndex));
+            const slice = list.slice(ugcStartIndex, ugcStartIndex + perPage);
+
+            document.querySelectorAll('.ugc-filter-chip').forEach(b => {
+                const active = b.getAttribute('data-ugc-filter') === ugcActiveFilter;
+                b.style.backgroundColor = active ? 'var(--deep-tone)' : '#FFFFFF';
+                b.style.color = active ? '#FFFFFF' : '#57606A';
+                b.style.border = '1px solid var(--border-soft)';
+            });
+
+            document.getElementById('ugc-page-indicator').textContent = list.length ? `${ugcStartIndex+1}–${Math.min(ugcStartIndex+perPage, list.length)} / ${list.length}` : '0 thẻ';
+            document.getElementById('ugc-prev-btn').disabled = ugcStartIndex <= 0;
+            document.getElementById('ugc-next-btn').disabled = ugcStartIndex >= maxStart;
+
+            document.getElementById('ugc-feed').innerHTML = slice.map(item => `
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                    <div>
+                        <img src="${item.image}" alt="${item.location}" class="w-full h-36 object-cover bg-slate-100">
+                        <div class="p-4 space-y-2">
+                            <h3 class="font-bold text-sm text-inkMain">${item.location}</h3>
+                            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${item.badgeClass}">${item.status}</span>
+                            <p class="text-xs text-inkMuted">"${item.note}"</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-3 text-[11px] text-inkMuted">👤 ${item.author}</div>
+                </article>
+            `).join('');
+        }
+        function slideUgcCards(step) { ugcStartIndex += step; renderUgcFeed(); }
+        function setUgcFilter(f) { ugcActiveFilter = f; ugcStartIndex = 0; renderUgcFeed(); }
+        function toggleUgcForm() { document.getElementById('ugc-form-container').classList.toggle('hidden'); }
+        document.getElementById('ugc-quick-form').addEventListener('submit', e => {
             e.preventDefault();
             const loc = document.getElementById('ugc-location').value.trim();
             const status = document.getElementById('ugc-status').value;
-            const author = document.getElementById('ugc-author').value.trim() || 'Thành viên cộng đồng';
-
-            if (!loc) return;
-
-            const feed = document.getElementById('ugc-feed');
-            const newCard = document.createElement('div');
-            newCard.className = 'p-4 rounded-2xl border space-y-2';
-            newCard.style.backgroundColor = 'var(--accent-soft)';
-            newCard.style.borderColor = 'var(--border-soft)';
-            newCard.innerHTML = `
-                <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-inkMain">${loc}</span>
-                </div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white text-inkMain border border-slate-200">
-                    ${status}
-                </span>
-                <p class="text-xs text-inkMuted leading-relaxed">
-                    "Cảm ơn bạn đã chia sẻ trải nghiệm thực tế tại Kyoto."
-                </p>
-                <div class="text-[11px] text-inkMuted pt-1 flex items-center gap-1">
-                    <i data-lucide="user-check" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
-                    <span>${author}</span>
-                </div>
-            `;
-            feed.prepend(newCard);
-            lucide.createIcons();
-
-            this.reset();
-            toggleUgcForm();
-            trackCustomEvent('ugc_submission', { location: loc, status: status });
+            const author = document.getElementById('ugc-author').value.trim() || 'Thành viên';
+            ugcPosts.unshift({ location: loc, status, badgeClass: 'bg-sky-100 text-sky-800', note: 'Chia sẻ mới từ cộng đồng ThaHiKyo.', author, image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80' });
+            ugcActiveFilter = 'all'; ugcStartIndex = 0; renderUgcFeed(); e.target.reset(); toggleUgcForm();
         });
+
+        // 6. Global Search (tìm xuyên suốt cả địa điểm 4 mùa + bài cộng đồng)
+        function runGlobalSearch() {
+            const q = document.getElementById('global-search-input').value.trim().toLowerCase();
+            const box = document.getElementById('global-search-results');
+            const clr = document.getElementById('global-search-clear');
+            clr.classList.toggle('hidden', !q);
+            if (!q) { box.classList.add('hidden'); return; }
+
+            const matches = [];
+            Object.entries(seasonsData).forEach(([sKey, sData]) => {
+                sData.spots.forEach(sp => {
+                    if (`${sp.name} ${sp.description} ${sp.status} ${sKey}`.toLowerCase().includes(q)) {
+                        matches.push({ title: sp.name, sub: `Gợi ý mùa (${sKey})`, action: () => { switchSeason(sKey); document.getElementById('hidden-gems').scrollIntoView({ behavior: 'smooth' }); box.classList.add('hidden'); } });
+                    }
+                });
+            });
+            ugcPosts.forEach(p => {
+                if (`${p.location} ${p.note} ${p.status}`.toLowerCase().includes(q)) {
+                    matches.push({ title: p.location, sub: 'Chia sẻ cộng đồng', action: () => { document.getElementById('community-section').scrollIntoView({ behavior: 'smooth' }); box.classList.add('hidden'); } });
+                }
+            });
+
+            box.classList.remove('hidden');
+            if (!matches.length) {
+                box.innerHTML = `<p class="text-xs text-inkMuted p-1">Chưa tìm thấy kết quả cho "<b>${q}</b>".</p>`;
+                return;
+            }
+            box.innerHTML = matches.slice(0, 6).map((m, idx) => `
+                <button type="button" data-idx="${idx}" class="gs-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between text-xs cursor-pointer">
+                    <span class="font-semibold text-inkMain">${m.title}</span>
+                    <span class="text-inkMuted">${m.sub}</span>
+                </button>
+            `).join('');
+            box.querySelectorAll('.gs-item').forEach((btn, idx) => btn.addEventListener('click', matches[idx].action));
+        }
+        function clearGlobalSearch() {
+            document.getElementById('global-search-input').value = '';
+            runGlobalSearch();
+        }
+
+        // Lead magnet form
+        document.getElementById('lead-magnet-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const val = document.getElementById('user-email').value.trim();
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+            document.getElementById('email-error').classList.toggle('hidden', valid);
+            if (!valid) return;
+            document.getElementById('lead-magnet-success').classList.remove('hidden');
+            trackCustomEvent('lead_magnet_signup');
+        });
+
+        // Init mặc định
+        switchSeason('winter');
+        selectZone('higashiyama');
+        renderUgcFeed();
     </script>
 </body>
 </html>
