@@ -150,7 +150,7 @@
                 </div>
                 <div class="leading-tight">
                     <span class="font-bold text-base sm:text-lg tracking-tight text-inkMain block">ThaHiKyo</span>
-                    <span class="hidden sm:block text-[11px] text-inkMuted">Tha hồ du hí Kyoto</span>
+                    <span class="block text-[10px] text-inkMuted">Tha hồ du hí Kyoto</span>
                 </div>
             </a>
 
@@ -163,15 +163,16 @@
                 <a class="hover:text-inkMain" href="#community-section">Cộng đồng</a>
             </nav>
 
-            <!-- Widget Thời tiết gọn 1 dòng bên phải (không rớt dòng trên mobile) -->
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border shrink-0 text-xs"
-                 style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <!-- Widget Thời tiết thực tế (Open-Meteo API) -->
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border shrink-0 text-xs"
+                 style="background-color: var(--bg-surface); border-color: var(--border-soft);"
+                 title="Thời tiết thực tế tại Kyoto">
                 <span id="weather-icon" style="color: var(--accent-primary);">
                     <i data-lucide="sun-medium" class="w-4 h-4"></i>
                 </span>
                 <span class="font-bold text-inkMain" id="kyoto-temp">--°C</span>
-                <span class="hidden sm:inline text-slate-300">|</span>
-                <span class="hidden sm:inline text-inkMuted" id="kyoto-desc">Kyoto</span>
+                <span class="text-slate-300">|</span>
+                <span class="text-inkMuted" id="kyoto-desc">Kyoto</span>
             </div>
         </div>
     </header>
@@ -186,10 +187,6 @@
                  style="background-image: linear-gradient(135deg, rgba(36,56,77,0.88) 0%, rgba(59,89,120,0.72) 100%), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80');">
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div class="lg:col-span-7 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-xs">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-200"></i>
-                        <span>ThaHiKyo · Tha hồ du hí Kyoto</span>
-                    </div>
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
                         Đi Kyoto đúng mùa, <span class="text-amber-200">né đông &amp; chạm góc bình yên.</span>
                     </h1>
@@ -492,10 +489,10 @@
                 <form id="ugc-quick-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <input type="text" id="ugc-location" required placeholder="Địa điểm (vd: Enko-ji...)" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
                     <select id="ugc-status" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                        <option value="Khá vắng, dễ chụp ảnh">🟢 Khá vắng, dễ chụp ảnh</option>
-                        <option value="Màu lá / hoa đang đẹp">🍁 Màu lá / hoa đang đẹp</option>
-                        <option value="Bắt đầu đông, nên đi sớm">🟡 Bắt đầu đông, nên đi sớm</option>
-                        <option value="Rất đông khách tham quan">🔴 Rất đông khách tham quan</option>
+                        <option value="Khá vắng, dễ chụp ảnh">Khá vắng, dễ chụp ảnh</option>
+                        <option value="Màu lá / hoa đang đẹp">Màu lá / hoa đang đẹp</option>
+                        <option value="Bắt đầu đông, nên đi sớm">Bắt đầu đông, nên đi sớm</option>
+                        <option value="Rất đông khách tham quan">Rất đông khách tham quan</option>
                     </select>
                     <div class="flex gap-2">
                         <input type="text" id="ugc-author" placeholder="Tên bạn" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
@@ -507,9 +504,9 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="ugc-filter-chips">
                     <button type="button" onclick="setUgcFilter('all')" data-ugc-filter="all" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Tất cả</button>
-                    <button type="button" onclick="setUgcFilter('vắng')" data-ugc-filter="vắng" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">🟢 Khá vắng</button>
-                    <button type="button" onclick="setUgcFilter('đẹp')" data-ugc-filter="đẹp" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">🍁 Cảnh đẹp</button>
-                    <button type="button" onclick="setUgcFilter('đông')" data-ugc-filter="đông" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">🟡 Lưu ý đông</button>
+                    <button type="button" onclick="setUgcFilter('vắng')" data-ugc-filter="vắng" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Khá vắng</button>
+                    <button type="button" onclick="setUgcFilter('đẹp')" data-ugc-filter="đẹp" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Cảnh đẹp</button>
+                    <button type="button" onclick="setUgcFilter('đông')" data-ugc-filter="đông" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Lưu ý đông</button>
                 </div>
                 <div class="flex items-center gap-2">
                     <span id="ugc-page-indicator" class="text-xs text-inkMuted"></span>
@@ -518,7 +515,19 @@
                 </div>
             </div>
 
-            <div id="ugc-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            <div class="relative flex items-center gap-2 sm:gap-3">
+                <button type="button" id="ugc-left-arrow" onclick="slideUgcCards(-1)" aria-label="Xem chia sẻ trước"
+                        class="w-10 h-10 rounded-full border bg-white shadow-xs flex items-center justify-center shrink-0 disabled:opacity-35 cursor-pointer hover:bg-slate-50 transition"
+                        style="border-color: var(--border-soft); color: var(--deep-tone);">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <div id="ugc-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 min-w-0"></div>
+                <button type="button" id="ugc-right-arrow" onclick="slideUgcCards(1)" aria-label="Xem chia sẻ tiếp theo"
+                        class="w-10 h-10 rounded-full border bg-white shadow-xs flex items-center justify-center shrink-0 disabled:opacity-35 cursor-pointer hover:bg-slate-50 transition"
+                        style="border-color: var(--border-soft); color: var(--deep-tone);">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
         </section>
 
     </main>
@@ -547,10 +556,14 @@
                 const data = await res.json();
                 const temp = Math.round(data.current.temperature_2m);
                 const code = data.current.weather_code;
-                let desc = 'Quang đãng', icon = 'sun';
-                if (code >= 1 && code <= 3) { desc = 'Ít mây'; icon = 'cloud-sun'; }
-                else if (code >= 51 && code <= 67) { desc = 'Mưa nhẹ'; icon = 'cloud-rain'; }
+                let desc = 'Trời nắng', icon = 'sun';
+                if (code === 1 || code === 2) { desc = 'Ít mây'; icon = 'cloud-sun'; }
+                else if (code === 3) { desc = 'Nhiều mây'; icon = 'cloud'; }
+                else if (code >= 45 && code <= 48) { desc = 'Sương mù'; icon = 'cloud-fog'; }
+                else if (code >= 51 && code <= 67) { desc = 'Có mưa'; icon = 'cloud-rain'; }
                 else if (code >= 71 && code <= 77) { desc = 'Có tuyết'; icon = 'snowflake'; }
+                else if (code >= 80 && code <= 82) { desc = 'Mưa rào'; icon = 'cloud-rain'; }
+                else if (code >= 95) { desc = 'Dông'; icon = 'cloud-lightning'; }
                 document.getElementById('kyoto-temp').textContent = `${temp}°C`;
                 document.getElementById('kyoto-desc').textContent = desc;
                 document.getElementById('weather-icon').innerHTML = `<i data-lucide="${icon}" class="w-4 h-4"></i>`;
@@ -599,7 +612,7 @@
                 ]
             },
             summer: {
-                heroBg: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80',
+                heroBg: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
                 spotlightLabel: 'MÙA HÈ · THÁNG 6 — THÁNG 8',
                 spotlightTitle: 'Hoa tú cầu, sắc xanh mướt & lễ hội Gion Matsuri',
                 spotlightDesc: 'Mùa hè Kyoto rộn ràng lễ hội truyền thống nhưng ban ngày khá oi nóng, phù hợp đi sớm hoặc chiều muộn.',
@@ -628,7 +641,7 @@
                         statusColor: 'bg-amber-100 text-amber-800',
                         bestTime: 'Sau 17:00 chiều',
                         description: 'Nơi người dân địa phương tụ họp hóng mát và tận hưởng không khí mùa hè Kyoto.',
-                        image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
                         mapsQuery: 'Kamo River Kyoto'
                     }
                 ]
@@ -857,7 +870,7 @@
 
         function initParticles() {
             // Mật độ nhẹ để nền chuyển động vừa đủ, dễ đọc chữ
-            const count = window.innerWidth < 640 ? 11 : 16;
+            const count = window.innerWidth < 640 ? 7 : 10;
             particles = Array.from({ length: count }, () => ({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
@@ -925,18 +938,19 @@
 
         function spawnFireworkBurst() {
             const palette = [
-                'rgba(224, 138, 92, 0.58)',
-                'rgba(82, 168, 164, 0.58)',
-                'rgba(218, 178, 86, 0.58)',
-                'rgba(196, 112, 148, 0.55)'
+                '#FF5E7E',
+                '#FFB703',
+                '#00BBF9',
+                '#FF6B35',
+                '#2EC4B6'
             ];
             const color = palette[Math.floor(Math.random() * palette.length)];
             const cx = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
             const cy = Math.random() * (canvas.height * 0.42) + 80;
-            const rays = 14;
+            const rays = 18;
             const sparks = Array.from({ length: rays }, (_, idx) => {
-                const angle = (Math.PI * 2 * idx) / rays + (Math.random() - 0.5) * 0.15;
-                const speed = Math.random() * 1.1 + 0.85;
+                const angle = (Math.PI * 2 * idx) / rays + (Math.random() - 0.5) * 0.14;
+                const speed = Math.random() * 1.45 + 1.0;
                 return {
                     x: cx,
                     y: cy,
@@ -945,7 +959,7 @@
                     color
                 };
             });
-            fireworks.push({ sparks, alpha: 0.75, age: 0, maxAge: 95 });
+            fireworks.push({ sparks, age: 0, maxAge: 105 });
         }
 
         function animateFx(now = 0) {
@@ -961,18 +975,20 @@
                 fireworks.forEach(fw => {
                     fw.age += 1;
                     const progress = fw.age / fw.maxAge;
-                    const fade = Math.max(0, (1 - progress) * 0.72);
+                    const fade = Math.max(0, (1 - progress) * 0.95);
                     fw.sparks.forEach(sp => {
                         sp.x += sp.vx;
-                        sp.y += sp.vy + 0.012 * fw.age;
-                        sp.vx *= 0.985;
-                        sp.vy *= 0.985;
+                        sp.y += sp.vy + 0.011 * fw.age;
+                        sp.vx *= 0.984;
+                        sp.vy *= 0.984;
 
                         ctx.save();
                         ctx.globalAlpha = fade;
+                        ctx.shadowBlur = 10;
+                        ctx.shadowColor = sp.color;
                         ctx.fillStyle = sp.color;
                         ctx.beginPath();
-                        ctx.arc(sp.x, sp.y, 2.3, 0, Math.PI * 2);
+                        ctx.arc(sp.x, sp.y, 3.0, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
                     });
@@ -1049,8 +1065,14 @@
             });
 
             document.getElementById('ugc-page-indicator').textContent = list.length ? `${ugcStartIndex+1}–${Math.min(ugcStartIndex+perPage, list.length)} / ${list.length}` : '0 thẻ';
-            document.getElementById('ugc-prev-btn').disabled = ugcStartIndex <= 0;
-            document.getElementById('ugc-next-btn').disabled = ugcStartIndex >= maxStart;
+            const atStart = ugcStartIndex <= 0;
+            const atEnd = ugcStartIndex >= maxStart;
+            document.getElementById('ugc-prev-btn').disabled = atStart;
+            document.getElementById('ugc-next-btn').disabled = atEnd;
+            const leftArr = document.getElementById('ugc-left-arrow');
+            const rightArr = document.getElementById('ugc-right-arrow');
+            if (leftArr) leftArr.disabled = atStart;
+            if (rightArr) rightArr.disabled = atEnd;
 
             document.getElementById('ugc-feed').innerHTML = slice.map(item => `
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between" style="background-color: var(--bg-main); border-color: var(--border-soft);">
@@ -1058,13 +1080,17 @@
                         <img src="${item.image}" alt="${item.location}" class="w-full h-36 object-cover bg-slate-100">
                         <div class="p-4 space-y-2">
                             <h3 class="font-bold text-sm text-inkMain">${item.location}</h3>
-                            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${item.badgeClass}">${item.status}</span>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium ${item.badgeClass}">${item.status}</span>
                             <p class="text-xs text-inkMuted">"${item.note}"</p>
                         </div>
                     </div>
-                    <div class="px-4 pb-3 text-[11px] text-inkMuted">👤 ${item.author}</div>
+                    <div class="px-4 pb-3 flex items-center gap-1.5 text-[11px] text-inkMuted">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        <span>${item.author}</span>
+                    </div>
                 </article>
             `).join('');
+            lucide.createIcons();
         }
         function slideUgcCards(step) { ugcStartIndex += step; renderUgcFeed(); }
         function setUgcFilter(f) { ugcActiveFilter = f; ugcStartIndex = 0; renderUgcFeed(); }
