@@ -164,7 +164,7 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 30;
+            z-index: 20;
         }
     </style>
 </head>
@@ -175,7 +175,7 @@
     <!-- =====================================================================
          1. HEADER GỌN NHẸ (TỐI ƯU MOBILE - KHÔNG TRÀN MÀN HÌNH)
     ====================================================================== -->
-    <header class="sticky top-0 z-40 glass-nav border-b transition-colors duration-300">
+    <header class="sticky top-0 z-50 glass-nav border-b transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
             <!-- Logo & Tên -->
             <a href="#" class="flex items-center gap-2 shrink-0">
@@ -215,7 +215,7 @@
 
                 <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
                         aria-expanded="false" aria-controls="mobile-nav-dropdown" aria-label="Mở menu điều hướng"
-                        class="lg:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition"
+                        class="lg:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition relative z-50 pointer-events-auto"
                         style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--deep-tone);">
                     <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
                 </button>
@@ -339,7 +339,7 @@
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
                     <div>
                         <div class="h-40 overflow-hidden bg-slate-100 relative">
-                            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=700&q=80" alt="Hoa trà Tsubaki mùa đông tại Kyoto" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80" alt="Hoa trà Tsubaki mùa đông tại Kyoto" class="w-full h-full object-cover">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-700 text-white">Ít người biết</span>
                         </div>
                         <div class="p-4 space-y-1.5">
@@ -355,7 +355,7 @@
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
                     <div>
                         <div class="h-40 overflow-hidden bg-slate-100 relative">
-                            <img src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=700&q=80" alt="Đền Kifune mùa đông" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=900&q=80" alt="Đền Kifune mùa đông" class="w-full h-full object-cover">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-700 text-white">Hot mùa đông</span>
                         </div>
                         <div class="p-4 space-y-1.5">
@@ -371,7 +371,7 @@
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
                     <div>
                         <div class="h-40 overflow-hidden bg-slate-100 relative">
-                            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80" alt="Chùa Tenju-an yên tĩnh gần Nanzen-ji" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80" alt="Chùa Tenju-an yên tĩnh gần Nanzen-ji" class="w-full h-full object-cover">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-700 text-white">Dễ đi · Ít đông</span>
                         </div>
                         <div class="p-4 space-y-1.5">
@@ -673,7 +673,7 @@
                         statusColor: 'bg-emerald-100 text-emerald-800',
                         bestTime: '07:30 — 09:30 sáng',
                         description: 'Con đường lát đá dọc bờ sông rợp tán hoa anh đào rủ xuống hai bên, rất thoáng để đi bộ chậm và chụp ảnh toàn cảnh lối đi.',
-                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Nakaragi Path Kyoto'
                     },
                     {
@@ -684,7 +684,7 @@
                         statusColor: 'bg-rose-100 text-rose-800',
                         bestTime: 'Trước 08:30 sáng',
                         description: 'Con đường ven kênh đào rợp sắc hoa xuân, hợp đi dạo sớm khi không khí còn mát lành.',
-                        image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Philosophers Path Kyoto'
                     }
                 ]
@@ -708,7 +708,7 @@
                         statusColor: 'bg-emerald-100 text-emerald-800',
                         bestTime: '08:30 — 10:30 sáng',
                         description: 'Góc nhẹ nhàng ở phía Nam Kyoto để ngắm hoa tú cầu đầu hè trong khuôn viên thoáng đãng.',
-                        image: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Fujinomori Shrine Kyoto'
                     },
                     {
@@ -743,7 +743,7 @@
                         statusColor: 'bg-emerald-100 text-emerald-800',
                         bestTime: '08:00 — 09:30 sáng',
                         description: 'Ngôi chùa nhỏ với khung cửa nhìn ra vườn phong đỏ và thảm rêu xanh yên tĩnh.',
-                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Enko-ji Temple Kyoto'
                     },
                     {
@@ -754,7 +754,7 @@
                         statusColor: 'bg-amber-100 text-amber-800',
                         bestTime: 'Đầu giờ mở cửa',
                         description: 'Cầu gỗ Tsutenkyo nhìn xuống thung lũng lá phong đỏ rực.',
-                        image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Tofuku-ji Temple Kyoto'
                     }
                 ]
@@ -778,7 +778,7 @@
                         statusColor: 'bg-emerald-100 text-emerald-800',
                         bestTime: '09:30 — 11:30 sáng',
                         description: 'Không gian nhỏ xinh trên sườn đồi, thích hợp ngồi ngắm vườn thiền giữa ngày đông.',
-                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Shisen-do Temple Kyoto'
                     },
                     {
@@ -789,7 +789,7 @@
                         statusColor: 'bg-sky-100 text-sky-800',
                         bestTime: 'Buổi sáng sớm',
                         description: 'Hàng đèn lồng dọc bậc đá lên đền tạo khung cảnh đặc trưng phía Bắc Kyoto.',
-                        image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=800&q=80',
+                        image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=900&q=80',
                         mapsQuery: 'Kifune Shrine Kyoto'
                     }
                 ]
@@ -1015,37 +1015,38 @@
         }
 
         function spawnFireworkBurst() {
-            const palette = [
-                '#FF5E7E',
-                '#FFB703',
-                '#00BBF9',
-                '#FF6B35',
-                '#2EC4B6'
+            // Pháo hoa mềm mại với 2-3 sắc độ hài hòa cho mỗi chùm (xanh ngọc - xanh lam, cam ấm - hồng san hô, tím - xanh dương)
+            const palettes = [
+                ['#2EC4B6', '#4EA8DE', '#90E0EF'],
+                ['#FF8C61', '#F28482', '#F7C59F'],
+                ['#9B89B3', '#6C9BD2', '#CDB4DB']
             ];
-            const color = palette[Math.floor(Math.random() * palette.length)];
-            const cx = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
-            const cy = Math.random() * (canvas.height * 0.42) + 80;
-            const rays = 18;
+            const palette = palettes[Math.floor(Math.random() * palettes.length)];
+            const cx = Math.random() * (canvas.width * 0.72) + canvas.width * 0.14;
+            const cy = Math.random() * (canvas.height * 0.34) + 95;
+            const rays = 20;
             const sparks = Array.from({ length: rays }, (_, idx) => {
-                const angle = (Math.PI * 2 * idx) / rays + (Math.random() - 0.5) * 0.14;
-                const speed = Math.random() * 1.45 + 1.0;
+                const angle = (Math.PI * 2 * idx) / rays + (Math.random() - 0.5) * 0.18;
+                const speed = Math.random() * 1.15 + 0.65;
+                const color = palette[idx % palette.length];
                 return {
                     x: cx,
                     y: cy,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
-                    color
+                    size: Math.random() * 1.1 + 1.8,
+                    color,
+                    trail: []
                 };
             });
-            fireworks.push({ sparks, age: 0, maxAge: 105 });
+            fireworks.push({ sparks, age: 0, maxAge: 88 });
         }
 
         function animateFx(now = 0) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             if (fxSeason === 'summer') {
-                // Mùa hè: xuất hiện các chùm pháo hoa nhẹ nhàng, màu sắc hài hòa, tần suất vừa đủ
-                if (now - lastFireworkSpawn > 1650 && fireworks.length < 3) {
+                if (now - lastFireworkSpawn > 1900 && fireworks.length < 2) {
                     spawnFireworkBurst();
                     lastFireworkSpawn = now;
                 }
@@ -1053,20 +1054,40 @@
                 fireworks.forEach(fw => {
                     fw.age += 1;
                     const progress = fw.age / fw.maxAge;
-                    const fade = Math.max(0, (1 - progress) * 0.95);
+                    const fade = Math.max(0, Math.sin((1 - progress) * Math.PI * 0.5));
                     fw.sparks.forEach(sp => {
-                        sp.x += sp.vx;
-                        sp.y += sp.vy + 0.011 * fw.age;
-                        sp.vx *= 0.984;
-                        sp.vy *= 0.984;
+                        sp.trail.push({ x: sp.x, y: sp.y });
+                        if (sp.trail.length > 7) sp.trail.shift();
 
+                        sp.x += sp.vx;
+                        sp.y += sp.vy + 0.014 * fw.age;
+                        sp.vx *= 0.978;
+                        sp.vy *= 0.978;
+
+                        // Vẽ đuôi tia mảnh, mờ dần tự nhiên
+                        if (sp.trail.length > 1) {
+                            ctx.save();
+                            ctx.globalAlpha = fade * 0.45;
+                            ctx.strokeStyle = sp.color;
+                            ctx.lineWidth = 1.6;
+                            ctx.lineCap = 'round';
+                            ctx.beginPath();
+                            ctx.moveTo(sp.trail[0].x, sp.trail[0].y);
+                            for (let t = 1; t < sp.trail.length; t++) {
+                                ctx.lineTo(sp.trail[t].x, sp.trail[t].y);
+                            }
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+
+                        // Đầu tia sáng dịu
                         ctx.save();
-                        ctx.globalAlpha = fade;
-                        ctx.shadowBlur = 10;
-                        ctx.shadowColor = sp.color;
+                        ctx.globalAlpha = fade * 0.85;
                         ctx.fillStyle = sp.color;
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = sp.color;
                         ctx.beginPath();
-                        ctx.arc(sp.x, sp.y, 3.0, 0, Math.PI * 2);
+                        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
                     });
@@ -1116,10 +1137,10 @@
 
         // 5. Community UGC Carousel
         let ugcPosts = [
-            { location: 'Chùa Enko-ji', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Khu vườn nhìn từ phòng thiền rất yên tĩnh, đi sớm cực thích.', author: 'Minh Anh', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80' },
-            { location: 'Khu vực Arashiyama', status: 'Bắt đầu đông, nên đi sớm', badgeClass: 'bg-amber-100 text-amber-800', note: 'Tuyến chính đông từ giữa sáng, đi lên phía sau thoáng hơn hẳn.', author: 'Hoàng Nam', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80' },
-            { location: 'Đền Kifune', status: 'Màu lá / hoa đang đẹp', badgeClass: 'bg-sky-100 text-sky-800', note: 'Đường lên núi lạnh hơn trung tâm, bậc thang đèn lồng rất đẹp.', author: 'Thu Thảo', image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=600&q=80' },
-            { location: 'Làng cổ Ohara', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Không khí vùng núi phía Bắc nhẹ nhàng, rất hợp đi chậm.', author: 'Lan Phương', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=600&q=80' }
+            { location: 'Chùa Enko-ji', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Khu vườn nhìn từ phòng thiền rất yên tĩnh, đi sớm cực thích.', author: 'Minh Anh', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80' },
+            { location: 'Khu vực Arashiyama', status: 'Bắt đầu đông, nên đi sớm', badgeClass: 'bg-amber-100 text-amber-800', note: 'Tuyến chính đông từ giữa sáng, đi lên phía sau thoáng hơn hẳn.', author: 'Hoàng Nam', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80' },
+            { location: 'Đền Kifune', status: 'Màu lá / hoa đang đẹp', badgeClass: 'bg-sky-100 text-sky-800', note: 'Đường lên núi lạnh hơn trung tâm, bậc thang đèn lồng rất đẹp.', author: 'Thu Thảo', image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=800&q=80' },
+            { location: 'Làng cổ Ohara', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Không khí vùng núi phía Bắc nhẹ nhàng, rất hợp đi chậm.', author: 'Lan Phương', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80' }
         ];
         let ugcStartIndex = 0;
         let ugcActiveFilter = 'all';
@@ -1178,7 +1199,7 @@
             const loc = document.getElementById('ugc-location').value.trim();
             const status = document.getElementById('ugc-status').value;
             const author = document.getElementById('ugc-author').value.trim() || 'Thành viên';
-            ugcPosts.unshift({ location: loc, status, badgeClass: 'bg-sky-100 text-sky-800', note: 'Chia sẻ mới từ cộng đồng ThaHiKyo.', author, image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80' });
+            ugcPosts.unshift({ location: loc, status, badgeClass: 'bg-sky-100 text-sky-800', note: 'Chia sẻ mới từ cộng đồng ThaHiKyo.', author, image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80' });
             ugcActiveFilter = 'all'; ugcStartIndex = 0; renderUgcFeed(); e.target.reset(); toggleUgcForm();
         });
 
