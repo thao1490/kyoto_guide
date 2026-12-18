@@ -110,6 +110,41 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+
+        .nav-link-item {
+            position: relative;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .nav-link-item:hover {
+            color: var(--inkMain);
+            background-color: var(--accent-soft);
+        }
+        .nav-link-item.is-active {
+            color: #FFFFFF !important;
+            background-color: var(--accent-primary);
+            box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-primary) 28%, transparent);
+        }
+        .nav-link-item.is-active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -7px;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: var(--accent-primary);
+        }
+        .mobile-nav-item.is-active {
+            background-color: var(--accent-soft);
+            color: var(--deep-tone) !important;
+            border-color: var(--accent-primary);
+            font-weight: 700;
+        }
+
         /* Cỡ chữ dễ đọc, thoáng mắt trên cả máy tính và điện thoại */
         html { font-size: 18px; }
         body { font-size: 1rem; line-height: 1.65; }
@@ -154,26 +189,69 @@
                 </div>
             </a>
 
-            <!-- Điều hướng nhanh trên desktop -->
-            <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-inkMuted" aria-label="Điều hướng chính">
-                <a class="hover:text-inkMain" href="#now-in-kyoto">Đi ngay lúc này</a>
-                <a class="hover:text-inkMain" href="#hidden-gems">Góc ít người biết</a>
-                <a class="hover:text-inkMain" href="#seasons-section">Bốn mùa</a>
-                <a class="hover:text-inkMain" href="#forecast-map-section">Bản đồ &amp; Lộ trình</a>
-                <a class="hover:text-inkMain" href="#community-section">Cộng đồng</a>
+            <!-- Điều hướng nhanh trên desktop (pill nổi bật + scroll-spy theo màu mùa) -->
+            <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-inkMuted p-1 rounded-full border"
+                 style="background-color: color-mix(in srgb, var(--bg-surface) 80%, transparent); border-color: var(--border-soft);"
+                 aria-label="Điều hướng chính">
+                <a class="nav-link-item is-active" data-nav-target="now-in-kyoto" href="#now-in-kyoto">Đi ngay lúc này</a>
+                <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems">Góc ít người biết</a>
+                <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section">Bốn mùa</a>
+                <a class="nav-link-item" data-nav-target="forecast-map-section" href="#forecast-map-section">Bản đồ &amp; Lộ trình</a>
+                <a class="nav-link-item" data-nav-target="community-section" href="#community-section">Cộng đồng</a>
             </nav>
 
-            <!-- Widget Thời tiết thực tế (Open-Meteo API) -->
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border shrink-0 text-xs"
-                 style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-                 title="Thời tiết thực tế tại Kyoto">
-                <span id="weather-icon" style="color: var(--accent-primary);">
-                    <i data-lucide="sun-medium" class="w-4 h-4"></i>
-                </span>
-                <span class="font-bold text-inkMain" id="kyoto-temp">--°C</span>
-                <span class="text-slate-300">|</span>
-                <span class="text-inkMuted" id="kyoto-desc">Kyoto</span>
+            <!-- Cụm phải: Thời tiết thực tế + Nút menu dropdown cho mobile/tablet -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border shrink-0 text-xs"
+                     style="background-color: var(--bg-surface); border-color: var(--border-soft);"
+                     title="Thời tiết thực tế tại Kyoto">
+                    <span id="weather-icon" style="color: var(--accent-primary);">
+                        <i data-lucide="sun-medium" class="w-4 h-4"></i>
+                    </span>
+                    <span class="font-bold text-inkMain" id="kyoto-temp">--°C</span>
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <span class="hidden sm:inline text-inkMuted" id="kyoto-desc">Kyoto</span>
+                </div>
+
+                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                        aria-expanded="false" aria-controls="mobile-nav-dropdown" aria-label="Mở menu điều hướng"
+                        class="lg:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition"
+                        style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--deep-tone);">
+                    <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
+                </button>
             </div>
+        </div>
+
+        <!-- Dropdown điều hướng cho mobile / tablet -->
+        <div id="mobile-nav-dropdown"
+             class="hidden lg:hidden border-t px-3 sm:px-6 py-3 space-y-1.5 shadow-lg"
+             style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <a class="mobile-nav-item is-active flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="now-in-kyoto" href="#now-in-kyoto" onclick="closeMobileMenu()">
+                <span>Đi ngay lúc này</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="hidden-gems" href="#hidden-gems" onclick="closeMobileMenu()">
+                <span>Góc ít người biết</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="seasons-section" href="#seasons-section" onclick="closeMobileMenu()">
+                <span>Bốn mùa</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="forecast-map-section" href="#forecast-map-section" onclick="closeMobileMenu()">
+                <span>Bản đồ &amp; Lộ trình</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="community-section" href="#community-section" onclick="closeMobileMenu()">
+                <span>Cộng đồng</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+        </div>
         </div>
     </header>
 
@@ -1154,6 +1232,63 @@
             document.getElementById('lead-magnet-success').classList.remove('hidden');
             trackCustomEvent('lead_magnet_signup');
         });
+
+
+        // 7. Mobile Menu Dropdown + Scroll-Spy tự sáng theo màu mùa
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobile-nav-dropdown');
+            const btn = document.getElementById('mobile-menu-btn');
+            const isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            const iconEl = document.getElementById('mobile-menu-icon');
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', isOpen ? 'menu' : 'x');
+                lucide.createIcons();
+            }
+        }
+        function closeMobileMenu() {
+            const panel = document.getElementById('mobile-nav-dropdown');
+            const btn = document.getElementById('mobile-menu-btn');
+            if (!panel || panel.classList.contains('hidden')) return;
+            panel.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            const iconEl = document.getElementById('mobile-menu-icon');
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            }
+        }
+        document.addEventListener('click', (e) => {
+            const header = document.querySelector('header');
+            if (header && !header.contains(e.target)) closeMobileMenu();
+        });
+
+        const navSectionIds = ['now-in-kyoto', 'hidden-gems', 'seasons-section', 'forecast-map-section', 'community-section'];
+        function setActiveNav(targetId) {
+            document.querySelectorAll('[data-nav-target]').forEach(el => {
+                el.classList.toggle('is-active', el.getAttribute('data-nav-target') === targetId);
+            });
+        }
+        function updateScrollSpy() {
+            const offset = window.scrollY + 150;
+            let currentId = navSectionIds[0];
+            for (const id of navSectionIds) {
+                const sec = document.getElementById(id);
+                if (sec && sec.offsetTop <= offset) {
+                    currentId = id;
+                }
+            }
+            setActiveNav(currentId);
+        }
+        window.addEventListener('scroll', updateScrollSpy, { passive: true });
+        document.querySelectorAll('[data-nav-target]').forEach(link => {
+            link.addEventListener('click', () => {
+                const id = link.getAttribute('data-nav-target');
+                setActiveNav(id);
+            });
+        });
+        updateScrollSpy();
 
         // Init mặc định
         switchSeason('winter');
