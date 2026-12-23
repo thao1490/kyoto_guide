@@ -240,6 +240,22 @@
         .sd-views { display: flex; flex-wrap: wrap; gap: .25rem; padding: 3px; border-radius: 9999px; background: var(--bg-main); border: 1px solid var(--border-soft); width: fit-content; max-width: 100%; }
         .sd-view { padding: .3rem .85rem; border-radius: 9999px; font-size: .82rem; font-weight: 600; color: #57606A; cursor: pointer; }
         .sd-view[aria-pressed="true"] { background: var(--bg-surface); color: var(--deep-tone); box-shadow: 0 1px 4px rgba(36,41,47,.12); }
+        /* Bốn mùa: all four seasons on one line on phones */
+        .season-tab .st-s { display: none; }
+        @media (max-width: 640px) {
+            .season-tabs.season-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: .35rem; }
+            .season-tabs .season-tab.season-tab { padding: .55rem .2rem; text-align: center; font-size: .82rem; }
+            .season-tab .st-l { display: none; } .season-tab .st-s { display: inline; }   /* "Mùa" dropped so all four fit on one line */
+        }
+        @media (max-width: 640px) {
+            /* every topic visible at once: chips wrap instead of scrolling sideways */
+            .sd-topics { flex-wrap: wrap; overflow: visible; gap: .35rem; }
+            .sd-topic { padding: .4rem .7rem; font-size: .82rem; gap: .3rem; }
+            /* view switch: a 2-column grid with soft corners (a full pill turns into an oval once it wraps) */
+            .sd-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: .9rem; padding: 3px; gap: 3px; }
+            .sd-view { border-radius: .7rem; padding: .45rem .5rem; text-align: center; font-size: .8rem; line-height: 1.25; }
+            .sd-view:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        }
         .sd-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; padding: .85rem; border-radius: 1rem; background: var(--bg-main); border: 1px solid var(--border-soft); }
         .sd-field { display: grid; gap: .25rem; min-width: 10rem; flex: 1 1 10rem; max-width: 16rem; font-size: .75rem; font-weight: 600; color: #57606A; position: relative; }
         .sd-field select, .sd-field input { width: 100%; padding: .5rem .7rem; font-size: .9rem; border-radius: .75rem; border: 1px solid var(--border-soft); background: #fff; color: #24292F; }
@@ -857,11 +873,11 @@
                 </div>
 
                 <!-- Tab ngắn gọn đúng thứ tự Xuân -> Hạ -> Thu -> Đông -->
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
-                    <button onclick="switchSeason('spring')" id="tab-spring" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">🌸 Mùa Xuân</button>
-                    <button onclick="switchSeason('summer')" id="tab-summer" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">🌿 Mùa Hè</button>
-                    <button onclick="switchSeason('autumn')" id="tab-autumn" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">🍁 Mùa Thu</button>
-                    <button onclick="switchSeason('winter')" id="tab-winter" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer">❄️ Mùa Đông</button>
+                <div class="season-tabs flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+                    <button onclick="switchSeason('spring')" id="tab-spring" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🌸 Mùa Xuân</span><span class="st-s">🌸 Xuân</span></button>
+                    <button onclick="switchSeason('summer')" id="tab-summer" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🌿 Mùa Hè</span><span class="st-s">🌿 Hè</span></button>
+                    <button onclick="switchSeason('autumn')" id="tab-autumn" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🍁 Mùa Thu</span><span class="st-s">🍁 Thu</span></button>
+                    <button onclick="switchSeason('winter')" id="tab-winter" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">❄️ Mùa Đông</span><span class="st-s">❄️ Đông</span></button>
                 </div>
             </div>
 

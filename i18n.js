@@ -52,7 +52,7 @@ const EN = {
     'Đang tải dự báo...': 'Loading forecast...', 'Dự báo chung cho thành phố, có thể thay đổi. Nguồn: Japan Meteorological Corporation, lấy qua': 'City-wide forecast, subject to change. Source: Japan Meteorological Corporation, via',
     'Chưa tải được dự báo, bạn xem ở link nguồn bên dưới nhé.': 'Could not load the forecast; please check the source link below.',
     // seasons section
-    'Khám phá Kyoto qua bốn mùa': 'Kyoto through the four seasons', '🌸 Mùa Xuân': '🌸 Spring', '🌿 Mùa Hè': '🌿 Summer', '🍁 Mùa Thu': '🍁 Autumn', '❄️ Mùa Đông': '❄️ Winter',
+    'Khám phá Kyoto qua bốn mùa': 'Kyoto through the four seasons', '🌸 Mùa Xuân': '🌸 Spring', '🌿 Mùa Hè': '🌿 Summer', '🍁 Mùa Thu': '🍁 Autumn', '❄️ Mùa Đông': '❄️ Winter', '🌸 Xuân': '🌸 Spring', '🌿 Hè': '🌿 Summer', '🍁 Thu': '🍁 Autumn', '❄️ Đông': '❄️ Winter',
     'Nhịp khách mùa này': 'Crowds this season', 'Hoa & Sự kiện': 'Flowers & events', 'Thời tiết & Trang phục': 'Weather & what to wear', 'Mẹo né đông': 'Beat-the-crowd tip',
     'Đi chậm, khám phá sâu': 'Slow down, look closer', 'Góc đẹp ít người biết & điểm chụp ảnh': 'Little-known beauty spots & photo points', 'Điểm đến tiêu biểu': 'Signature spots', 'Những nơi Kyoto được yêu thích': "Kyoto's best-loved places",
     'MÙA XUÂN · THÁNG 3 — THÁNG 5': 'SPRING · MARCH — MAY', 'Hoa mơ, Sakura & nhịp xuân dịu nhẹ ven sông Kamo': 'Plum blossoms, sakura & a gentle spring along the Kamo River',
