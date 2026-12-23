@@ -174,7 +174,10 @@ const EN = {
     'Chia sẻ cộng đồng': 'Community tip', '0 thẻ': '0 tags', 'chưa có': 'n/a',
     'Cuối tuần / ngày lễ: điểm nổi tiếng sẽ đông hơn, nên đi sớm.': 'Weekend / holiday: famous spots get busier, go early.', 'Ngày thường: tham quan thoáng hơn.': 'Weekday: sightseeing is calmer.',
     'Tiếng Việt': 'Tiếng Việt', 'Trang chính thức →': 'Official site →', 'Tắt hiệu ứng': 'Turn off effects', 'Bật hiệu ứng': 'Turn on effects', 'Tiết khí': 'Solar term',
-    'Lọc loại sự kiện': 'Filter event types', '☔ Khả năng mưa': '☔ Chance of rain', 'Tết Nhật': 'Japanese New Year', 'Đang trong mùa': 'In season now', 'Không tải được renderer.js': 'Could not load renderer.js', 'Đang hiển thị': 'Showing',
+    'Lọc loại sự kiện': 'Filter event types', 'Kiểu bản đồ': 'Map type', '🗺️ Theo khu vực': '🗺️ By area', '📍 Toàn cảnh sự kiện': '📍 All events', 'Loại địa điểm': 'Place type', 'Hoa theo mùa': 'Seasonal flowers',
+    'Mọi thời điểm': 'Any time', '30 ngày tới': 'Next 30 days', 'Theo tháng': 'By month', 'Bản đồ toàn cảnh Kyoto': 'Kyoto overview map', 'Đang tải dữ liệu…': 'Loading data…', 'Đang diễn ra': 'Ongoing',
+    'Không có địa điểm nào trong khoảng thời gian / loại đã chọn.': 'No places in the chosen time / type.', 'trong 30 ngày tới': 'within 30 days', 'sau đó': 'later', 'đã qua': 'over', 'đang diễn ra': 'ongoing',
+    'Google Maps ↗': 'Google Maps ↗', 'Dữ liệu: Japan in Seasons': 'Data: Japan in Seasons', 'Trang chính thức ↗': 'Official site ↗', '☔ Khả năng mưa': '☔ Chance of rain', 'Tết Nhật': 'Japanese New Year', 'Đang trong mùa': 'In season now', 'Không tải được renderer.js': 'Could not load renderer.js', 'Đang hiển thị': 'Showing',
     '07:30 — 09:30 sáng': '07:30 — 09:30 am', '08:30 — 10:30 sáng': '08:30 — 10:30 am', '08:00 — 09:30 sáng': '08:00 — 09:30 am', '09:30 — 11:30 sáng': '09:30 — 11:30 am',
 };
 
@@ -186,6 +189,10 @@ const PAT = [
     [/^(Chủ nhật|Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy) (\d{1,2}\/\d{1,2})(, ngày lễ)?(?:, (\d+) sự kiện)?$/, (m, d, dt, h, n) => `${EN[d]} ${dt}${h ? ', holiday' : ''}${n ? ', ' + plural(n, 'event') : ''}`],
     [/^🌸 Nở rộ (.+)$/, '🌸 Full bloom $1'], [/^Bắt đầu nở (\S+)$/, 'First bloom $1'], [/^Bắt đầu nở (\S+) → nở rộ (\S+)$/, 'First bloom $1 → full bloom $2'],
     [/^Nở rộ, đẹp nhất: (.+)$/, 'Full bloom, at its best: $1'], [/^Lá phong đẹp nhất: (.+)$/, 'Maple at its best: $1'], [/^Ngân hạnh vàng đẹp nhất: (.+)$/, 'Ginkgo at its best: $1'],
+    [/^(\d+) địa điểm$/, (m, n) => plural(n, 'place')], [/^Chưa tải được: (.+)$/, 'Could not load: $1'], [/^Không tải được bản đồ: (.+)$/, 'Could not load the map: $1'],
+    [/^📅 (.+?)( · (đẹp nhất|nở rộ) (\S+))?$/, (m, d, x, w, p) => `📅 ${d}${x ? ` · ${w === 'nở rộ' ? 'full bloom' : 'peak'} ${p}` : ''}`],
+    [/^(Lễ hội|Hoa anh đào|Lá đỏ|Hoa theo mùa|Hái quả) · (.+)$/, (m, k, x) => `${EN[k]} · ${x}`],
+    [/^· Ngày hoa, lá là dự báo; ngày lễ hội và mùa hái quả lấy theo năm gần nhất\.$/, '· Flower and leaf dates are forecasts; festival and fruit-season dates are for the nearest year.'],
     [/^Khả năng mưa theo khung giờ: (.+)$/, 'Chance of rain by time slot: $1'],
     [/^Độ nổi tiếng (\d)\/3$/, 'Popularity $1/3'], [/^Độ nổi tiếng (\d) trên 3$/, 'Popularity $1 out of 3'], [/^\(trung bình (.+)\)$/, '(avg $1)'],
     [/^(.+), (-?\d+)°C$/, (m, w, c) => `${EN[w] || w}, ${c}°C`],
