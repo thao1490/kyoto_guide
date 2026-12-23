@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="ThaHiKyo — Tha hồ du hí Kyoto: Cẩm nang bốn mùa, góc đẹp ít người biết và lịch trình gọn gàng cho người Việt.">
     <title>ThaHiKyo — Tha hồ du hí Kyoto</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +114,7 @@
 
         .nav-link-item {
             position: relative;
-            padding: 6px 12px;
+            padding: 6px clamp(8px, 0.9vw, 12px);
             border-radius: 9999px;
             transition: all 0.25s ease;
             white-space: nowrap;
@@ -157,19 +158,277 @@
             html { font-size: 16.5px; }
         }
 
-        /* Canvas hiệu ứng thời tiết/mùa phủ nhẹ trên nền */
-        #season-fx-canvas {
+        /* Hiệu ứng động: lớp sau (trời, mây, trăng, trang trí) nằm dưới nội dung; lớp trước (hạt) phủ rất nhẹ */
+        #fx-back-canvas, #season-fx-canvas {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 20;
         }
+        #fx-back-canvas { z-index: 0; }
+        #season-fx-canvas { z-index: 20; }
+        body > footer { position: relative; z-index: 10; }
+
+        /* Neo (#hidden-gems, #calendar-section...): chừa chỗ cho header dính để tiêu đề mục không bị che */
+        html { scroll-behavior: smooth; }
+        main [id], footer [id] { scroll-margin-top: calc(var(--header-h, 64px) + 14px); }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+        /* Lịch sự kiện */
+        #calendar-app .g-kyoto { --g: #C8423A; } #calendar-app .g-nature { --g: #C9668A; } #calendar-app .g-holiday { --g: #B42318; }
+        #calendar-app .g-intl { --g: #4F5FB3; }
+        .cal-nav { width: 2.1rem; height: 2.1rem; border-radius: 9999px; border: 1px solid var(--border-soft); background: var(--bg-surface); font-size: 1.2rem; line-height: 1; color: var(--deep-tone); cursor: pointer; }
+        .cal-pill { margin-left: .35rem; padding: .3rem .8rem; border-radius: 9999px; font-size: .8rem; font-weight: 600; background: var(--accent-soft); color: var(--deep-tone); cursor: pointer; }
+        .cal-nav:hover, .cal-pill:hover { background: var(--accent-soft); border-color: var(--accent-primary); }
+        .cal-filter { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem; border-radius: 9999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--border-soft); background: var(--bg-surface); color: #24292F; cursor: pointer; }
+        .cal-filter i { width: .6rem; height: .6rem; border-radius: 9999px; background: var(--g); }
+        .cal-filter[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+        .cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+        .cal-head span { text-align: center; font-size: .75rem; font-weight: 700; color: #57606A; padding-bottom: .25rem; }
+        .cal-head .is-red, .cal-cell.is-red .cal-num { color: #B42318; }
+        .cal-head .is-sat, .cal-cell.is-sat .cal-num { color: #2F5FA8; }
+        .cal-cell { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-height: 5.6rem; padding: .35rem .35rem .55rem; border-radius: .8rem; border: 1px solid var(--border-soft); background: var(--bg-main); text-align: left; cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+        .cal-cell:hover { border-color: var(--accent-primary); }
+        .cal-cell:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
+        .cal-cell.is-out { opacity: .45; }
+        .cal-cell.is-today { box-shadow: inset 0 0 0 2px var(--accent-primary); }
+        .cal-cell.is-selected { background: var(--accent-soft); border-color: var(--accent-primary); }
+        .cal-num { font-size: .85rem; font-weight: 700; color: #24292F; display: flex; align-items: center; gap: .2rem; line-height: 1.2; }
+        .cal-hol { font-size: .6rem; font-weight: 700; color: #fff; background: #B42318; border-radius: .25rem; padding: 0 .2rem; }
+        .cal-wx { position: absolute; top: .3rem; right: .35rem; font-size: .7rem; line-height: 1.2; color: #57606A; display: flex; align-items: center; gap: 1px; }
+        .cal-chips { display: grid; gap: 2px; min-width: 0; }
+        .cal-chip { display: flex; gap: .2rem; align-items: center; min-width: 0; font-size: .68rem; line-height: 1.35; padding: 0 .3rem; border-radius: .35rem; color: #24292F; background: color-mix(in srgb, var(--g) 14%, white); border-left: 2px solid var(--g); }
+        .cal-chip-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cal-more { font-size: .65rem; color: #57606A; padding-left: .3rem; }
+        .cal-dots { display: none; gap: 2px; }
+        .cal-dots i { width: 5px; height: 5px; border-radius: 9999px; background: var(--g); }
+        .cal-bands { position: absolute; left: 0; right: 0; bottom: 3px; display: grid; gap: 2px; }
+        .cal-bands i { height: 3px; background: color-mix(in srgb, var(--g) 55%, transparent); }
+        .cal-bands i.is-start { margin-left: 4px; border-radius: 9999px 0 0 9999px; }
+        .cal-bands i.is-end { margin-right: 4px; border-radius: 0 9999px 9999px 0; }
+        .cal-detail { border: 1px solid var(--border-soft); background: var(--bg-main); border-radius: 1rem; padding: .9rem 1rem; display: grid; gap: .5rem; min-width: 0; overflow-wrap: anywhere; }
+        .cal-ev { padding-left: .6rem; border-left: 3px solid var(--g); display: grid; gap: .15rem; min-width: 0; }
+        .cal-ongoing { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .75rem; color: #57606A; min-width: 0; }
+        .cal-tag { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .05rem .5rem; border-radius: 9999px; background: color-mix(in srgb, var(--g) 12%, white); color: #24292F; }
+        .cal-uplist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .5rem; }
+        .cal-up { width: 100%; min-width: 0; display: flex; align-items: center; gap: .65rem; text-align: left; padding: .45rem .6rem; border-radius: .8rem; border: 1px solid var(--border-soft); border-left: 3px solid var(--g); background: var(--bg-main); color: #24292F; cursor: pointer; transition: border-color .15s, background .15s; }
+        .cal-up:hover { background: var(--accent-soft); border-color: var(--accent-primary); border-left-color: var(--g); }
+        .cal-up-d { flex: none; width: 2.6rem; display: grid; text-align: center; line-height: 1.1; font-size: .68rem; color: #57606A; }
+        .cal-up-d b { font-size: 1.15rem; color: var(--deep-tone); }
+        .cal-up-t { display: grid; min-width: 0; flex: 1; }
+        .cal-up-n { font-size: .88rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cal-up-t small { font-size: .72rem; color: #57606A; }
+        @media (max-width: 640px) {
+            .cal-cell { min-height: 3.3rem; padding: .25rem .25rem .5rem; border-radius: .6rem; }
+            .cal-chips, .cal-wx span { display: none; }
+            .cal-dots { display: flex; }
+            .cal-wx { top: .2rem; right: .2rem; font-size: .6rem; }
+        }
+
+        /* Khám phá theo mùa */
+        #discover-section [hidden] { display: none !important; }
+        .sd-topics { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+        .sd-topics::-webkit-scrollbar { display: none; }
+        .sd-topic { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .95rem; border-radius: 9999px; border: 1px solid var(--border-soft); background: var(--bg-main); font-size: .9rem; font-weight: 600; color: #57606A; cursor: pointer; transition: all .15s; }
+        .sd-topic:hover { border-color: var(--accent-primary); color: var(--deep-tone); }
+        .sd-topic[aria-selected="true"] { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-primary) 25%, transparent); }
+        .sd-views { display: flex; flex-wrap: wrap; gap: .25rem; padding: 3px; border-radius: 9999px; background: var(--bg-main); border: 1px solid var(--border-soft); width: fit-content; max-width: 100%; }
+        .sd-view { padding: .3rem .85rem; border-radius: 9999px; font-size: .82rem; font-weight: 600; color: #57606A; cursor: pointer; }
+        .sd-view[aria-pressed="true"] { background: var(--bg-surface); color: var(--deep-tone); box-shadow: 0 1px 4px rgba(36,41,47,.12); }
+        .sd-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; padding: .85rem; border-radius: 1rem; background: var(--bg-main); border: 1px solid var(--border-soft); }
+        .sd-field { display: grid; gap: .25rem; min-width: 10rem; flex: 1 1 10rem; max-width: 16rem; font-size: .75rem; font-weight: 600; color: #57606A; position: relative; }
+        .sd-field select, .sd-field input { width: 100%; padding: .5rem .7rem; font-size: .9rem; border-radius: .75rem; border: 1px solid var(--border-soft); background: #fff; color: #24292F; }
+        .sd-field select:focus, .sd-field input:focus { outline: 2px solid var(--accent-primary); outline-offset: 0; }
+        .sd-dates { max-width: 22rem; flex-basis: 18rem; }
+        .sd-date-native { display: flex; align-items: center; gap: .4rem; }
+        .sd-dates.is-enhanced .sd-date-native { display: none; }
+        .sd-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .8rem; border-radius: 9999px; border: 1px solid var(--border-soft); background: var(--bg-surface); font-size: .8rem; font-weight: 600; color: var(--deep-tone); cursor: pointer; text-decoration: none; white-space: nowrap; }
+        .sd-chip:hover { background: var(--accent-soft); border-color: var(--accent-primary); }
+        .sd-notice { display: grid; justify-items: start; gap: .6rem; padding: 1rem 1.1rem; border-radius: 1rem; border: 1px dashed var(--border-soft); background: var(--bg-main); font-size: .9rem; color: #57606A; }
+        .sd-results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; font-size: .85rem; color: #57606A; }
+        .sd-find input { padding: .45rem .8rem; border-radius: 9999px; border: 1px solid var(--border-soft); font-size: .85rem; min-width: 14rem; background: #fff; }
+        .sd-group { margin-top: .5rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--deep-tone); display: flex; align-items: center; gap: .4rem; }
+        .sd-group span { font-weight: 600; color: #57606A; background: var(--accent-soft); border-radius: 9999px; padding: 0 .45rem; letter-spacing: 0; }
+        .sd-intro { font-size: .82rem; color: #57606A; }
+        .sd-bullets { display: grid; gap: .3rem; font-size: .88rem; padding-left: 1rem; list-style: disc; }
+        .sd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+        .sd-card { display: flex; flex-direction: column; gap: .55rem; padding: .9rem 1rem; border-radius: 1rem; border: 1px solid var(--border-soft); background: var(--bg-main); min-width: 0; overflow-wrap: anywhere; transition: border-color .15s, box-shadow .15s, transform .15s; }
+        .sd-card:hover { border-color: var(--accent-primary); box-shadow: 0 6px 18px rgba(36,41,47,.08); transform: translateY(-1px); }
+        .sd-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+        .sd-card h4 { font-size: .98rem; font-weight: 700; color: #24292F; line-height: 1.35; }
+        .sd-sub { margin-top: -.4rem; font-size: .75rem; color: #57606A; }
+        .sd-card dl { display: grid; gap: .3rem; font-size: .84rem; }
+        .sd-card dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; }
+        .sd-card dl .sd-plain { grid-template-columns: 1fr; }
+        .sd-card dt { color: #57606A; font-size: .76rem; padding-top: .1rem; }
+        .sd-card dd { color: #24292F; min-width: 0; }
+        .sd-links { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .2rem; }
+        .sd-badge { flex: none; display: inline-block; padding: .1rem .55rem; border-radius: 9999px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+        .s-wait { background: #EEF2F6; color: #475467; } .s-soon { background: #FEF3C7; color: #92400E; } .s-open { background: #FCE7F3; color: #9D174D; }
+        .s-full { background: #FBCFE8; color: #831843; } .s-past { background: #F2F4F7; color: #98A2B3; }
+        .sd-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
+        .sd-steps::before { content: ''; position: absolute; left: 12%; right: 12%; top: .55rem; height: 2px; background: var(--border-soft); }
+        .sd-steps li { position: relative; display: grid; justify-items: center; text-align: center; gap: .1rem; padding-top: 1.1rem; }
+        .sd-steps li::before { content: ''; position: absolute; top: .3rem; width: .6rem; height: .6rem; border-radius: 9999px; background: #fff; border: 2px solid var(--accent-primary); }
+        .sd-steps li.is-peak::before { background: var(--accent-primary); width: .75rem; height: .75rem; top: .22rem; }
+        .sd-steps small { font-size: .68rem; color: #57606A; } .sd-steps b { font-size: .9rem; color: var(--deep-tone); }
+        .sd-meters { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+        .sd-meter span { display: flex; justify-content: space-between; font-size: .72rem; color: #57606A; }
+        .sd-meter span b { color: #24292F; }
+        .sd-meter > i { display: block; height: 6px; border-radius: 9999px; background: #EEF2F6; overflow: hidden; margin-top: .2rem; }
+        .sd-meter > i > i { display: block; height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #F4B6C6, #D9668A); }
+        .sd-tags { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+        .sd-tag { font-size: .76rem; font-weight: 600; padding: .1rem .55rem; border-radius: 9999px; background: var(--accent-soft); color: var(--deep-tone); }
+        .sd-stars { color: #E0A21B; letter-spacing: .08em; font-size: .9rem; } .sd-stars span { color: #D0D5DD; }
+        .sd-more { justify-self: center; margin: .25rem auto 0; display: flex; }
+        .sd-filtered { display: none !important; }
+        .sd-skel { min-height: 8rem; } .sd-skel i { display: block; height: .7rem; border-radius: .4rem; background: linear-gradient(90deg, #EEF2F6, #F8FAFC, #EEF2F6); background-size: 200% 100%; animation: sd-shimmer 1.2s infinite; }
+        .sd-skel i:first-child { width: 60%; height: .9rem; } .sd-skel i:nth-child(2) { width: 85%; } .sd-skel i:nth-child(3) { width: 40%; }
+        @keyframes sd-shimmer { to { background-position: -200% 0; } }
+        /* danh sách thành phố anh đào */
+        .sd-seg { display: inline-flex; padding: 3px; border-radius: 9999px; border: 1px solid var(--border-soft); background: var(--bg-main); }
+        .sd-seg button { padding: .25rem .8rem; border-radius: 9999px; font-size: .8rem; font-weight: 600; color: #57606A; cursor: pointer; }
+        .sd-seg button[aria-pressed="true"] { background: var(--accent-primary); color: #fff; }
+        .sd-highlight { padding: .6rem .9rem; border-radius: .9rem; background: var(--accent-soft); color: var(--deep-tone); font-size: .9rem; }
+        .sd-rows { display: grid; gap: .4rem; }
+        .sd-row { display: grid; grid-template-columns: minmax(8rem, 1.1fr) 5.5rem minmax(11rem, 1.2fr) minmax(8rem, 2fr) 10rem; align-items: center; gap: .75rem; padding: .55rem .8rem; border-radius: .9rem; border: 1px solid var(--border-soft); background: var(--bg-main); }
+        .sd-row.is-home { border-color: var(--accent-primary); box-shadow: inset 3px 0 0 var(--accent-primary); }
+        .sd-row-name { display: grid; min-width: 0; } .sd-row-name b { font-size: .95rem; color: #24292F; } .sd-row-name span { font-size: .72rem; color: #57606A; }
+        .sd-row .sd-badge { justify-self: start; }
+        .sd-row-dates { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; font-size: .85rem; font-weight: 600; color: #24292F; }
+        .sd-row-dates small, .sd-row-meta small { display: block; font-size: .68rem; font-weight: 500; color: #57606A; }
+        .sd-row-meta { font-size: .82rem; font-weight: 600; color: var(--deep-tone); text-align: right; }
+        .sd-track, .sd-axis { position: relative; height: 10px; border-radius: 9999px; background: #EEF2F6; }
+        .sd-axis { background: none; height: 1rem; font-size: .68rem; color: #57606A; }
+        .sd-axis-row { background: none !important; border: 0 !important; box-shadow: none !important; padding-block: 0; }
+        .sd-axis span { position: absolute; transform: translateX(-50%); }
+        .sd-track i, .sd-legend i { position: absolute; top: 0; height: 100%; border-radius: 9999px; }
+        .sd-seg-open { background: #F7C6D3; } .sd-seg-full { background: #D9668A; }
+        .sd-track.is-koyo i { height: 4px; } .sd-track.is-koyo .sd-seg-maple { top: 0; } .sd-track.is-koyo .sd-seg-ginkgo { top: 6px; }
+        .sd-seg-maple { background: #D2553A; } .sd-seg-ginkgo { background: #E6B422; }
+        .sd-lis { display: grid; gap: .4rem; }
+        .sd-li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; padding: .55rem .8rem; border-radius: .8rem; border: 1px solid var(--border-soft); background: var(--bg-main); font-size: .88rem; }
+        .sd-li b { color: #24292F; } .sd-li span { color: #57606A; }
+        .sd-details { border: 1px solid var(--border-soft); border-radius: .9rem; background: var(--bg-main); padding: .6rem .9rem; }
+        .sd-details summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--deep-tone); }
+        .sd-details summary span { font-weight: 400; color: #57606A; }
+        .sd-details[open] summary { margin-bottom: .5rem; }
+        .sd-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+        .sd-figure { border: 1px solid var(--border-soft); border-radius: 1rem; overflow: hidden; background: #fff; }
+        .sd-figure img { width: 100%; height: 14rem; object-fit: contain; background: #F8FAFC; }
+        .sd-figure figcaption { padding: .45rem .75rem; font-size: .8rem; font-weight: 600; color: var(--deep-tone); }
+        .sd-today { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--deep-tone); border-radius: 2px; }
+        .sd-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; font-size: .72rem; color: #57606A; }
+        .sd-legend i, .sd-legend .sd-today { position: static; display: inline-block; width: 1.4rem; height: .5rem; vertical-align: middle; }
+        .sd-legend .sd-today { width: 2px; height: .8rem; }
+        @media (max-width: 900px) {
+            .sd-row { grid-template-columns: 1fr auto; gap: .4rem .75rem; }
+            .sd-row-dates, .sd-track { grid-column: 1 / -1; }
+            .sd-row-meta { grid-column: 1 / -1; text-align: left; display: flex; gap: .5rem; align-items: baseline; }
+            .sd-axis-row { display: none; }
+            .sd-field { max-width: none; }
+        }
+        /* bộ chọn ngày trên máy tính (experience/date-range.js) */
+        .drp-trigger { display: none; }
+        .sd-dates.is-enhanced .drp-trigger { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .5rem .75rem; border-radius: .75rem; border: 1px solid var(--border-soft); background: #fff; font-size: .9rem; color: #24292F; cursor: pointer; text-align: left; }
+        .drp-trigger:hover, .drp-trigger[aria-expanded="true"] { border-color: var(--accent-primary); }
+        .drp-count { margin-left: auto; font-size: .72rem; font-weight: 700; padding: .05rem .5rem; border-radius: 9999px; background: var(--accent-soft); color: var(--deep-tone); }
+        .drp-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(15, 23, 42, .4); animation: drp-fade .15s ease both; }
+        .drp-overlay[hidden] { display: none; }
+        @keyframes drp-fade { from { opacity: 0; } }
+        html.drp-lock { overflow: hidden; }
+        .drp-pop { position: relative; display: flex; flex-direction: column; width: min(100%, 52rem); max-height: calc(100vh - 32px); overflow: auto; overscroll-behavior: contain; border-radius: 1.25rem; border: 1px solid var(--border-soft); background: var(--bg-surface); box-shadow: 0 24px 60px rgba(15, 23, 42, .28); font-weight: 400; animation: drp-in .18s ease both; }
+        .drp-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .9rem .75rem 1.1rem; border-bottom: 1px solid var(--border-soft); }
+        .drp-head p { font-weight: 700; color: #24292F; }
+        .drp-x { width: 2rem; height: 2rem; border-radius: 9999px; color: #57606A; cursor: pointer; } .drp-x:hover { background: var(--accent-soft); color: var(--deep-tone); }
+        .drp-body { display: flex; min-height: 0; }
+        .drp-months { display: grid; grid-template-columns: repeat(2, minmax(14.5rem, 16.5rem)); gap: 1.5rem; justify-content: center; }
+        .drp-month { width: auto !important; }
+        @media (max-width: 640px) {
+            .drp-overlay { padding: 0; place-items: end stretch; }
+            .drp-pop { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 1.25rem 1.25rem 0 0; border-bottom: 0; animation-name: drp-up; }
+            .drp-main { padding: .6rem .75rem 0; }
+            .drp-months { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+            .drp-day { height: 2.6rem; font-size: .95rem; }
+            .drp-foot { position: sticky; bottom: 0; background: var(--bg-surface); margin: .5rem -.75rem 0; padding: .7rem .75rem calc(.7rem + env(safe-area-inset-bottom)); flex-wrap: wrap; }
+        }
+        @keyframes drp-up { from { transform: translateY(100%); } }
+        @media (max-width: 900px) {
+            .drp-body { flex-direction: column; }
+            .drp-presets { display: flex !important; flex-wrap: wrap; min-width: 0 !important; border-right: 0 !important; border-bottom: 1px solid var(--border-soft); padding: .55rem .7rem !important; }
+            .drp-presets button { padding: .3rem .65rem !important; font-size: .8rem !important; border: 1px solid var(--border-soft); border-radius: 9999px !important; }
+        }
+        @keyframes drp-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+        .lang-switch { display: inline-flex; padding: 2px; border-radius: 9999px; border: 1px solid var(--border-soft); background: var(--bg-surface); flex-shrink: 0; }
+        .lang-switch button { min-width: 2rem; height: 1.85rem; padding: 0 .45rem; border-radius: 9999px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: #57606A; cursor: pointer; transition: background-color .15s, color .15s; }
+        .lang-switch button:hover { color: var(--deep-tone); }
+        .lang-switch button[aria-pressed="true"] { background: var(--accent-primary); color: #fff; }
+        @media (max-width: 420px) { .lang-switch button { min-width: 1.6rem; height: 1.6rem; padding: 0 .3rem; font-size: .65rem; } }
+        @media (max-width: 389px) { .logo-sub { display: none; } .lang-switch button[aria-pressed="true"] { display: none; } }   /* tiny phones: one button that switches to the other language */
+        .lang-switch button:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
+        .drp-presets { display: grid; align-content: start; gap: .15rem; padding: .75rem .5rem; min-width: 11.5rem; background: var(--bg-main); border-right: 1px solid var(--border-soft); }
+        .drp-presets button { text-align: left; padding: .45rem .7rem; border-radius: .6rem; font-size: .85rem; color: #24292F; cursor: pointer; }
+        .drp-presets button:hover { background: var(--accent-soft); } .drp-presets button.is-on { background: var(--accent-primary); color: #fff; }
+        .drp-main { position: relative; padding: .8rem 1rem .9rem; }
+        .drp-nav { position: absolute; top: .65rem; left: .7rem; right: .7rem; display: flex; justify-content: space-between; pointer-events: none; }
+        .drp-nav button { pointer-events: auto; width: 2rem; height: 2rem; border-radius: 9999px; font-size: 1.2rem; color: var(--deep-tone); cursor: pointer; }
+        .drp-nav button:hover { background: var(--accent-soft); }
+        .drp-mtitle { text-align: center; font-weight: 700; color: #24292F; font-size: .95rem; line-height: 2rem; margin-bottom: .3rem; }
+        .drp-week, .drp-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+        .drp-week span { text-align: center; font-size: .7rem; font-weight: 700; color: #57606A; padding-bottom: .3rem; }
+        .drp-days { row-gap: 2px; }
+        .drp-day { height: 2.25rem; font-size: .85rem; color: #24292F; cursor: pointer; border-radius: .6rem; position: relative; }
+        .drp-day:hover { background: var(--accent-soft); }
+        .drp-day:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -2px; }
+        .drp-day.is-past { color: #98A2B3; }
+        .drp-week .is-red, .drp-day.is-red { color: #B42318; } .drp-week .is-sat, .drp-day.is-sat { color: #2F5FA8; }
+        .drp-day.is-today { font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--accent-primary); }
+        .drp-day.in-range { background: var(--accent-soft); border-radius: 0; }
+        .drp-day.is-from, .drp-day.is-to { background: var(--accent-primary); color: #fff; font-weight: 700; }
+        .drp-day.is-from { border-radius: .6rem 0 0 .6rem; } .drp-day.is-to { border-radius: 0 .6rem .6rem 0; } .drp-day.is-from.is-to { border-radius: .6rem; }
+        .drp-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--border-soft); font-size: .85rem; color: #24292F; }
+        .drp-foot span { color: #57606A; }
+        .drp-btn { padding: .4rem .95rem; border-radius: 9999px; font-size: .85rem; font-weight: 600; color: var(--deep-tone); cursor: pointer; }
+        .drp-btn:hover { background: var(--accent-soft); }
+        .drp-btn.is-primary { margin-left: .3rem; background: var(--accent-primary); color: #fff; } .drp-btn.is-primary:disabled { opacity: .4; cursor: default; }
+
+        /* Thẻ "Kyoto lúc này" */
+        .fx-prompt {
+            position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40;
+            width: min(21rem, calc(100vw - 24px));
+            background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft); border-radius: 1.25rem;
+            box-shadow: 0 10px 30px rgba(36, 41, 47, 0.12);
+            animation: fx-prompt-in .5s ease both;
+        }
+        .fx-prompt .fx-body { padding: .85rem 1rem; display: grid; gap: .45rem; }
+        .fx-prompt .fx-pill { display: none; }
+        .fx-prompt[data-min] { width: auto; border-radius: 9999px; }
+        .fx-prompt[data-min] .fx-body { display: none; }
+        .fx-prompt[data-min] .fx-pill { display: inline-flex; gap: .4rem; align-items: center; padding: .45rem .85rem; font-size: .85rem; font-weight: 600; color: var(--deep-tone); cursor: pointer; }
+        .fx-prompt .fx-icon-btn { width: 1.75rem; height: 1.75rem; border-radius: 9999px; color: var(--deep-tone); background: var(--accent-soft); line-height: 1; cursor: pointer; flex: none; }
+        .fx-prompt .fx-chip { font-size: .8rem; font-weight: 600; padding: .3rem .7rem; border-radius: 9999px; border: 1px solid var(--border-soft); background: var(--bg-surface); color: var(--deep-tone); cursor: pointer; }
+        .fx-prompt .fx-chip:hover, .fx-prompt .fx-icon-btn:hover { background: var(--accent-soft); }
+        .fx-prompt .fx-warn { font-size: .85rem; padding: .35rem .6rem; border-radius: .75rem; background: #FEF3C7; color: #78350F; }
+        .fx-prompt .fx-warn.is-critical { background: #FEE2E2; color: #7F1D1D; font-weight: 600; }
+        .fx-prompt button:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+        @keyframes fx-prompt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* Bảng xem thử hiệu ứng cho nhà phát triển (?fx-preview) */
+        .fx-preview { position: fixed; right: 12px; bottom: 12px; z-index: 60; width: 19rem; max-height: 70vh; overflow: auto; padding: .75rem; border-radius: 1rem; background: rgba(20, 24, 32, .92); color: #E5E7EB; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; display: grid; gap: .35rem; }
+        .fx-preview label { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+        .fx-preview select, .fx-preview input { background: #111827; color: #E5E7EB; border: 1px solid #374151; border-radius: .4rem; padding: .1rem .3rem; max-width: 11rem; }
+        .fx-preview span { color: #9CA3AF; }
+        .fx-preview pre { white-space: pre-wrap; font-size: 11px; color: #A7F3D0; margin: 0; }
+
+        @media (prefers-reduced-motion: reduce) { .fx-prompt { animation: none; } }
     </style>
 </head>
 <body class="antialiased pb-20">
     <!-- Hiệu ứng tuyết / hoa anh đào / lá phong / đom đóm mùa hè -->
+    <canvas id="fx-back-canvas" aria-hidden="true"></canvas>
     <canvas id="season-fx-canvas" aria-hidden="true"></canvas>
 
     <!-- =====================================================================
@@ -179,13 +438,22 @@
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
             <!-- Logo & Tên -->
             <a href="#" class="flex items-center gap-2 shrink-0">
-                <div class="w-9 h-9 rounded-xl border border-dashed flex items-center justify-center font-bold text-xs"
-                     style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);">
-                    THK
-                </div>
+                <!-- Logo THK: cổng torii ghép từ T (xà trên + trụ giữa), H (hai cột + xà ngang) và K (cột phải + nét chân); màu đổi theo mùa -->
+                <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" role="img" aria-label="Logo ThaHiKyo">
+                    <rect width="48" height="48" rx="13" style="fill: var(--accent-soft);"/>
+                    <circle cx="34.5" cy="13" r="6.5" style="fill: var(--accent-primary);" opacity="0.32"/>
+                    <g style="fill: var(--deep-tone);">
+                        <path d="M6.5 12.6 Q24 17.2 41.5 12.6 L40.6 16.6 Q24 19.8 7.4 16.6 Z"/>
+                        <rect x="22.7" y="18" width="2.6" height="7"/>
+                        <rect x="11.5" y="23.4" width="25" height="2.8" rx="0.6"/>
+                        <path d="M14.6 18.6 H18 L17.4 39 H14.2 Z"/>
+                        <path d="M30 18.6 H33.4 L33.8 39 H30.6 Z"/>
+                    </g>
+                    <path d="M33.2 26.4 L40.6 38.6" style="stroke: var(--accent-primary);" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </svg>
                 <div class="leading-tight">
                     <span class="font-bold text-base sm:text-lg tracking-tight text-inkMain block">ThaHiKyo</span>
-                    <span class="block text-[10px] text-inkMuted">Tha hồ du hí Kyoto</span>
+                    <span class="logo-sub block text-[10px] text-inkMuted">Tha hồ du hí Kyoto</span>
                 </div>
             </a>
 
@@ -193,12 +461,14 @@
             <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-inkMuted p-1 rounded-full border"
                  style="background-color: color-mix(in srgb, var(--bg-surface) 80%, transparent); border-color: var(--border-soft);"
                  aria-label="Điều hướng chính">
-                <a class="nav-link-item is-active" data-nav-target="now-in-kyoto" href="#now-in-kyoto">Đi ngay lúc này</a>
-                <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems">Góc ít người biết</a>
-                <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section">Bốn mùa</a>
-                <a class="nav-link-item" data-nav-target="discover-section" href="#discover-section">Khắp Nhật</a>
-                <a class="nav-link-item" data-nav-target="forecast-map-section" href="#forecast-map-section">Bản đồ &amp; Lộ trình</a>
-                <a class="nav-link-item" data-nav-target="community-section" href="#community-section">Cộng đồng</a>
+                <!-- Nhãn ngắn để đủ chỗ cho cả 7 mục + chip thời tiết; title giữ tên đầy đủ, thứ tự theo đúng thứ tự trên trang -->
+                <a class="nav-link-item is-active" data-nav-target="now-in-kyoto" href="#now-in-kyoto" title="Đi ngay lúc này">Lúc này</a>
+                <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section" title="Kyoto bốn mùa">Bốn mùa</a>
+                <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems" title="Góc ít người biết">Góc vắng</a>
+                <a class="nav-link-item" data-nav-target="calendar-section" href="#calendar-section" title="Lịch sự kiện">Lịch</a>
+                <a class="nav-link-item" data-nav-target="discover-section" href="#discover-section" title="Khám phá theo mùa khắp Nhật Bản">Khắp Nhật</a>
+                <a class="nav-link-item" data-nav-target="forecast-map-section" href="#forecast-map-section" title="Bản đồ &amp; Lộ trình">Bản đồ</a>
+                <a class="nav-link-item" data-nav-target="community-section" href="#community-section" title="Chia sẻ từ cộng đồng">Cộng đồng</a>
             </nav>
 
             <!-- Cụm phải: Thời tiết thực tế + Nút menu dropdown cho mobile/tablet -->
@@ -211,7 +481,12 @@
                     </span>
                     <span class="font-bold text-inkMain" id="kyoto-temp">--°C</span>
                     <span class="hidden sm:inline text-slate-300">|</span>
-                    <span class="hidden sm:inline text-inkMuted" id="kyoto-desc">Kyoto</span>
+                    <span class="hidden sm:inline lg:hidden xl:inline text-inkMuted whitespace-nowrap" id="kyoto-desc">Kyoto</span>
+                </div>
+
+                <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language" data-i18n-skip>
+                    <button type="button" data-lang="vi" aria-pressed="true" title="Tiếng Việt">VI</button>
+                    <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
                 </div>
 
                 <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
@@ -240,6 +515,11 @@
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
                data-nav-target="seasons-section" href="#seasons-section" onclick="closeMobileMenu()">
                 <span>Bốn mùa</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="calendar-section" href="#calendar-section" onclick="closeMobileMenu()">
+                <span>Lịch sự kiện</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
             </a>
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
@@ -504,12 +784,40 @@
             <div id="popular-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
 
-                <section id="discover-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-            <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá theo mùa khắp Nhật Bản</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3"><label class="text-xs text-inkMuted">Chủ đề<select id="sd-cat" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Kiểu xem<select id="sd-view" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Tỉnh<select id="sd-pref" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Thành phố<select id="sd-city" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Từ ngày<input type="date" id="sd-start" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></label><label class="text-xs text-inkMuted">Đến ngày<input type="date" id="sd-end" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></label></div>
-            <button type="button" id="sd-go" class="px-4 py-2 rounded-xl text-white text-sm font-semibold cursor-pointer disabled:opacity-40" style="background-color: var(--accent-primary);">Xem kết quả</button>
-            <div id="sd-out" class="text-sm space-y-1 max-h-96 overflow-y-auto" aria-live="polite"></div>
-            <p class="text-xs text-inkMuted">Dữ liệu (tiếng Anh/Nhật) từ <a class="underline" href="https://seasons.kooexperience.com" target="_blank" rel="noopener noreferrer">Japan in Seasons</a>. Không phải bộ lọc nào cũng áp dụng cho mọi kiểu xem. Hãy kiểm tra lại trước khi đi.</p>
+        <!-- LỊCH SỰ KIỆN: lễ hội Kyoto, mùa hoa/lá theo dự báo, ngày lễ Nhật (experience/calendar.js) -->
+        <section id="calendar-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <div class="space-y-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Lịch sự kiện</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Ngày nào ở Kyoto có gì?</h2>
+                <p class="text-sm text-inkMuted max-w-2xl">Lễ hội, mùa hoa anh đào và lá đỏ theo dự báo, ngày lễ Nhật Bản. Chọn một ngày để xem chi tiết, thời tiết dự báo và mức độ đông.</p>
+            </div>
+            <div id="calendar-app" class="space-y-4" style="min-height: 34rem;">
+                <noscript><p class="text-sm text-inkMuted">Bật JavaScript để xem lịch sự kiện.</p></noscript>
+            </div>
+        </section>
+
+        <section id="discover-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <div class="space-y-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Khắp Nhật Bản</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá theo mùa khắp Nhật Bản</h2>
+                <p class="text-sm text-inkMuted max-w-2xl">Hoa anh đào, lá đỏ, lễ hội, hái quả và thời tiết, cập nhật từ dữ liệu dự báo mới nhất.</p>
+            </div>
+            <div id="sd-topics" class="sd-topics" role="tablist" aria-label="Chủ đề"></div>
+            <div id="sd-views" class="sd-views" aria-label="Kiểu xem"></div>
+            <div id="sd-filters" class="sd-filters">
+                <label class="sd-field" data-filter="pref"><span>Tỉnh</span><select id="sd-pref"><option value="">Mọi tỉnh</option><option value="Kyoto" selected>Kyoto</option></select></label>
+                <label class="sd-field" data-filter="city"><span>Thành phố</span><select id="sd-city"><option value="">Mọi thành phố</option></select></label>
+                <div class="sd-field sd-dates" data-filter="dates">
+                    <span>Ngày đi</span>
+                    <div class="sd-date-native"><input type="date" id="sd-start" aria-label="Từ ngày"><span aria-hidden="true">→</span><input type="date" id="sd-end" aria-label="Đến ngày"></div>
+                </div>
+                <label class="sd-field" data-filter="tree"><span>Loại cây</span><select id="sd-tree"><option value="">Tất cả</option><option value="maple">🍁 Lá phong (momiji)</option><option value="ginkgo">💛 Ngân hạnh (ichō)</option></select></label>
+                <label class="sd-field" data-filter="flower"><span>Loại hoa</span><select id="sd-flower"><option value="">Tất cả</option><option value="plum">Mơ (ume)</option><option value="nanohana">Cải dầu (nanohana)</option><option value="wisteria">Tử đằng (fuji)</option><option value="iris">Diên vĩ (hanashōbu)</option><option value="hydrangea">Cẩm tú cầu (ajisai)</option><option value="lavender">Oải hương</option><option value="sunflower">Hướng dương</option><option value="cosmos">Cánh bướm (cosmos)</option></select></label>
+                <label class="sd-field" data-filter="festType"><span>Loại lễ hội</span><select id="sd-fest"><option value="">Tất cả</option><option value="fireworks">🎆 Pháo hoa</option><option value="matsuri">🏮 Lễ hội truyền thống</option><option value="winter">❄️ Lễ hội mùa đông</option></select></label>
+                <button type="button" id="sd-clear" class="sd-chip self-end">Xóa bộ lọc</button>
+            </div>
+            <div id="sd-out" class="space-y-3" aria-live="polite"></div>
+            <p class="text-xs text-inkMuted">Dữ liệu từ <a class="underline" href="https://seasons.kooexperience.com" target="_blank" rel="noopener noreferrer">Japan in Seasons</a> và Japan Meteorological Corporation; tên địa điểm giữ nguyên tiếng Nhật/Anh. Ngày nở hoa, lá đỏ là dự báo, hãy kiểm tra lại trước khi đi.</p>
         </section>
 
 <!-- =====================================================================
@@ -649,8 +957,15 @@
         // 1. Thời tiết thực tế (Open-Meteo API)
         async function fetchKyotoWeather() {
             try {
-                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FTokyo');
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681'
+                    + '&current=temperature_2m,relative_humidity_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m'
+                    + '&hourly=weather_code,precipitation_probability,precipitation,cloud_cover'
+                    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset'
+                    + '&forecast_days=7&timezone=Asia%2FTokyo');
                 const data = await res.json();
+                // Hiệu ứng động (experience/app.js) dùng chung dữ liệu này, không gọi API thời tiết lần hai
+                window.__kyotoWeather = data;
+                window.dispatchEvent(new CustomEvent('kyoto-weather', { detail: data }));
                 const temp = Math.round(data.current.temperature_2m);
                 const code = data.current.weather_code;
                 let desc = 'Trời nắng', icon = 'sun';
@@ -670,6 +985,7 @@
             }
         }
         fetchKyotoWeather();
+        setInterval(() => { if (!document.hidden) fetchKyotoWeather(); }, 30 * 60 * 1000);
 
         // Dự báo hoa anh đào: đọc sakura.json trong repo trước, không có thì gọi thẳng API
         async function fetchSakura() {
@@ -680,7 +996,7 @@
                     if (!res.ok) continue;
                     const data = await res.json();
                     const k = data.regions.flatMap(r => r.cities).find(c => c.cityName === 'Kyoto');
-                    const d = v => v ? new Date(v).toLocaleDateString('vi-VN', { timeZone: 'Asia/Tokyo' }) : 'chưa có';
+                    const d = v => v ? new Date(v).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Tokyo' }) : 'chưa có';
                     el.textContent = `Bắt đầu nở: ${d(k.bloom.forecast)} · Nở rộ: ${d(k.fullBloom.forecast)}`;
                     return;
                 } catch (e) { /* thử nguồn tiếp theo */ }
@@ -968,197 +1284,9 @@
             lucide.createIcons();
         }
 
-        // 4. Hiệu ứng theo mùa êm mắt, mật độ thấp, không emoji lớn gây rối
-        let fxSeason = 'winter';
-        const canvas = document.getElementById('season-fx-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let fireworks = [];
-        let lastFireworkSpawn = 0;
-
-        function resizeFx() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeFx);
-        resizeFx();
-
-        function initParticles() {
-            // Mật độ nhẹ để nền chuyển động vừa đủ, dễ đọc chữ
-            const count = window.innerWidth < 640 ? 7 : 10;
-            particles = Array.from({ length: count }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 4.5 + 5.5,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: Math.random() * 0.45 + 0.32,
-                rot: Math.random() * Math.PI * 2,
-                vrot: (Math.random() - 0.5) * 0.012,
-                phase: Math.random() * Math.PI * 2
-            }));
-        }
-
-        function drawSnowflake(r) {
-            ctx.strokeStyle = 'rgba(92, 132, 177, 0.42)';
-            ctx.lineWidth = 1.25;
-            ctx.lineCap = 'round';
-            for (let i = 0; i < 6; i++) {
-                ctx.save();
-                ctx.rotate((Math.PI / 3) * i);
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(0, -r);
-                // 2 nhánh nhỏ hai bên trục chính
-                ctx.moveTo(0, -r * 0.55);
-                ctx.lineTo(-r * 0.28, -r * 0.78);
-                ctx.moveTo(0, -r * 0.55);
-                ctx.lineTo(r * 0.28, -r * 0.78);
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
-
-        function drawSakuraPetal(r) {
-            ctx.fillStyle = 'rgba(218, 128, 148, 0.36)';
-            ctx.beginPath();
-            ctx.moveTo(0, -r * 0.85);
-            ctx.bezierCurveTo(r * 0.85, -r * 0.45, r * 0.75, r * 0.65, 0, r * 0.9);
-            ctx.bezierCurveTo(-r * 0.75, r * 0.65, -r * 0.85, -r * 0.45, 0, -r * 0.85);
-            ctx.fill();
-        }
-
-        function drawMapleLeaf(r) {
-            ctx.fillStyle = 'rgba(196, 96, 66, 0.36)';
-            ctx.beginPath();
-            ctx.moveTo(0, -r);
-            ctx.lineTo(r * 0.32, -r * 0.35);
-            ctx.lineTo(r * 0.92, -r * 0.32);
-            ctx.lineTo(r * 0.48, r * 0.12);
-            ctx.lineTo(r * 0.65, r * 0.72);
-            ctx.lineTo(0, r * 0.42);
-            ctx.lineTo(-r * 0.65, r * 0.72);
-            ctx.lineTo(-r * 0.48, r * 0.12);
-            ctx.lineTo(-r * 0.92, -r * 0.32);
-            ctx.lineTo(-r * 0.32, -r * 0.35);
-            ctx.closePath();
-            ctx.fill();
-            // Cuống lá mảnh
-            ctx.strokeStyle = 'rgba(166, 76, 50, 0.34)';
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.moveTo(0, r * 0.42);
-            ctx.lineTo(0, r * 1.05);
-            ctx.stroke();
-        }
-
-        function spawnFireworkBurst() {
-            // Pháo hoa mềm mại với 2-3 sắc độ hài hòa cho mỗi chùm (xanh ngọc - xanh lam, cam ấm - hồng san hô, tím - xanh dương)
-            const palettes = [
-                ['#2EC4B6', '#4EA8DE', '#90E0EF'],
-                ['#FF8C61', '#F28482', '#F7C59F'],
-                ['#9B89B3', '#6C9BD2', '#CDB4DB']
-            ];
-            const palette = palettes[Math.floor(Math.random() * palettes.length)];
-            const cx = Math.random() * (canvas.width * 0.72) + canvas.width * 0.14;
-            const cy = Math.random() * (canvas.height * 0.34) + 95;
-            const rays = 20;
-            const sparks = Array.from({ length: rays }, (_, idx) => {
-                const angle = (Math.PI * 2 * idx) / rays + (Math.random() - 0.5) * 0.18;
-                const speed = Math.random() * 1.15 + 0.65;
-                const color = palette[idx % palette.length];
-                return {
-                    x: cx,
-                    y: cy,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    size: Math.random() * 1.1 + 1.8,
-                    color,
-                    trail: []
-                };
-            });
-            fireworks.push({ sparks, age: 0, maxAge: 88 });
-        }
-
-        function animateFx(now = 0) {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            if (fxSeason === 'summer') {
-                if (now - lastFireworkSpawn > 1900 && fireworks.length < 2) {
-                    spawnFireworkBurst();
-                    lastFireworkSpawn = now;
-                }
-                fireworks = fireworks.filter(fw => fw.age < fw.maxAge);
-                fireworks.forEach(fw => {
-                    fw.age += 1;
-                    const progress = fw.age / fw.maxAge;
-                    const fade = Math.max(0, Math.sin((1 - progress) * Math.PI * 0.5));
-                    fw.sparks.forEach(sp => {
-                        sp.trail.push({ x: sp.x, y: sp.y });
-                        if (sp.trail.length > 7) sp.trail.shift();
-
-                        sp.x += sp.vx;
-                        sp.y += sp.vy + 0.014 * fw.age;
-                        sp.vx *= 0.978;
-                        sp.vy *= 0.978;
-
-                        // Vẽ đuôi tia mảnh, mờ dần tự nhiên
-                        if (sp.trail.length > 1) {
-                            ctx.save();
-                            ctx.globalAlpha = fade * 0.45;
-                            ctx.strokeStyle = sp.color;
-                            ctx.lineWidth = 1.6;
-                            ctx.lineCap = 'round';
-                            ctx.beginPath();
-                            ctx.moveTo(sp.trail[0].x, sp.trail[0].y);
-                            for (let t = 1; t < sp.trail.length; t++) {
-                                ctx.lineTo(sp.trail[t].x, sp.trail[t].y);
-                            }
-                            ctx.stroke();
-                            ctx.restore();
-                        }
-
-                        // Đầu tia sáng dịu
-                        ctx.save();
-                        ctx.globalAlpha = fade * 0.85;
-                        ctx.fillStyle = sp.color;
-                        ctx.shadowBlur = 8;
-                        ctx.shadowColor = sp.color;
-                        ctx.beginPath();
-                        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-                    });
-                });
-            } else {
-                fireworks = [];
-                particles.forEach(p => {
-                    p.x += p.vx + Math.sin(p.y * 0.01 + p.phase) * 0.35;
-                    p.y += p.vy;
-                    p.rot += p.vrot;
-                    if (p.y > canvas.height + 24) { p.y = -20; p.x = Math.random() * canvas.width; }
-                    if (p.x > canvas.width + 24) p.x = -20;
-                    if (p.x < -24) p.x = canvas.width + 20;
-
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.rot);
-                    if (fxSeason === 'winter') {
-                        drawSnowflake(p.r);
-                    } else if (fxSeason === 'spring') {
-                        drawSakuraPetal(p.r * 1.15);
-                    } else if (fxSeason === 'autumn') {
-                        drawMapleLeaf(p.r * 1.05);
-                    }
-                    ctx.restore();
-                });
-            }
-            requestAnimationFrame(animateFx);
-        }
-        initParticles();
-        requestAnimationFrame(animateFx);
+        // 4. Hiệu ứng thời tiết / lễ hội / mùa: experience/app.js (engine + canvas renderer)
 
         function switchSeason(seasonKey) {
-            fxSeason = seasonKey;
             document.documentElement.setAttribute('data-season', seasonKey);
             document.querySelectorAll('.season-tab').forEach(btn => {
                 const active = btn.id === `tab-${seasonKey}`;
@@ -1322,7 +1450,7 @@
             if (header && !header.contains(e.target)) closeMobileMenu();
         });
 
-        const navSectionIds = ['now-in-kyoto', 'hidden-gems', 'seasons-section', 'discover-section', 'forecast-map-section', 'community-section'];
+        const navSectionIds = ['now-in-kyoto', 'seasons-section', 'hidden-gems', 'calendar-section', 'discover-section', 'forecast-map-section', 'community-section'];
         function setActiveNav(targetId) {
             document.querySelectorAll('[data-nav-target]').forEach(el => {
                 el.classList.toggle('is-active', el.getAttribute('data-nav-target') === targetId);
@@ -1348,11 +1476,39 @@
         });
         updateScrollSpy();
 
+        // Neo #...: đo chiều cao header (đổi theo màn hình) cho scroll-margin-top, và khi trang mở kèm #hash
+        // thì căn lại vị trí sau khi nội dung vẽ bằng JS (thẻ địa điểm, lịch) làm xê dịch bố cục, trừ khi người dùng đã tự cuộn.
+        function setHeaderVar() { document.documentElement.style.setProperty('--header-h', document.querySelector('header').offsetHeight + 'px'); }
+        setHeaderVar(); window.addEventListener('resize', setHeaderVar, { passive: true });
+        (function keepHashTarget() {
+            const id = decodeURIComponent(location.hash.slice(1));
+            if (!id || !document.getElementById(id)) return;
+            let userMoved = false;
+            const stop = () => { userMoved = true; };
+            ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
+            // 'instant': CSS smooth scrolling would be interrupted by the next layout shift
+            const realign = () => { if (!userMoved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+            window.addEventListener('load', realign);
+            window.addEventListener('thk-layout', realign);
+            // images and late data keep nudging the layout for a moment: follow it until it settles
+            if ('ResizeObserver' in window) { const ro = new ResizeObserver(realign); ro.observe(document.body); setTimeout(() => ro.disconnect(), 8000); }
+            setTimeout(() => ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(ev => window.removeEventListener(ev, stop)), 8000);
+        })();
+
         // Init mặc định
         switchSeason('winter');
         selectZone('higashiyama');
         renderUgcFeed();
     </script>
+    <script src="i18n.js"></script>
+    <script src="experience/mcp-client.js"></script>
+    <script src="seasons-vi.js"></script>
     <script src="seasons.js"></script>
+    <!-- Hiệu ứng động + lịch: script thường (defer), chạy được cả khi mở file trực tiếp (file://) lẫn GitHub Pages -->
+    <script defer src="experience/config.js"></script>
+    <script defer src="experience/engine.js"></script>
+    <script defer src="experience/app.js"></script>
+    <script defer src="experience/calendar.js"></script>
+    <script defer src="experience/date-range.js"></script>
 </body>
 </html>
