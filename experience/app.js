@@ -224,7 +224,7 @@ function onPromptClick(e) {
     if (act === 'expand') { delete card.dataset.min; sessionStorage.setItem('thk-prompt', 'open'); }
     if (act === 'min') { card.dataset.min = '1'; sessionStorage.setItem('thk-prompt', 'min'); }
     if (act === 'toggle') { state.enabled = !state.enabled; localStorage.setItem('thk-fx', state.enabled ? 'on' : 'off'); update(); }
-    if (act === 'calendar') { card.dataset.min = '1'; document.getElementById('calendar-section')?.scrollIntoView({ block: 'start' }); }
+    if (act === 'calendar') { card.dataset.min = '1'; if (window.showTab) window.showTab('calendar-section'); else document.getElementById('calendar-section')?.scrollIntoView({ block: 'start' }); }
 }
 
 // ─── developer preview panel (?fx-preview or #fx-preview) ──────────────────

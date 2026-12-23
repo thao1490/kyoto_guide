@@ -172,6 +172,10 @@
 
         /* Neo (#hidden-gems, #calendar-section...): chừa chỗ cho header dính để tiêu đề mục không bị che */
         html { scroll-behavior: smooth; }
+        main [data-tab][hidden] { display: none !important; }
+        main [data-tab]:not([hidden]) { animation: tab-in .22s ease both; }
+        @keyframes tab-in { from { opacity: 0; transform: translateY(6px); } }
+        @media (prefers-reduced-motion: reduce) { main [data-tab]:not([hidden]) { animation: none; } }
         main [id], footer [id] { scroll-margin-top: calc(var(--header-h, 64px) + 14px); }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -563,7 +567,7 @@
         <!-- =====================================================================
              2. HERO CÓ ẢNH NỀN KYOTO + THANH TÌM KIẾM TOÀN TRANG
         ====================================================================== -->
-        <section id="hero-section"
+        <section id="hero-section" data-tab="now-in-kyoto"
                  class="relative overflow-hidden rounded-3xl text-white p-5 sm:p-8 lg:p-10 shadow-sm transition-all duration-500 bg-cover bg-center"
                  style="background-image: linear-gradient(135deg, rgba(36,56,77,0.88) 0%, rgba(59,89,120,0.72) 100%), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80');">
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -630,7 +634,7 @@
         <!-- =====================================================================
              3. ĐANG ĐẸP & ÍT NGƯỜI BIẾT NGAY LÚC NÀY (ĐẨY LÊN ĐẦU CHO CATCHY)
         ====================================================================== -->
-        <section id="now-in-kyoto" class="space-y-4">
+        <section id="now-in-kyoto" data-tab="now-in-kyoto" class="space-y-4">
             <div class="flex flex-wrap items-end justify-between gap-2">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Gợi ý nổi bật · Tháng 12/2026</p>
@@ -715,7 +719,7 @@
         </section>
 
         <!-- DỰ BÁO HOA ANH ĐÀO (tự cập nhật) -->
-        <section id="sakura-box" class="rounded-2xl border p-4 space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+        <section id="sakura-box" data-tab="now-in-kyoto" class="rounded-2xl border p-4 space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
             <h2 class="font-bold text-base text-inkMain">🌸 Dự báo hoa anh đào Kyoto</h2>
             <p id="sakura-text" class="text-sm text-inkMain" aria-live="polite">Đang tải dự báo...</p>
             <p class="text-xs text-inkMuted">Dự báo chung cho thành phố, có thể thay đổi. Nguồn: Japan Meteorological Corporation, lấy qua <a class="underline" href="https://seasons.kooexperience.com/sakura-forecast.txt" target="_blank" rel="noopener noreferrer">seasons.kooexperience.com</a>.</p>
@@ -725,7 +729,7 @@
         <!-- =====================================================================
              4. KHÁM PHÁ BỐN MÙA (THỨ TỰ XUÂN-HẠ-THU-ĐÔNG + MÔ TẢ Ở DƯỚI TAB)
         ====================================================================== -->
-        <section id="seasons-section" class="space-y-4">
+        <section id="seasons-section" data-tab="seasons-section" class="space-y-4">
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá Kyoto qua bốn mùa</h2>
@@ -788,7 +792,7 @@
         <!-- =====================================================================
              5. GÓC ĐẸP ÍT NGƯỜI BIẾT & ĐIỂM ĐẾN TIÊU BIỂU
         ====================================================================== -->
-        <div id="hidden-gems" class="space-y-3">
+        <div id="hidden-gems" data-tab="hidden-gems" class="space-y-3">
             <div>
                 <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Đi chậm, khám phá sâu</p>
                 <h2 class="text-xl font-bold text-inkMain">Góc đẹp ít người biết &amp; điểm chụp ảnh</h2>
@@ -796,7 +800,7 @@
             <div id="hidden-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
 
-        <div id="popular-spots" class="space-y-3">
+        <div id="popular-spots" data-tab="hidden-gems" class="space-y-3">
             <div>
                 <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Điểm đến tiêu biểu</p>
                 <h2 class="text-xl font-bold text-inkMain">Những nơi Kyoto được yêu thích</h2>
@@ -805,22 +809,20 @@
         </div>
 
         <!-- LỊCH SỰ KIỆN: lễ hội Kyoto, mùa hoa/lá theo dự báo, ngày lễ Nhật (experience/calendar.js) -->
-        <section id="calendar-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+        <section id="calendar-section" data-tab="calendar-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
             <div class="space-y-1">
                 <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Lịch sự kiện</p>
                 <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Ngày nào ở Kyoto có gì?</h2>
-                <p class="text-sm text-inkMuted max-w-2xl">Lễ hội, mùa hoa anh đào và lá đỏ theo dự báo, ngày lễ Nhật Bản. Chọn một ngày để xem chi tiết, thời tiết dự báo và mức độ đông.</p>
             </div>
             <div id="calendar-app" class="space-y-4" style="min-height: 34rem;">
                 <noscript><p class="text-sm text-inkMuted">Bật JavaScript để xem lịch sự kiện.</p></noscript>
             </div>
         </section>
 
-        <section id="discover-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+        <section id="discover-section" data-tab="discover-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
             <div class="space-y-1">
                 <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Khắp Nhật Bản</p>
                 <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá theo mùa khắp Nhật Bản</h2>
-                <p class="text-sm text-inkMuted max-w-2xl">Hoa anh đào, lá đỏ, lễ hội, hái quả và thời tiết, cập nhật từ dữ liệu dự báo mới nhất.</p>
             </div>
             <div id="sd-topics" class="sd-topics" role="tablist" aria-label="Chủ đề"></div>
             <div id="sd-views" class="sd-views" aria-label="Kiểu xem"></div>
@@ -843,7 +845,7 @@
 <!-- =====================================================================
              6. BẢN ĐỒ KHU VỰC + LỘ TRÌNH GỢI Ý (ROUTE) TIỆN ĐI
         ====================================================================== -->
-        <section id="forecast-map-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+        <section id="forecast-map-section" data-tab="forecast-map-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
             <div class="space-y-1">
                 <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">
                     <i data-lucide="map" class="w-4 h-4"></i>
@@ -888,7 +890,7 @@
         <!-- =====================================================================
              7. CỘNG ĐỒNG CHIA SẺ (CARD NEXT/PREV + CHIA SẺ NHANH)
         ====================================================================== -->
-        <section id="community-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+        <section id="community-section" data-tab="community-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4" style="border-color: var(--border-soft);">
                 <div>
                     <div class="inline-flex items-center gap-1.5 text-xs font-semibold mb-1" style="color: var(--accent-primary);">
@@ -1400,13 +1402,13 @@
             Object.entries(seasonsData).forEach(([sKey, sData]) => {
                 sData.spots.forEach(sp => {
                     if (`${sp.name} ${sp.description} ${sp.status} ${sKey}`.toLowerCase().includes(q)) {
-                        matches.push({ title: sp.name, sub: `Gợi ý mùa (${sKey})`, action: () => { switchSeason(sKey); document.getElementById('hidden-gems').scrollIntoView({ behavior: 'smooth' }); box.classList.add('hidden'); } });
+                        matches.push({ title: sp.name, sub: `Gợi ý mùa (${sKey})`, action: () => { switchSeason(sKey); window.showTab('hidden-gems'); document.getElementById('hidden-gems').scrollIntoView({ behavior: 'smooth' }); box.classList.add('hidden'); } });
                     }
                 });
             });
             ugcPosts.forEach(p => {
                 if (`${p.location} ${p.note} ${p.status}`.toLowerCase().includes(q)) {
-                    matches.push({ title: p.location, sub: 'Chia sẻ cộng đồng', action: () => { document.getElementById('community-section').scrollIntoView({ behavior: 'smooth' }); box.classList.add('hidden'); } });
+                    matches.push({ title: p.location, sub: 'Chia sẻ cộng đồng', action: () => { window.showTab('community-section'); box.classList.add('hidden'); } });
                 }
             });
 
@@ -1470,50 +1472,44 @@
             if (header && !header.contains(e.target)) closeMobileMenu();
         });
 
-        const navSectionIds = ['now-in-kyoto', 'seasons-section', 'hidden-gems', 'calendar-section', 'discover-section', 'forecast-map-section', 'community-section'];
-        function setActiveNav(targetId) {
-            document.querySelectorAll('[data-nav-target]').forEach(el => {
-                el.classList.toggle('is-active', el.getAttribute('data-nav-target') === targetId);
-            });
-        }
-        function updateScrollSpy() {
-            const offset = window.scrollY + 150;
-            let currentId = navSectionIds[0];
-            for (const id of navSectionIds) {
-                const sec = document.getElementById(id);
-                if (sec && sec.offsetTop <= offset) {
-                    currentId = id;
-                }
-            }
-            setActiveNav(currentId);
-        }
-        window.addEventListener('scroll', updateScrollSpy, { passive: true });
-        document.querySelectorAll('[data-nav-target]').forEach(link => {
-            link.addEventListener('click', () => {
-                const id = link.getAttribute('data-nav-target');
-                setActiveNav(id);
-            });
-        });
-        updateScrollSpy();
-
-        // Neo #...: đo chiều cao header (đổi theo màn hình) cho scroll-margin-top, và khi trang mở kèm #hash
-        // thì căn lại vị trí sau khi nội dung vẽ bằng JS (thẻ địa điểm, lịch) làm xê dịch bố cục, trừ khi người dùng đã tự cuộn.
+        // Tabs: the header nav shows one section at a time; the URL #hash says which (shareable, back/forward work).
+        const TABS = ['now-in-kyoto', 'seasons-section', 'hidden-gems', 'calendar-section', 'discover-section', 'forecast-map-section', 'community-section'];
         function setHeaderVar() { document.documentElement.style.setProperty('--header-h', document.querySelector('header').offsetHeight + 'px'); }
         setHeaderVar(); window.addEventListener('resize', setHeaderVar, { passive: true });
-        (function keepHashTarget() {
-            const id = decodeURIComponent(location.hash.slice(1));
-            if (!id || !document.getElementById(id)) return;
-            let userMoved = false;
-            const stop = () => { userMoved = true; };
-            ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
-            // 'instant': CSS smooth scrolling would be interrupted by the next layout shift
-            const realign = () => { if (!userMoved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' }); };
-            window.addEventListener('load', realign);
-            window.addEventListener('thk-layout', realign);
-            // images and late data keep nudging the layout for a moment: follow it until it settles
-            if ('ResizeObserver' in window) { const ro = new ResizeObserver(realign); ro.observe(document.body); setTimeout(() => ro.disconnect(), 8000); }
-            setTimeout(() => ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(ev => window.removeEventListener(ev, stop)), 8000);
-        })();
+        /** Tab that owns an id (a tab id itself, or any element inside a tab's blocks). */
+        function tabOf(id) {
+            if (TABS.includes(id)) return id;
+            const el = id ? document.getElementById(id) : null;
+            return el?.closest('[data-tab]')?.getAttribute('data-tab') || null;
+        }
+        function applyTab(id, { scroll = true, focus = false } = {}) {
+            const tab = tabOf(id) || TABS[0];
+            document.querySelectorAll('main [data-tab]').forEach(el => { el.hidden = el.getAttribute('data-tab') !== tab; });
+            document.querySelectorAll('[data-nav-target]').forEach(el => {
+                const on = el.getAttribute('data-nav-target') === tab;
+                el.classList.toggle('is-active', on);
+                if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+            });
+            // a deep link to something inside a tab (e.g. #sakura-box) still lands on it
+            const target = id && id !== tab ? document.getElementById(id) : null;
+            if (scroll) { if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' }); }
+            if (focus) { const h = document.querySelector(`main [data-tab="${tab}"]:not([hidden]) h2, main [data-tab="${tab}"]:not([hidden]) h1`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+            window.dispatchEvent(new CustomEvent('thk-tab', { detail: tab }));
+            return tab;
+        }
+        window.showTab = id => { const tab = applyTab(id); if (location.hash.slice(1) !== id) history.pushState(null, '', '#' + id); return tab; };
+        document.querySelectorAll('[data-nav-target]').forEach(link => {
+            link.addEventListener('click', e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // let "open in new tab" work
+                e.preventDefault();
+                const id = link.getAttribute('data-nav-target');
+                if (location.hash.slice(1) !== id) history.pushState(null, '', '#' + id);
+                applyTab(id, { focus: true });
+            });
+        });
+        window.addEventListener('popstate', () => applyTab(decodeURIComponent(location.hash.slice(1))));
+        window.addEventListener('hashchange', () => applyTab(decodeURIComponent(location.hash.slice(1))));
+        applyTab(decodeURIComponent(location.hash.slice(1)), { scroll: !!location.hash });
 
         // Init mặc định
         switchSeason('winter');

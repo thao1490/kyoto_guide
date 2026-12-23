@@ -87,8 +87,7 @@ const EN = {
     'Cảnh đẹp · Lạnh hơn nội đô': 'Scenic · Colder than the city', 'Buổi sáng sớm': 'Early morning', 'Hàng đèn lồng dọc bậc đá lên đền tạo khung cảnh đặc trưng phía Bắc Kyoto.': 'Lanterns lining the stone steps up to the shrine: the classic north-Kyoto view.',
     'Gợi ý mùa': 'Seasonal tip',
     // calendar
-    'Ngày nào ở Kyoto có gì?': "What's on in Kyoto, day by day?", 'Lễ hội, mùa hoa anh đào và lá đỏ theo dự báo, ngày lễ Nhật Bản. Chọn một ngày để xem chi tiết, thời tiết dự báo và mức độ đông.': 'Festivals, forecast cherry-blossom and autumn-leaf seasons, and Japanese holidays. Pick a day for details, the weather forecast and how busy it gets.',
-    'Bật JavaScript để xem lịch sự kiện.': 'Enable JavaScript to see the event calendar.', 'Lễ hội Kyoto': 'Kyoto festivals', 'Mùa hoa, lá, trăng': 'Flowers, leaves, moon', 'Ngày lễ Nhật': 'Japanese holidays', 'Quốc tế & Việt': 'International & Vietnamese',
+    'Ngày nào ở Kyoto có gì?': "What's on in Kyoto, day by day?", 'Bật JavaScript để xem lịch sự kiện.': 'Enable JavaScript to see the event calendar.', 'Lễ hội Kyoto': 'Kyoto festivals', 'Mùa hoa, lá, trăng': 'Flowers, leaves, moon', 'Ngày lễ Nhật': 'Japanese holidays', 'Quốc tế & Việt': 'International & Vietnamese',
     'Chủ nhật': 'Sunday', 'Thứ Hai': 'Monday', 'Thứ Ba': 'Tuesday', 'Thứ Tư': 'Wednesday', 'Thứ Năm': 'Thursday', 'Thứ Sáu': 'Friday', 'Thứ Bảy': 'Saturday',
     'Ngày nghỉ lễ ở Nhật: tàu, điểm tham quan thường đông hơn; ngân hàng, cơ quan đóng cửa.': 'Public holiday in Japan: trains and sights are busier; banks and offices are closed.',
     'Mốc dự báo của Japan Meteorological Corporation, có thể thay đổi khi có dự báo mới.': 'Forecast milestone from Japan Meteorological Corporation; may change with new forecasts.',
