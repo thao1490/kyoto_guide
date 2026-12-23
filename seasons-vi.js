@@ -234,21 +234,24 @@ const RULES = [
     // place names in card titles
     [/^(.+?) Fire Festival$/, 'Lễ hội lửa $1'], [/^(.+?) Shrine$/, 'Đền $1'], [/^(.+?) Temple$/, 'Chùa $1'], [/^(.+?) Park$/, 'Công viên $1'], [/^(.+?) Garden$/, 'Vườn $1'],
     // festival dates ("When")
-    [/, so probably these dates\./g, ', nên nhiều khả năng là những ngày này.'], [/Check the official site to confirm\./g, 'Hãy xác nhận trên trang chính thức.'],
+    [/, so probably these dates\./g, ', nên nhiều khả năng là những ngày này.'], [/^Probably these dates\./, 'Nhiều khả năng là những ngày này.'], [/Check the official site to confirm\./g, 'Hãy xác nhận trên trang chính thức.'],
     [/Exact dates change each year\./g, 'Ngày cụ thể thay đổi theo năm.'], [/Check (\d{4})'s dates on the official site\./g, 'Hãy xem ngày của năm $1 trên trang chính thức.'],
     [/Check the official schedule for this year's dates\./g, 'Hãy xem lịch chính thức để biết ngày năm nay.'], [/Runs through this whole period\./g, 'Diễn ra suốt khoảng thời gian này.'],
     [/Times can change, so check the official site\./g, 'Giờ có thể thay đổi, hãy kiểm tra trang chính thức.'], [/Not held in (\d{4})\./g, 'Không tổ chức năm $1.'],
     [/Held in odd-numbered years\./g, 'Chỉ tổ chức vào năm lẻ.'], [/Held in even-numbered years\./g, 'Chỉ tổ chức vào năm chẵn.'],
     [/\((odd|even)-numbered years only\)/g, (m, k) => `(chỉ năm ${k === 'odd' ? 'lẻ' : 'chẵn'})`], [/\(peak bloom dependent\)/g, '(tùy thời điểm hoa nở rộ)'],
-    [new RegExp(`Next in (\\d{4}), probably (${M}) (\\d{1,2}) to (\\d{1,2})\\.`, 'g'), (m, y, k, a, b) => `Lần tới: năm ${y}, có thể ${a}–${b}/${mn(k)}.`],
-    [new RegExp(`Weekend nearest (${M}) (\\d{1,2})`, 'g'), (m, k, d) => `Cuối tuần gần ${d}/${mn(k)} nhất`],
+    [new RegExp(`Next in (\\d{4}), probably (${M}) (\\d{1,2}) to (\\d{1,2})\\.`, 'g'), (m, y, k, a, b) => `Lần tới: năm ${y}, có thể ${a}–${b}\u2044${mn(k)}.`],
+    [new RegExp(`Weekend nearest (${M}) (\\d{1,2})`, 'g'), (m, k, d) => `Cuối tuần gần ${d}\u2044${mn(k)} nhất`],
     [new RegExp(`\\b(First|Second|Third|Fourth|Last) (full )?(Saturday|Sunday|weekend|week) of (${M})`, 'gi'), (m, o, full, w, k) => {
         const ord = { first: 'đầu tiên', second: 'thứ hai', third: 'thứ ba', fourth: 'thứ tư', last: 'cuối cùng' }[o.toLowerCase()];
         const what = { saturday: 'Thứ Bảy', sunday: 'Chủ nhật', weekend: 'Cuối tuần', week: 'Tuần' }[w.toLowerCase()];
         return `${what} ${ord}${full ? ' (trọn vẹn)' : ''} của tháng ${mn(k)}`; }],
     [new RegExp(`Selected Saturdays (${M})–(${M})`, 'g'), (m, a, b) => `Một số ngày thứ Bảy, tháng ${mn(a)}–${mn(b)}`],
     [/Multiple times per year \(/g, 'Nhiều lần trong năm ('], [/Several dates in /g, 'Nhiều ngày trong '], [/Every night /g, 'Mỗi tối '],
-    [new RegExp(`(${M}) (\\d{1,2}) to (${M}) (\\d{1,2}), (\\d{4})`, 'g'), (m, k1, a, k2, b, y) => `${a}/${mn(k1)} – ${b}/${mn(k2)}/${y}`],
+    [new RegExp(`(${M}) (\\d{1,2}) to (${M}) (\\d{1,2}), (\\d{4})`, 'g'), (m, k1, a, k2, b, y) => `${a}\u2044${mn(k1)} – ${b}\u2044${mn(k2)}\u2044${y}`],
+    [new RegExp(`\\b(${M}) (\\d{1,2})-(\\d{1,2})\\b`, 'g'), (m, k, a, b) => `${a}–${b}\u2044${mn(k)}`],
+    [new RegExp(`\\b(?:Late|late) (${M}) – (${M})\\b`, 'g'), (m, a, b) => `cuối tháng ${mn(a)} – tháng ${mn(b)}`],
+    [/torch ceremony/g, 'lễ rước đuốc'], [/\(traditional\); Sendai celebrates /g, '(truyền thống); Sendai tổ chức '], [/celebrated throughout /g, 'tổ chức suốt '],
     [new RegExp(`(early|late|mid)[- ]?(${M}) to (early|late|mid)[- ]?(${M})`, 'gi'), (m, p, a, q, b) => `${{ early: 'đầu', late: 'cuối', mid: 'giữa' }[p.toLowerCase()]} tháng ${mn(a)} đến ${{ early: 'đầu', late: 'cuối', mid: 'giữa' }[q.toLowerCase()]} tháng ${mn(b)}`],
     [new RegExp(`early to mid[- ]?(${M})`, 'gi'), (m, k) => `đầu đến giữa tháng ${mn(k)}`], [new RegExp(`\\bmid[- ](${M})`, 'gi'), (m, k) => `giữa tháng ${mn(k)}`],
     [/\bUsually /g, 'Thường vào '], [/\((\d+) days\)/g, '($1 ngày)'], [/Oiyama race/g, 'cuộc đua Oiyama'],
@@ -284,7 +287,7 @@ const months = s => {
         .replace(new RegExp(`\\b(${M})\\b`, 'g'), (m, k) => `tháng ${mn(k)}`);
 };
 const names = s => {
-    for (const [en, vi] of FRUIT) s = s.replace(new RegExp(`(^|[\\s(🍓🍎🍊🍇🍐🍑🍈🍉🍒🌰🥝🫐])${en.replace(/[()]/g, '\\$&')}(?=$|[\\s:,)])`, 'g'), `$1${vi}`);
+    for (const [en, vi] of FRUIT) s = s.replace(new RegExp(`(^|[\\s(🍓🍎🍊🍇🍐🍑🍈🍉🍒🌰🥝🫐])${en.replace(/[()]/g, '\\$&')}(?=$|[\\s:,)])(?!\\s+[Bb]lossom)`, 'g'), `$1${vi}`);
     return s.replace(new RegExp(`(^|\\s|\\*\\*)(${Object.keys(FLOWER).join('|')})(?=$|\\s|\\*\\*|,)`, 'g'), (m, p, k) => p + FLOWER[k]);
 };
 const isJa = s => (s.match(CJK) || []).length > s.replace(/\s/g, '').length * 0.4;
@@ -310,7 +313,7 @@ function vi(input) {
     }
     if (isEn()) return wxTitle(dm(s), 'Weather in');
     for (const [re, to] of RULES) s = s.replace(re, /** @type {any} */ (to));
-    return names(months(dm(s)));
+    return names(months(dm(s))).replace(/\u2044/g, '/');
 }
 
 // ─── Japanese place names → readable Vietnamese / English ─────────────────

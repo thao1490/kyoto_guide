@@ -262,10 +262,12 @@
         .sd-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
         .sd-card h4 { font-size: .98rem; font-weight: 700; color: #24292F; line-height: 1.35; }
         .sd-sub { margin-top: -.4rem; font-size: .75rem; color: #57606A; }
-        .sd-card dl { display: grid; gap: .3rem; font-size: .84rem; }
-        .sd-card dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; }
-        .sd-card dl .sd-plain { grid-template-columns: 1fr; }
+        /* label column as wide as the card's longest label (at most 6rem, longer ones wrap): more room for the values */
+        .sd-card dl { display: grid; grid-template-columns: fit-content(6rem) minmax(0, 1fr); gap: .3rem .6rem; font-size: .84rem; }
+        .sd-card dl div { display: contents; }
+        .sd-card dl .sd-plain dd { grid-column: 1 / -1; }
         .sd-card dt { color: #57606A; font-size: .76rem; padding-top: .1rem; }
+        .sd-when { display: grid; gap: .1rem; } .sd-when b { font-weight: 700; } .sd-when span { color: #24292F; } .sd-when small { color: #57606A; font-size: .74rem; line-height: 1.35; }
         .sd-card dd { color: #24292F; min-width: 0; }
         .sd-links { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .2rem; }
         .sd-badge { flex: none; display: inline-block; padding: .1rem .55rem; border-radius: 9999px; font-size: .72rem; font-weight: 700; white-space: nowrap; }

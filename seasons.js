@@ -245,7 +245,7 @@ const figure = (label, u) => `<figure class="sd-figure"><a href="${esc(u)}" targ
 // ─── MCP markdown → cards ──────────────────────────────────────────────────
 // Lines written for AI assistants ("Use koyo_spots for…") are not for visitors.
 const TOOL_REF = /\b(?:sakura|koyo|kawazu|flowers|festivals|fruit|weather|plan|japan)_[a-z_]+\b/;
-const KEY_VI = { 'When': 'Thời gian', 'Location': 'Địa điểm', 'Attendance': 'Lượng khách', 'Note': 'Ghi chú', 'Address': 'Địa chỉ', 'Season': 'Mùa', 'Peak months': 'Đẹp nhất', 'Best regions': 'Vùng nổi bật', 'Prefecture': 'Tỉnh', 'Peak': 'Cao điểm', 'Forecast': 'Dự báo', 'Best': 'Thời điểm đẹp', 'Official site': 'Trang chính thức', 'Link': 'Liên kết', 'Fruits': 'Loại quả', 'Booking': 'Đặt chỗ', 'Access': 'Đường đi', 'Hours': 'Giờ mở cửa', 'Price': 'Giá', 'Status': 'Trạng thái', 'Bloom': 'Bắt đầu nở', 'Full bloom': 'Nở rộ', 'GPS': 'Tọa độ' };
+const KEY_VI = { 'When': 'Thời gian', 'Location': 'Địa điểm', 'Attendance': 'Khách', 'Note': 'Ghi chú', 'Address': 'Địa chỉ', 'Season': 'Mùa', 'Peak months': 'Đẹp nhất', 'Best regions': 'Vùng nổi bật', 'Prefecture': 'Tỉnh', 'Peak': 'Cao điểm', 'Forecast': 'Dự báo', 'Best': 'Thời điểm đẹp', 'Official site': 'Trang chính thức', 'Link': 'Liên kết', 'Fruits': 'Loại quả', 'Booking': 'Đặt chỗ', 'Access': 'Đường đi', 'Hours': 'Giờ mở cửa', 'Price': 'Giá', 'Status': 'Trạng thái', 'Bloom': 'Bắt đầu nở', 'Full bloom': 'Nở rộ', 'GPS': 'Tọa độ' };
 const URL_RE = /https?:\/\/[^\s<)|]+/g;
 const IMG_RE = /\.(png|jpe?g|webp|gif)(\?|$)/i;
 const CJK = /[\u3040-\u30ff\u4e00-\u9fff]/g;
@@ -279,6 +279,25 @@ function parseMd(text) {
     return doc;
 }
 
+/** Festival "When": "October 22. 2026: October 22, 2026. Same dates every year." → this year's date in bold,
+ *  the yearly rule under it only when it says more, and the remaining notes small. */
+function whenHtml(v) {
+    const m = String(v).match(/^(.*?)\.\s+(\d{4}):\s+(.+?\.)(?:\s+(.*))?$/);
+    if (!m) return '';
+    const tx = x => T(x).replace(/\.\s*$/, '');   // rules match the source's full sentences, then drop the end dot
+    const [, ruleRaw, year, dateRaw, restRaw = ''] = m;
+    let main = tx(dateRaw);
+    if (!main.includes(year)) main = `${window.THK_I18N?.lang === 'en' ? '' : 'Năm '}${year}: ${main}`;
+    const rule = tx(ruleRaw + '.'), core = rule.replace(/\s*\([^()]*\)\s*$/, ''), extra = rule.slice(core.length).trim();
+    // "22/10" says nothing new next to "22/10/2026"; a parenthesis after it may ("(rước xe hoa…: 17 & 24/7)")
+    const flat = x => x.toLowerCase().replace(/^(năm \d{4}: |\d{4}: )/, '').replace(/\b(usually|thường vào)\s+/g, '').replace(/\s+(to|đến)\s+/g, '').replace(/[\s,\-–]/g, '');
+    const sameDay = flat(main).includes(flat(core));
+    const ruleShown = sameDay ? extra : rule;
+    // the note repeats the rule ("Third weekend of May, so probably these dates.") → keep only what follows it
+    const rest = restRaw ? tx(restRaw.replace(/^[^.]*?, so probably these dates\.\s*/, 'Probably these dates. ')) : '';
+    return `<span class="sd-when"><b>${esc(main)}</b>${ruleShown ? `<span>${esc(ruleShown)}</span>` : ''}${rest ? `<small>${esc(rest)}</small>` : ''}</span>`;
+}
+
 /** One card row → {badge?, key?, html, links[]} with URLs pulled out as buttons and raw GPS numbers dropped. */
 function cardRow(raw) {
     const links = [];
@@ -287,6 +306,8 @@ function cardRow(raw) {
     const kv = s.match(/^\*\*(.+?):\*\*\s*(.*)$/);
     if (kv) {
         const key = kv[1];
+        if (key === 'GPS') return { links, linkKind: key };
+        if (key === 'When') { const w = whenHtml(kv[2]); if (w) return { key: KEY_VI[key], html: w, links, linkKind: key }; }
         return { key: KEY_VI[key] || T(key), html: inline(esc(T(kv[2].replace(/\s*·\s*$/, '')))), links, linkKind: key };
     }
     if (/^\*\*[^*]+\*\*(\s+_.*_)?$/.test(s)) return { badge: s.replace(/\*\*/g, '').replace(/_/g, '').trim(), links };
@@ -423,7 +444,9 @@ function mdCards(text) {
     const card = c => {
         const rows = c.rows.map(cardRow), badges = rows.filter(r => r.badge), chips = rows.flatMap(r => r.links.map(u => linkChip(u, r.linkKind)));
         const dl = rows.filter(r => !r.badge && !r.block && r.html), blocks = rows.filter(r => r.block).map(r => r.block).join('');
-        const tm = c.title.match(/^(.*?)\s*[（(]([^()（）]+)[)）]\s*$/);   // "嵐山 (あらしやま)" → name + reading
+        const cut = c.title.search(/\s[（(][^()（）]*[\u3040-\u9fff]/);   // "高山祭（春）" inside the reading
+        const tm = cut > 0 ? [c.title, c.title.slice(0, cut), c.title.slice(cut).trim().replace(/^[（(]|[)）]$/g, '')]
+            : c.title.match(/^(.*?)\s*[（(]([^()（）]+)[)）]\s*$/);   // "嵐山 (あらしやま)" → name + reading
         // Japanese names become readable (romaji + "Temple"/"Chùa"…); the original stays underneath
         const P = window.THK_VI?.place, pl = P && (P(tm ? tm[1] : c.title, tm ? tm[2] : '') || (!tm && P(c.title, '')));
         const subPl = pl && tm && !/^[\u3040-\u30ff\s・ー]+$/.test(tm[2]) ? P(tm[2], '') : null;   // "(河津桜まつりメイン会場周辺)" is a description, not a reading
