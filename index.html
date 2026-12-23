@@ -245,7 +245,7 @@
         @media (max-width: 640px) {
             .season-tabs.season-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: .35rem; }
             .season-tabs .season-tab.season-tab { padding: .55rem .2rem; text-align: center; font-size: .82rem; }
-            .season-tab .st-l { display: none; } .season-tab .st-s { display: inline; }   /* "Mùa" dropped so all four fit on one line */
+            .season-tab .st-l { display: none; } .season-tab .st-s { display: inline-block; width: min-content; line-height: 1.3; white-space: normal; }   /* "Mùa" dropped so all four fit on one line */
         }
         @media (max-width: 640px) {
             /* every topic visible at once: chips wrap instead of scrolling sideways */
@@ -875,7 +875,7 @@
                 <!-- Tab ngắn gọn đúng thứ tự Xuân -> Hạ -> Thu -> Đông -->
                 <div class="season-tabs flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
                     <button onclick="switchSeason('spring')" id="tab-spring" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🌸 Mùa Xuân</span><span class="st-s">🌸 Xuân</span></button>
-                    <button onclick="switchSeason('summer')" id="tab-summer" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🌿 Mùa Hè</span><span class="st-s">🌿 Hè</span></button>
+                    <button onclick="switchSeason('summer')" id="tab-summer" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🌿 Mùa Hạ</span><span class="st-s">🌿 Hạ</span></button>
                     <button onclick="switchSeason('autumn')" id="tab-autumn" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">🍁 Mùa Thu</span><span class="st-s">🍁 Thu</span></button>
                     <button onclick="switchSeason('winter')" id="tab-winter" class="season-tab px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition cursor-pointer"><span class="st-l">❄️ Mùa Đông</span><span class="st-s">❄️ Đông</span></button>
                 </div>
