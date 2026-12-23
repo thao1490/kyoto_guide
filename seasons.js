@@ -399,8 +399,8 @@ function seasonChart(heading, rows, opts = {}) {
             <span class="sc-today">📍 ${tr('Hôm nay', 'Today')} ${d}/${mo}</span>
         </div>
         <div class="sc-now">
-            <div><p class="sc-k">${tr('Đang vào mùa', 'In season now')}</p><p>${nowRows.length ? nowRows.map(r => pill(r, isPeakNow(r) ? tr(`đang ${PW}`, `${PW} now`) : peakTxt(r) ? `${PW} ${peakTxt(r)}` : '')).join('') : `<span class="sc-none">${tr('Chưa có loại nào đang vào mùa', 'Nothing in season right now')}</span>`}</p></div>
-            ${nextRows.length ? `<div><p class="sc-k">${tr('Sắp tới', 'Coming next')}</p><p>${nextRows.map(r => pill(r, tr(`từ ${monLabel((mo - 1 + nextWait) % 12 + 1)} · còn khoảng ${nextWait} tháng`, `from ${monLabel((mo - 1 + nextWait) % 12 + 1)} · in about ${nextWait} ${nextWait === 1 ? 'month' : 'months'}`))).join('')}</p></div>` : ''}
+            <div><p class="sc-k">${tr('Đang vào mùa', 'In season now')}</p><p>${nowRows.length ? nowRows.map(r => pill(r)).join('') : `<span class="sc-none">${tr('Chưa có loại nào đang vào mùa', 'Nothing in season right now')}</span>`}</p></div>
+            ${nextRows.length ? `<div><p class="sc-k">${tr('Sắp tới', 'Coming next')}</p><p>${nextRows.map(r => pill(r)).join('')}</p></div>` : ''}
         </div>
         <div class="sc-chart" role="table" aria-label="${tr('Lịch mùa theo tháng', 'Seasons by month')}">
             <div class="sc-row sc-months" role="row"><span role="columnheader" class="sc-name"></span><span class="sc-track">${Array.from({ length: 12 }, (_, i) => `<b class="${i + 1 === mo ? 'is-cur' : ''}" role="columnheader"><span class="sc-ml">${monLabel(i + 1)}</span><span class="sc-ms">${i + 1}</span></b>`).join('')}</span></div>
@@ -415,7 +415,7 @@ function seasonChart(heading, rows, opts = {}) {
 }
 
 /** A credited photo: Commons author + licence, linked to the file page as the licences require. */
-const photo = (img, alt) => `<figure class="sd-photo"><img src="${esc(img.src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><a href="${esc(img.file)}" target="_blank" rel="noopener noreferrer">📷 ${esc(img.author)} · ${esc(img.license)}</a></figcaption></figure>`;
+const photo = (img, alt) => `<figure class="sd-photo"><img src="${esc(img.src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption data-i18n-skip><a href="${esc(img.file)}" target="_blank" rel="noopener noreferrer">📷 ${window.THK_I18N?.lang === 'en' ? 'Source' : 'Nguồn'}: Wikimedia Commons · ${esc(img.author)} · ${esc(img.license)}</a></figcaption></figure>`;
 
 function mdCards(text) {
     const doc = parseMd(text);
@@ -427,7 +427,7 @@ function mdCards(text) {
         // Japanese names become readable (romaji + "Temple"/"Chùa"…); the original stays underneath
         const P = window.THK_VI?.place, pl = P && (P(tm ? tm[1] : c.title, tm ? tm[2] : '') || (!tm && P(c.title, '')));
         const subPl = pl && tm && !/^[\u3040-\u30ff\s・ー]+$/.test(tm[2]) ? P(tm[2], '') : null;   // "(河津桜まつりメイン会場周辺)" is a description, not a reading
-        const img = window.THK_FEST_IMG?.[(tm ? tm[1] : c.title).trim()];   // festival photo (Wikimedia Commons), when we have one
+        const img = window.THK_FEST_IMG_FOR?.(c.title);   // festival photo (Wikimedia Commons), when we have one
         return `<article class="sd-card${img ? ' has-photo' : ''}" data-text="${esc((c.title + ' ' + c.rows.join(' ')).toLowerCase())}">
             ${img ? photo(img, T(tm ? tm[1] : c.title)) : ''}
             <div class="sd-card-head"><h4>${pl ? esc(pl.title) : inline(esc(T(tm ? tm[1] : c.title)))}</h4>${badges.map(b => `<span class="sd-badge ${badgeClass(b.badge)}">${esc(BADGE_VI(b.badge))}</span>`).join('')}</div>

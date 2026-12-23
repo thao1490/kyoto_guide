@@ -357,7 +357,8 @@
         @media (min-width: 1024px) { .mf-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
         .mf-mapwrap { position: relative; }
         .mf-map { height: 520px; border-radius: 1rem; border: 1px solid var(--border-soft); overflow: hidden; background: #EEF2F6; z-index: 0; }
-        @media (max-width: 640px) { .mf-map { height: 380px; } }
+        .mf-map .leaflet-popup-content { max-height: 400px; overflow-y: auto; overscroll-behavior: contain; }
+        @media (max-width: 640px) { .mf-map { height: 380px; } .mf-map .leaflet-popup-content { max-height: 260px; } }
         .mf-map img { max-width: none !important; }
         .mf-status { position: absolute; left: .75rem; top: .75rem; z-index: 500; padding: .35rem .7rem; border-radius: .6rem; background: rgba(255,255,255,.92); font-size: .8rem; color: #57606A; }
         .mf-status:empty, .mf-status[hidden] { display: none; }
@@ -379,12 +380,12 @@
         .mf-pin.is-now { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 2px 6px rgba(15,23,42,.25); }
         .mf-pop p { margin: 0 0 .15rem !important; } .mf-pop-k { font-size: .72rem; font-weight: 700; } .mf-pop-n { font-size: .95rem; font-weight: 700; color: #24292F; } .mf-pop-s { font-size: .75rem; color: #57606A; }
         .mf-pop-d { font-size: .82rem; font-weight: 600; color: #24292F; margin-top: .3rem !important; } .mf-pop-r { margin: .1rem 0 .2rem 1rem; list-style: disc; font-size: .76rem; color: #57606A; }
-        .mf-pop-x { font-size: .76rem; color: #57606A; } .mf-pop-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .6rem; margin: .2rem 0 .4rem; background: #EEF2F6; } .mf-pop-c { font-size: .65rem; } .mf-pop-c a { color: #8B949E !important; } .mf-pop-l { display: flex; gap: .6rem; margin-top: .35rem !important; font-size: .78rem; font-weight: 600; }
+        .mf-pop-x { font-size: .76rem; color: #57606A; } .mf-pop-img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .6rem; margin: .2rem 0 .4rem; background: #EEF2F6; } .mf-pop-c { font-size: .65rem; } .mf-pop-c a { color: #8B949E !important; } .mf-pop-l { display: flex; gap: .6rem; margin-top: .35rem !important; font-size: .78rem; font-weight: 600; }
         .mf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-size: .72rem; color: #57606A; }
         .mf-dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 9999px; background: #94A3B8; } .mf-dot.is-now { background: #16A34A; } .mf-dot.is-soon { background: #F59E0B; } .mf-dot.is-past { background: #CBD5E1; }
         .sd-lis { display: grid; gap: .4rem; }
         .sd-photo { margin: -.9rem -1rem 0; flex: none; position: relative; overflow: hidden; border-radius: 1rem 1rem 0 0; background: #EEF2F6; aspect-ratio: 16 / 9; }
-        .sd-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .sd-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
         .sd-photo figcaption { position: absolute; right: .4rem; bottom: .4rem; max-width: calc(100% - .8rem); }
         .sd-photo figcaption a { display: block; padding: .1rem .45rem; border-radius: .4rem; background: rgba(15,23,42,.6); color: #fff; font-size: .62rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         /* season overview chart */
@@ -1643,6 +1644,7 @@
     <script src="i18n.js"></script>
     <script src="experience/mcp-client.js"></script>
     <script src="seasons-vi.js"></script>
+    <script src="experience/festival-images.js"></script>
     <script src="seasons.js"></script>
     <!-- Hiệu ứng động + lịch: script thường (defer), chạy được cả khi mở file trực tiếp (file://) lẫn GitHub Pages -->
     <script defer src="experience/config.js"></script>

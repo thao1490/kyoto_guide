@@ -208,6 +208,7 @@ function centerMonth(smooth) {
     if (on) strip.scrollTo({ left: on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
 }
 
+const festImg = it => (it.kind === 'festival' && window.THK_FEST_IMG_FOR?.(`${it.name}${it.sub ? ` (${it.sub})` : ''}`)) || null;
 function popupHtml(it) {
     const s = status(it.start, it.end);
     const rows = [];
@@ -215,7 +216,7 @@ function popupHtml(it) {
     const peak = it.peak ? ` · ${it.kind === 'koyo' ? tr('đẹp nhất', 'peak') : tr('nở rộ', 'full bloom')} ${dmy(it.peak)}` : '';
     return `<div class="mf-pop">
         <p class="mf-pop-k" style="color:${look(it).color}">${look(it).icon} ${it.kind === 'flower' && it.type ? esc(T(it.type)) : kindLabel(it.kind)}</p>
-        ${it.kind === 'festival' && window.THK_FEST_IMG?.[it.name] ? `<img class="mf-pop-img" src="${esc(window.THK_FEST_IMG[it.name].src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+        ${festImg(it) ? `<img class="mf-pop-img" src="${esc(festImg(it).src)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
         <p class="mf-pop-n">${esc(placeName(it).title)}</p>${placeName(it).orig ? `<p class="mf-pop-s" lang="ja">${esc(placeName(it).orig)}</p>` : ''}
         <p class="mf-pop-d">📅 ${it.est ? '≈ ' : ''}${dmy(it.start)} – ${dmy(it.end)}/${it.end.slice(0, 4)}${peak}</p>
         ${it.est ? `<p class="mf-pop-x">${tr('Ước tính theo dự báo năm nay, chưa có dự báo chính thức cho năm sau.', "Estimated from this year's forecast; next year's forecast is not out yet.")}</p>` : ''}
@@ -223,7 +224,7 @@ function popupHtml(it) {
         <p class="mf-pop-st is-${s.cls}">● ${s.text}</p>
         ${it.place ? `<p class="mf-pop-x">📍 ${esc(T(it.place))}</p>` : ''}
         ${it.note ? `<p class="mf-pop-x">${esc(T(it.note))}</p>` : ''}
-        ${it.kind === 'festival' && window.THK_FEST_IMG?.[it.name] ? `<p class="mf-pop-c"><a href="${esc(window.THK_FEST_IMG[it.name].file)}" target="_blank" rel="noopener noreferrer">📷 ${esc(window.THK_FEST_IMG[it.name].author)} · ${esc(window.THK_FEST_IMG[it.name].license)}</a></p>` : ''}
+        ${festImg(it) ? `<p class="mf-pop-c"><a href="${esc(festImg(it).file)}" target="_blank" rel="noopener noreferrer">📷 ${tr('Nguồn', 'Source')}: Wikimedia Commons · ${esc(festImg(it).author)} · ${esc(festImg(it).license)}</a></p>` : ''}
         <p class="mf-pop-l"><a href="https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lng}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>${it.url ? ` <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${tr('Trang chính thức', 'Official site')} ↗</a>` : ''}</p>
     </div>`;
 }
@@ -299,6 +300,8 @@ async function openFull() {
         // OpenStreetMap's standard tiles: free, no key; attribution required by the tile usage policy
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(st.map);
         setCredit();
+        // a popup with a photo grows when the photo arrives: re-measure so Leaflet pans it fully into view
+        st.map.on('popupopen', e => e.popup.getElement()?.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', () => e.popup.update(), { once: true }); }));
         st.map.on('focus', () => st.map.scrollWheelZoom.enable()); st.map.on('blur', () => st.map.scrollWheelZoom.disable());
         for (const it of items) st.markers.set(it.id, L.marker([it.lat, it.lng], { icon: markerIcon(it), title: placeName(it).title, riseOnHover: true }).bindPopup(() => popupHtml(view(it)), { maxWidth: 280 }));
         showFailed();
@@ -317,6 +320,17 @@ function setCredit() {
     const ctl = st.map.attributionControl;
     if (st.credit) ctl.removeAttribution(st.credit);
     st.credit = tr('Dữ liệu: Japan in Seasons', 'Data: Japan in Seasons'); ctl.addAttribution(st.credit);
+}
+
+/** Fly to a marker, then open its popup once the map has really arrived (an earlier zoom may still be ending),
+ *  so Leaflet's auto-pan keeps the whole popup inside the map. */
+function flyAndOpen(m) {
+    const target = m.getLatLng(); let opened = false;
+    const open = () => { if (opened) return; opened = true; m.openPopup(); };
+    const onEnd = () => { if (st.map.getCenter().distanceTo(target) > 25) st.map.once('moveend', onEnd); else open(); };
+    st.map.closePopup(); st.map.once('moveend', onEnd);
+    st.map.flyTo(target, Math.max(st.map.getZoom(), 14), { duration: .6 });
+    setTimeout(open, 1500);   // already there: no move, no moveend
 }
 
 function setView(v) {
@@ -342,7 +356,7 @@ root.addEventListener('click', e => {
     const row = el.closest('[data-id]');
     if (row && st.map) {
         const m = st.markers.get(row.getAttribute('data-id'));
-        if (m) { st.map.flyTo(m.getLatLng(), Math.max(st.map.getZoom(), 14), { duration: .6 }); m.openPopup(); root.querySelector('.mf-mapwrap').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        if (m) { flyAndOpen(m); { const wrap = root.querySelector('.mf-mapwrap'), r = wrap.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64; if (r.top < top + 8 || r.bottom > innerHeight) scrollBy({ top: r.top - top - 8, behavior: 'smooth' }); } }
     }
 });
 // the tab was hidden while the map was created: Leaflet needs to re-measure once it is visible
