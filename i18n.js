@@ -175,7 +175,7 @@ const EN = {
     'Chia sẻ cộng đồng': 'Community tip', '0 thẻ': '0 tags', 'chưa có': 'n/a',
     'Cuối tuần / ngày lễ: điểm nổi tiếng sẽ đông hơn, nên đi sớm.': 'Weekend / holiday: famous spots get busier, go early.', 'Ngày thường: tham quan thoáng hơn.': 'Weekday: sightseeing is calmer.',
     'Tiếng Việt': 'Tiếng Việt', 'Trang chính thức →': 'Official site →', 'Tắt hiệu ứng': 'Turn off effects', 'Bật hiệu ứng': 'Turn on effects', 'Tiết khí': 'Solar term',
-    'Lọc loại sự kiện': 'Filter event types', 'Không tải được renderer.js': 'Could not load renderer.js', 'Đang hiển thị': 'Showing',
+    'Lọc loại sự kiện': 'Filter event types', '☔ Khả năng mưa': '☔ Chance of rain', 'Tết Nhật': 'Japanese New Year', 'Đang trong mùa': 'In season now', 'Không tải được renderer.js': 'Could not load renderer.js', 'Đang hiển thị': 'Showing',
     '07:30 — 09:30 sáng': '07:30 — 09:30 am', '08:30 — 10:30 sáng': '08:30 — 10:30 am', '08:00 — 09:30 sáng': '08:00 — 09:30 am', '09:30 — 11:30 sáng': '09:30 — 11:30 am',
 };
 
@@ -185,6 +185,9 @@ const WXV = { 'có dông': 'thunderstorms', 'có tuyết': 'snow', 'có mưa': '
 /** @type {Array<[RegExp, string | ((...a: string[]) => string)]>} */
 const PAT = [
     [/^(Chủ nhật|Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy) (\d{1,2}\/\d{1,2})(, ngày lễ)?(?:, (\d+) sự kiện)?$/, (m, d, dt, h, n) => `${EN[d]} ${dt}${h ? ', holiday' : ''}${n ? ', ' + plural(n, 'event') : ''}`],
+    [/^🌸 Nở rộ (.+)$/, '🌸 Full bloom $1'], [/^Bắt đầu nở (\S+)$/, 'First bloom $1'], [/^Bắt đầu nở (\S+) → nở rộ (\S+)$/, 'First bloom $1 → full bloom $2'],
+    [/^Nở rộ, đẹp nhất: (.+)$/, 'Full bloom, at its best: $1'], [/^Lá phong đẹp nhất: (.+)$/, 'Maple at its best: $1'], [/^Ngân hạnh vàng đẹp nhất: (.+)$/, 'Ginkgo at its best: $1'],
+    [/^Khả năng mưa theo khung giờ: (.+)$/, 'Chance of rain by time slot: $1'],
     [/^Độ nổi tiếng (\d)\/3$/, 'Popularity $1/3'], [/^Độ nổi tiếng (\d) trên 3$/, 'Popularity $1 out of 3'], [/^\(trung bình (.+)\)$/, '(avg $1)'],
     [/^(.+), (-?\d+)°C$/, (m, w, c) => `${EN[w] || w}, ${c}°C`],
     [/^Tháng (\d{1,2})\/(\d{4})$/, (m, mo, y) => `${MONTH[+mo]} ${y}`],
@@ -200,7 +203,7 @@ const PAT = [
     [/^Mưa rất to \(([\d.]+) mm\/giờ\)\.$/, 'Very heavy rain ($1 mm/h).'], [/^Mưa to \(([\d.]+) mm\/giờ\)\.$/, 'Heavy rain ($1 mm/h).'],
     [/^Nắng nóng (\S+)°C, uống đủ nước và tránh nắng trưa\.$/, 'Hot: $1°C. Drink plenty and avoid the midday sun.'], [/^Rét đậm (\S+)°C, đường có thể đóng băng\.$/, 'Very cold: $1°C. Roads may be icy.'],
     [/^(.+?) có thể bắt đầu trong khoảng (\d+) giờ tới \((\d+)%\)\.$/i, (m, w, h, p) => { const e = WXV[w.toLowerCase()] || w; return `${e[0].toUpperCase() + e.slice(1)} may start within about ${plural(h, 'hour')} (${p}%).`; }],
-    [/^Ngày mai (.+?), (\S+)–(\S+)°C, khả năng mưa (\d+)%\.$/, (m, w, a, b, p) => `Tomorrow ${WXV[w] || w}, ${a}–${b}°C, ${p}% chance of rain.`],
+    [/^Ngày mai (.+?), (\S+)–(\S+)°C, khả năng mưa (\d+)%\.$/, (m, w, a, b, p) => `Tomorrow: ${WXV[w] || w}, ${a}–${b}°C, ${p}% chance of rain.`],
 ];
 // ─── phrase replacements for composed strings (applied only when a node still has Vietnamese) ─
 /** @type {Array<[RegExp, string | ((...a: string[]) => string)]>} */
@@ -211,7 +214,7 @@ const PART = [
     [/Anh đào (\S+) bắt đầu nở/g, '$1 cherries: first bloom'], [/Anh đào (\S+) nở rộ/g, '$1 cherries: full bloom'], [/Ngân hạnh (\S+) vàng đẹp nhất/g, '$1 ginkgo at its best'], [/Lá phong (\S+) đỏ đẹp nhất/g, '$1 maples at their best'],
     [/\(dự báo\)/g, '(forecast)'], [/đang diễn ra, đến /g, 'ongoing, until '], [/còn (\d+) ngày/g, (m, n) => `in ${plural(n, 'day')}`], [/(\d+) ngày trước/g, (m, n) => `${plural(n, 'day')} ago`], [/đã kết thúc /g, 'ended '],
     [/· theo dự báo JMC/g, '· per JMC forecast'], [/theo dự báo JMC/g, 'per JMC forecast'], [/Đang hiển thị: /g, 'Showing: '], [/ \(mây báo trước, chưa phải mưa thật\)/g, ' (clouds ahead of the rain, not rain yet)'],
-    [/Nguồn: /g, 'Source: '], [/đang tải…/g, 'loading…'], [/CHẾ ĐỘ XEM THỬ/g, 'PREVIEW MODE'], [/\bđến (\d)/g, 'until $1'], [/\btừ (\d)/g, 'from $1'],
+    [/Nguồn: /g, 'Source: '], [/đang tải…/g, 'loading…'], [/CHẾ ĐỘ XEM THỬ/g, 'PREVIEW MODE'], [/(^|\s)đến (\d)/g, '$1until $2'], [/(^|\s)từ (\d)/g, '$1from $2'],
     [/bắt đầu nở/g, 'first bloom'], [/nở rộ/g, 'full bloom'], [/lá phong/g, 'maple'], [/ngân hạnh/g, 'ginkgo'], [/ đẹp từ /g, ' best from '], [/đã qua/g, 'over'], [/đang đẹp nhất/g, 'at its best'], [/đang chuyển màu/g, 'turning'], [/chưa tới mùa/g, 'not in season yet'],
     [/cánh anh đào/g, 'cherry petals'], [/cánh hoa xuân/g, 'spring petals'], [/lá đỏ/g, 'red leaves'], [/lá xanh/g, 'green leaves'], [/bông tuyết trang trí/g, 'decorative snowflakes'], [/đèn lồng đỏ/g, 'red lanterns'], [/đèn lồng/g, 'lanterns'],
     [/đèn trang trí/g, 'string lights'], [/ánh lấp lánh/g, 'sparkles'], [/pháo hoa/g, 'fireworks'], [/cờ cá chép/g, 'carp streamers'], [/giấy màu/g, 'confetti'], [/đậu ném/g, 'thrown beans'], [/mặt quỷ oni/g, 'oni masks'], [/trái tim/g, 'hearts'],
@@ -237,11 +240,11 @@ function t(raw) {
 }
 function core(s) {
     if (EN[s] != null) return EN[s];
+    let m;
+    if ((m = s.match(/^([^\p{L}\p{N}"“(]+)\s*(.+)$/u))) { const r = core(m[2]); if (r != null) return m[1].trimEnd() + ' ' + r; }  // "🧧 ", "● ", "↗ ", "⏰ ", "· "
     for (const p of PAT) if (p[0].test(s)) return apply(s, p);
     if (/^(CN|T[2-7])$/.test(s)) return WDAY[s];
-    let m;
     if ((m = s.match(/^(["“'])(.+)(["”'])$/))) { const r = core(m[2]); return r == null ? null : m[1] + r + m[3]; }              // quoted community notes
-    if ((m = s.match(/^([^\p{L}\p{N}"“(]+)\s*(.+)$/u))) { const r = core(m[2]); if (r != null) return m[1].trimEnd() + ' ' + r; }  // "🧧 ", "● ", "↗ ", "⏰ ", "· "
     if ((m = s.match(/^(.+?)(\s*\([^()]*[\u3040-\u9fff][^()]*\))$/))) { const r = core(m[1]); if (r != null) return r + m[2]; }      // "Tết Dương lịch (元日)"
     if ((m = s.match(/^(.+?) \(ước tính\)$/))) { const r = core(m[1]); if (r != null) return r + ' (estimated)'; }
     if ((m = s.match(/^(.+?):$/))) { const r = core(m[1]); if (r != null) return r + ':'; }

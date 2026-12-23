@@ -112,6 +112,12 @@ async function initCities() {
 
 // ─── sakura city list (REST) ───────────────────────────────────────────────
 const isoDay = v => v ? String(v).slice(0, 10) : null;
+const dmShort = iso => `${+iso.slice(8, 10)}/${+iso.slice(5, 7)}`;
+/** A date label on a timeline track; anchored so it never spills past either end of the track. */
+const tick = (p, text, cls, align = 'center') => {
+    const a = p > 82 ? 'end' : p < 18 && align === 'center' ? 'start' : align;
+    return `<span class="sd-tick ${cls} is-${a}" style="left:${p.toFixed(2)}%">${esc(text)}</span>`;
+};
 function sakuraCities(f) {
     const today = tokyoToday(), t = dayNum(today);
     const rows = cities.map(c => {
@@ -135,7 +141,7 @@ function sakuraCities(f) {
     };
     // shared time axis for the bars
     const lo = Math.min(...rows.map(r => dayNum(r.bloom))) - 3, hi = Math.max(...rows.map(r => dayNum(r.end))) + 3, span = hi - lo;
-    const pct = n => ((n - lo) / span * 100).toFixed(2) + '%';
+    const pctN = n => (n - lo) / span * 100, pct = n => pctN(n).toFixed(2) + '%';
     const months = []; for (let n = lo; n <= hi; n++) { const iso = isoOf(n); if (iso.endsWith('-01')) months.push(`<span style="left:${pct(n)}">Th${+iso.slice(5, 7)}</span>`); }
     const todayMark = t >= lo && t <= hi ? `<b class="sd-today" style="left:${pct(t)}" title="Hôm nay"></b>` : '';
 
@@ -145,7 +151,11 @@ function sakuraCities(f) {
             <div class="sd-row-name"><b>${esc(r.c.cityName)}</b><span>${esc(r.c.prefName)}${isKyoto ? ' · trang này' : ''}</span></div>
             <span class="sd-badge s-${cls}">${label}</span>
             <div class="sd-row-dates"><span><small>Bắt đầu nở</small>${dmw(r.bloom)}</span><span><small>Nở rộ</small>${dmw(r.full)}</span></div>
-            <div class="sd-track" aria-hidden="true"><i class="sd-seg-open" style="left:${pct(dayNum(r.bloom))};width:calc(${pct(dayNum(r.full))} - ${pct(dayNum(r.bloom))})"></i><i class="sd-seg-full" style="left:${pct(dayNum(r.full))};width:calc(${pct(dayNum(r.end))} - ${pct(dayNum(r.full))})"></i>${todayMark}</div>
+            <div class="sd-trackwrap">
+                ${tick(pctN(dayNum(r.full) + 3.5), `🌸 Nở rộ ${dmShort(r.full)}–${dmShort(r.end)}`, 'is-top is-full')}
+                <div class="sd-track"><i class="sd-seg-open" title="Bắt đầu nở ${dmShort(r.bloom)} → nở rộ ${dmShort(r.full)}" style="left:${pct(dayNum(r.bloom))};width:calc(${pct(dayNum(r.full))} - ${pct(dayNum(r.bloom))})"></i><i class="sd-seg-full" title="Nở rộ, đẹp nhất: ${dmShort(r.full)} – ${dmShort(r.end)}" style="left:${pct(dayNum(r.full))};width:calc(${pct(dayNum(r.end))} - ${pct(dayNum(r.full))})"></i>${todayMark}</div>
+                ${tick(pctN(dayNum(r.bloom)), `Bắt đầu nở ${dmShort(r.bloom)}`, 'is-bottom', 'start')}
+            </div>
             <div class="sd-row-meta">${until > 0 ? `còn ${until} ngày` : cls === 'past' ? 'đã kết thúc' : 'đang diễn ra'}<small>${r.observed ? 'đã quan sát' : 'dự báo'}</small>${vsNormal(r) ? `<small>${vsNormal(r)}</small>` : ''}</div>
         </li>`;
     };
@@ -189,7 +199,7 @@ function koyoCities(data, f) {
     const diffText = d => d == null ? '' : d === 0 ? 'đúng như mọi năm' : d > 0 ? `muộn ${d} ngày so với TB` : `sớm ${-d} ngày so với TB`;
     const all = rows.flatMap(r => Object.values(r.w));
     const lo = Math.min(...all.map(w => dayNum(w.start))) - 3, hi = Math.max(...all.map(w => dayNum(w.end))) + 3, span = hi - lo;
-    const pct = n => ((n - lo) / span * 100).toFixed(2) + '%';
+    const pctN = n => (n - lo) / span * 100, pct = n => pctN(n).toFixed(2) + '%';
     const months = []; for (let n = lo; n <= hi; n++) { const iso = isoOf(n); if (iso.endsWith('-01')) months.push(`<span style="left:${pct(n)}">Th${+iso.slice(5, 7)}</span>`); }
     const todayMark = t >= lo && t <= hi ? `<b class="sd-today" style="left:${pct(t)}" title="Hôm nay"></b>` : '';
     const NAME = { maple: '🍁 Lá phong', ginkgo: '💛 Ngân hạnh' };
@@ -200,7 +210,10 @@ function koyoCities(data, f) {
             <div class="sd-row-name"><b>${esc(r.c.nameEn)}</b><span>${esc(r.c.prefNameEn)} · ${esc(r.c.name)}</span></div>
             <span class="sd-badge s-${cls}">${label}</span>
             <div class="sd-row-dates">${Object.entries(r.w).map(([k, w]) => `<span><small>${NAME[k]}${w.species ? ` <span lang="ja">${esc(w.species)}</span>` : ''}</small>${dmw(w.start)}</span>`).join('')}</div>
-            <div class="sd-track is-koyo" aria-hidden="true">${Object.entries(r.w).map(([k, w]) => `<i class="sd-seg-${k}" style="left:${pct(dayNum(w.start))};width:calc(${pct(dayNum(w.end))} - ${pct(dayNum(w.start))})"></i>`).join('')}${todayMark}</div>
+            <div class="sd-trackwrap">
+                ${Object.entries(r.w).map(([k, w], i) => tick(pctN(dayNum(w.start) + KOYO_SPAN / 2), `${k === 'maple' ? '🍁' : '💛'} ${dmShort(w.start)}–${dmShort(w.end)}`, `${i ? 'is-bottom' : 'is-top'} is-${k}`)).join('')}
+                <div class="sd-track is-koyo">${Object.entries(r.w).map(([k, w]) => `<i class="sd-seg-${k}" title="${k === 'maple' ? 'Lá phong đẹp nhất' : 'Ngân hạnh vàng đẹp nhất'}: ${dmShort(w.start)} – ${dmShort(w.end)}" style="left:${pct(dayNum(w.start))};width:calc(${pct(dayNum(w.end))} - ${pct(dayNum(w.start))})"></i>`).join('')}${todayMark}</div>
+            </div>
             <div class="sd-row-meta">${until > 0 ? `còn ${until} ngày` : cls === 'past' ? 'đã kết thúc' : 'đang diễn ra'}<small>dự báo</small>${diffText(m.diff) ? `<small>${diffText(m.diff)}</small>` : ''}</div>
         </li>`;
     };
@@ -215,7 +228,7 @@ function koyoCities(data, f) {
     const maps = [['🍁 Bản đồ dự báo lá phong', data.mapleForecastMapUrl], ['💛 Bản đồ dự báo ngân hạnh', data.ginkgoForecastMapUrl]].filter(([, u]) => u);
     return `
         <div class="sd-results-head">
-            <p><b>${rows.length}</b> thành phố · dự báo JMC phát hành ${esc(data.freshness?.issued || '')}</p>
+            <p><b>${rows.length}</b> thành phố · dự báo JMC phát hành ${esc(DM(String(data.freshness?.issued || '').slice(0, 10)))}</p>
             <div class="sd-seg" role="group" aria-label="Sắp xếp">
                 <button type="button" data-sort="region" aria-pressed="${ui.sort === 'region'}">Theo vùng</button>
                 <button type="button" data-sort="date" aria-pressed="${ui.sort === 'date'}">Theo ngày đẹp</button>
@@ -290,6 +303,14 @@ function cardRow(raw) {
     // "Bloom rate: **40%** | Full-bloom rate: **0%**" → two meters
     const rate = s.match(/Bloom(?: rate)?:\s*\*\*(\d+)%\*\*\s*\|\s*Full(?:-bloom rate)?:\s*\*\*(\d+)%\*\*/i);
     if (rate) return { block: `<div class="sd-meters">${meter('Nụ → nở', +rate[1])}${meter('Độ nở rộ', +rate[2])}</div>`, links };
+    // JMA weather: "Rain: --% | 10% | 0% | 80%" → four 6-hour slots as a small bar chart
+    const rain = s.match(/^Rain:\s*(.+)$/i);
+    if (rain) {
+        const v = rain[1].split('|').map(x => x.trim().match(/^(\d+)%$/)?.[1]);
+        if (v.length === 4) return { block: `<div class="sd-rain" role="img" aria-label="Khả năng mưa theo khung giờ: ${v.map((x, i) => `${i * 6}–${i * 6 + 6}h ${x == null ? '–' : x + '%'}`).join(', ')}"><p>☔ Khả năng mưa</p><ol>${v.map((x, i) => `<li class="${x == null ? 'is-na' : +x >= 50 ? 'is-high' : +x >= 20 ? 'is-mid' : ''}"><b>${x == null ? '–' : x + '%'}</b><i><i style="height:${x == null ? 0 : Math.max(4, +x)}%"></i></i><small>${i * 6}–${i * 6 + 6}h</small></li>`).join('')}</ol></div>`, links };
+    }
+    const temp = s.match(/^Temp:\s*(-?\d+)°C\s*\/\s*(-?\d+)°C$/i);
+    if (temp) return { block: `<p class="sd-temp">🌡️ <span class="is-lo">${esc(temp[1])}°</span> / <span class="is-hi">${esc(temp[2])}°C</span></p>`, links };
     // koyo: "Maple (momiji) | ★★★" → tag + stars
     const tag = s.match(/^([^|★]+?)\s*\|\s*(★+)\s*$/);
     if (tag) return { block: `<p class="sd-tags"><span class="sd-tag">${esc(LEAF_VI[tag[1].trim()] || tag[1].trim())}</span><span class="sd-stars" title="Độ nổi tiếng ${tag[2].length}/3" aria-label="Độ nổi tiếng ${tag[2].length} trên 3">${'★'.repeat(tag[2].length)}<span>${'★'.repeat(Math.max(0, 3 - tag[2].length))}</span></span></p>`, links };
