@@ -411,6 +411,14 @@
             </div>
         </section>
 
+        <!-- DỰ BÁO HOA ANH ĐÀO (tự cập nhật) -->
+        <section id="sakura-box" class="rounded-2xl border p-4 space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <h2 class="font-bold text-base text-inkMain">🌸 Dự báo hoa anh đào Kyoto</h2>
+            <p id="sakura-text" class="text-sm text-inkMain" aria-live="polite">Đang tải dự báo...</p>
+            <p class="text-xs text-inkMuted">Dự báo chung cho thành phố, có thể thay đổi. Nguồn: Japan Meteorological Corporation, lấy qua <a class="underline" href="https://seasons.kooexperience.com/sakura-forecast.txt" target="_blank" rel="noopener noreferrer">seasons.kooexperience.com</a>.</p>
+        </section>
+
+
         <!-- =====================================================================
              4. KHÁM PHÁ BỐN MÙA (THỨ TỰ XUÂN-HẠ-THU-ĐÔNG + MÔ TẢ Ở DƯỚI TAB)
         ====================================================================== -->
@@ -651,6 +659,24 @@
             }
         }
         fetchKyotoWeather();
+
+        // Dự báo hoa anh đào: đọc sakura.json trong repo trước, không có thì gọi thẳng API
+        async function fetchSakura() {
+            const el = document.getElementById('sakura-text');
+            for (const url of ['sakura.json', 'https://seasons.kooexperience.com/api/sakura/forecast']) {
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const k = data.regions.flatMap(r => r.cities).find(c => c.cityName === 'Kyoto');
+                    const d = v => v ? new Date(v).toLocaleDateString('vi-VN', { timeZone: 'Asia/Tokyo' }) : 'chưa có';
+                    el.textContent = `Bắt đầu nở: ${d(k.bloom.forecast)} · Nở rộ: ${d(k.fullBloom.forecast)}`;
+                    return;
+                } catch (e) { /* thử nguồn tiếp theo */ }
+            }
+            el.textContent = 'Chưa tải được dự báo, bạn xem ở link nguồn bên dưới nhé.';
+        }
+        fetchSakura();
 
         // 2. Dữ liệu 4 mùa (cập nhật ảnh lối đi Nakaragi-no-Michi rõ ràng hơn)
         const seasonsData = {
