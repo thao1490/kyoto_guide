@@ -23,30 +23,6 @@ const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, j
 
 // ─── place names: Japanese → readable Vietnamese / English ─────────────────
 const lang = () => (window.THK_I18N?.lang === 'en' ? 'en' : 'vi');
-const KANA = { あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko', さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so', た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to', な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no', は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho', ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo', や: 'ya', ゆ: 'yu', よ: 'yo', ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro', わ: 'wa', を: 'o', ん: 'n', が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go', ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo', だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do', ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo', ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po', ゔ: 'vu' };
-const YOON = { ゃ: 'a', ゅ: 'u', ょ: 'o' };
-/** Hepburn-style romaji for a kana reading (long vowels shortened for readability: どう → do). */
-function romaji(kana) {
-    const h = kana.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));   // katakana → hiragana
-    let out = '';
-    for (let i = 0; i < h.length; i++) {
-        const c = h[i], n = h[i + 1];
-        if (c === 'っ') { const nx = KANA[n] || ''; out += nx[0] === 'c' ? 't' : nx[0] || ''; continue; }
-        if (c === 'ー') continue;
-        let r = KANA[c];
-        if (r == null) { out += /[\s　]/.test(c) ? ' ' : /[\w-]/.test(c) ? c : ''; continue; }
-        if (YOON[n]) { r = (r === 'shi' ? 'sh' : r === 'chi' ? 'ch' : r === 'ji' ? 'j' : r.slice(0, -1) + 'y') + YOON[n]; i++; }
-        if (r === 'n' && /^[aiueoy]/.test(KANA[n] || '')) r = "n'";
-        out += r;
-    }
-    out = out.replace(/ou/g, 'o').replace(/uu/g, 'u').replace(/\s+/g, ' ').trim();
-    return out.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase());
-}
-const isKana = s => /^[\u3040-\u30ff\s　・ー]+$/.test(s);
-const PLACE = [   // the kind of place, from the Japanese name
-    [/神社|大社|神宮|天満宮|八幡宮|稲荷|宮/, { vi: 'Đền', en: 'Shrine' }], [/寺|院|堂|庵|坊/, { vi: 'Chùa', en: 'Temple' }], [/公園/, { vi: 'Công viên', en: 'Park' }],
-    [/城/, { vi: 'Thành', en: 'Castle' }], [/庭園|苑|植物園/, { vi: 'Vườn', en: 'Garden' }], [/川|堤|疏水|池|湖|渓/, { vi: 'Ven nước', en: 'Waterside' }], [/並木|通り|道/, { vi: 'Con đường', en: 'Avenue' }],
-];
 const FRUIT_NAME = { Strawberries: ['dâu tây', 'Strawberry'], Persimmons: ['hồng', 'Persimmon'], Mikan: ['quýt', 'Mikan'], Grapes: ['nho', 'Grape'], 'Japanese pears': ['lê Nhật', 'Japanese pear'], Peaches: ['đào', 'Peach'], Melons: ['dưa lưới', 'Melon'], Blueberries: ['việt quất', 'Blueberry'], Cherries: ['anh đào', 'Cherry'], Apples: ['táo', 'Apple'], Chestnuts: ['hạt dẻ', 'Chestnut'] };
 const HAS_CJK = /[\u3040-\u30ff\u4e00-\u9fff]/;
 /** { title, orig } for list and popup: a readable name in the page language, the Japanese original kept beside it. */
@@ -58,10 +34,8 @@ function placeName(it) {
         const f = fruits.length === 1 ? FRUIT_NAME[fruits[0]] : null;
         return { title: L === 'en' ? (f ? `${f[1]} picking farm` : 'Fruit picking farm') : (f ? `Vườn hái ${f[0]}` : 'Vườn hái quả'), orig: it.name };
     }
-    if (it.sub && isKana(it.sub) && HAS_CJK.test(it.name)) {   // sakura / koyo spots: "清水寺 (きよみずでら)"
-        const ro = romaji(it.sub), kind = PLACE.find(([re]) => re.test(it.name))?.[1];
-        return { title: kind ? (L === 'en' ? `${ro} ${kind.en}` : `${kind.vi} ${ro}`) : ro, orig: `${it.name} · ${it.sub}` };
-    }
+    const p = window.THK_VI?.place(it.name, it.sub);   // sakura / koyo spots: "清水寺 (きよみずでら)"
+    if (p) return p;
     return { title: T(it.name), orig: it.sub || '' };
 }
 
@@ -75,6 +49,17 @@ const KINDS = {
     fruit: { vi: 'Hái quả', en: 'Fruit picking', icon: '🍓', color: '#15803D' },
 };
 const kindLabel = k => tr(KINDS[k].vi, KINDS[k].en);
+/** Seasonal flowers: one icon and colour per flower (the API's type names), so plum, wisteria, iris… differ on the map. */
+const FLOWER_LOOK = {
+    Plum: ['💮', '#DB2777'], Nanohana: ['🌼', '#CA8A04'], Wisteria: ['🪻', '#7C3AED'], Iris: ['🌺', '#4F46E5'], Hydrangea: ['💠', '#2563EB'],
+    Lavender: ['🪻', '#9333EA'], Sunflower: ['🌻', '#D97706'], Cosmos: ['🌸', '#E11D74'], Shibazakura: ['🌸', '#EC4899'], Tulip: ['🌷', '#E11D48'],
+    Nemophila: ['🔹', '#0284C7'], Lotus: ['🪷', '#DB2777'], 'Spider lily': ['🥀', '#DC2626'],
+};
+/** { icon, color } for an item: its kind's, or its own flower's. */
+const look = it => {
+    const f = it.kind === 'flower' && FLOWER_LOOK[Object.keys(FLOWER_LOOK).find(n => new RegExp(`\\b${n}\\b`, 'i').test(it.type || '')) || ''];
+    return f ? { icon: f[0], color: f[1] } : { icon: KINDS[it.kind].icon, color: KINDS[it.kind].color };
+};
 const MON_EN = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // ─── dates ─────────────────────────────────────────────────────────────────
@@ -139,7 +124,7 @@ const PARSE = {
     flower: c => {
         const m = c.body.match(/\*\*Peak:\*\*\s*(\d{2})-(\d{2})\s*→\s*(\d{2})-(\d{2})/); if (!m) return null;
         const [start, end] = nextOccurrence(+m[1], +m[2], +m[3], +m[4]);
-        return { start, end, type: c.heading.replace(/\s*—.*$/, '') };
+        return { start, end, type: c.heading.replace(/\s*—.*$/, '').replace(/^[^\p{L}]+/u, '') };   // "🌸 Plum — January–March" → "Plum"
     },
     fruit: c => {
         const seasons = [...c.body.matchAll(/\*\*([A-Za-z ]+):\*\*\s*(\w+) to (\w+)/g)].filter(m => MONTHS[m[2].toLowerCase()] && MONTHS[m[3].toLowerCase()]);
@@ -224,12 +209,13 @@ function centerMonth(smooth) {
 }
 
 function popupHtml(it) {
-    const k = KINDS[it.kind], s = status(it.start, it.end);
+    const s = status(it.start, it.end);
     const rows = [];
     if (it.ranges) rows.push(...it.ranges.map(r => `<li>${esc(T(r.label))}: ${dmy(r.start)} – ${dmy(r.end)}</li>`));
     const peak = it.peak ? ` · ${it.kind === 'koyo' ? tr('đẹp nhất', 'peak') : tr('nở rộ', 'full bloom')} ${dmy(it.peak)}` : '';
     return `<div class="mf-pop">
-        <p class="mf-pop-k" style="color:${k.color}">${k.icon} ${kindLabel(it.kind)}${it.type ? ' · ' + esc(T(it.type)) : ''}</p>
+        <p class="mf-pop-k" style="color:${look(it).color}">${look(it).icon} ${it.kind === 'flower' && it.type ? esc(T(it.type)) : kindLabel(it.kind)}</p>
+        ${it.kind === 'festival' && window.THK_FEST_IMG?.[it.name] ? `<img class="mf-pop-img" src="${esc(window.THK_FEST_IMG[it.name].src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
         <p class="mf-pop-n">${esc(placeName(it).title)}</p>${placeName(it).orig ? `<p class="mf-pop-s" lang="ja">${esc(placeName(it).orig)}</p>` : ''}
         <p class="mf-pop-d">📅 ${it.est ? '≈ ' : ''}${dmy(it.start)} – ${dmy(it.end)}/${it.end.slice(0, 4)}${peak}</p>
         ${it.est ? `<p class="mf-pop-x">${tr('Ước tính theo dự báo năm nay, chưa có dự báo chính thức cho năm sau.', "Estimated from this year's forecast; next year's forecast is not out yet.")}</p>` : ''}
@@ -237,13 +223,14 @@ function popupHtml(it) {
         <p class="mf-pop-st is-${s.cls}">● ${s.text}</p>
         ${it.place ? `<p class="mf-pop-x">📍 ${esc(T(it.place))}</p>` : ''}
         ${it.note ? `<p class="mf-pop-x">${esc(T(it.note))}</p>` : ''}
+        ${it.kind === 'festival' && window.THK_FEST_IMG?.[it.name] ? `<p class="mf-pop-c"><a href="${esc(window.THK_FEST_IMG[it.name].file)}" target="_blank" rel="noopener noreferrer">📷 ${esc(window.THK_FEST_IMG[it.name].author)} · ${esc(window.THK_FEST_IMG[it.name].license)}</a></p>` : ''}
         <p class="mf-pop-l"><a href="https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lng}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>${it.url ? ` <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${tr('Trang chính thức', 'Official site')} ↗</a>` : ''}</p>
     </div>`;
 }
 
 function markerIcon(it) {
-    const k = KINDS[it.kind], s = status(it.start, it.end);
-    return window.L.divIcon({ className: '', html: `<span class="mf-pin is-${s.cls}" style="--c:${k.color}">${k.icon}</span>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
+    const s = status(it.start, it.end);
+    return window.L.divIcon({ className: '', html: `<span class="mf-pin is-${s.cls}" style="--c:${look(it).color}">${look(it).icon}</span>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
 }
 
 function draw() {
@@ -268,8 +255,8 @@ function draw() {
     root.querySelectorAll('[data-when]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-when') === st.when)));
     root.querySelector('.mf-count').textContent = tr(`${list.length} địa điểm`, `${list.length} ${list.length === 1 ? 'place' : 'places'}`);
     root.querySelector('.mf-list').innerHTML = list.map(it => {
-        const k = KINDS[it.kind], s = status(it.start, it.end);
-        return `<li><button type="button" data-id="${it.id}"><span class="mf-li-i" style="--c:${k.color}">${k.icon}</span><span class="mf-li-t"><b>${esc(placeName(it).title)}</b>${placeName(it).orig ? `<small class="mf-li-o" lang="ja">${esc(placeName(it).orig)}</small>` : ''}<small>${it.est ? '≈ ' : ''}${dmy(it.start)} – ${dmy(it.end)}/${it.end.slice(0, 4)}${it.est ? ` · ${tr('ước tính', 'estimate')}` : ''}</small></span><span class="mf-li-st is-${s.cls}">${s.text}</span></button></li>`;
+        const s = status(it.start, it.end);
+        return `<li><button type="button" data-id="${it.id}"><span class="mf-li-i" style="--c:${look(it).color}">${look(it).icon}</span><span class="mf-li-t"><b>${esc(placeName(it).title)}</b>${placeName(it).orig ? `<small class="mf-li-o" lang="ja">${esc(placeName(it).orig)}</small>` : ''}<small>${it.est ? '≈ ' : ''}${dmy(it.start)} – ${dmy(it.end)}/${it.end.slice(0, 4)}${it.est ? ` · ${tr('ước tính', 'estimate')}` : ''}</small></span><span class="mf-li-st is-${s.cls}">${s.text}</span></button></li>`;
     }).join('') || `<li class="mf-empty">${tr('Không có địa điểm nào trong khoảng thời gian / loại đã chọn.', 'No places in the chosen time / type.')}</li>`;
     const shown = list.map(it => [it.lat, it.lng]);
     if (shown.length) st.map.fitBounds(shown, { padding: [28, 28], maxZoom: 13 });

@@ -7,7 +7,7 @@
  *   2. pattern rules for the templated lines (titles, statuses, forecasts, farm seasons, meta lines);
  *   3. dates turned to Vietnamese order (M/D → D/M, ISO → D/M/YYYY) and month names to "tháng N".
  * Unknown free text stays as written, so new upstream data degrades to English rather than breaking.
- * Exposed as window.THK_VI = { vi, dm }.
+ * Exposed as window.THK_VI = { vi, dm, place, romaji }.
  */
 (() => {
 'use strict';
@@ -223,5 +223,61 @@ function vi(input) {
     return names(months(dm(s)));
 }
 
-window.THK_VI = { vi, dm };
+// ─── Japanese place names → readable Vietnamese / English ─────────────────
+const KANA = { あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko', さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so', た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to', な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no', は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho', ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo', や: 'ya', ゆ: 'yu', よ: 'yo', ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro', わ: 'wa', を: 'o', ん: 'n', が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go', ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo', だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do', ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo', ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po', ゔ: 'vu' };
+const YOON = { ゃ: 'a', ゅ: 'u', ょ: 'o' };
+/** Hepburn-style romaji for a kana reading (long vowels shortened: どう → do). */
+function romaji(kana) {
+    const h = kana.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+    let out = '';
+    for (let i = 0; i < h.length; i++) {
+        const c = h[i], n = h[i + 1];
+        if (c === 'っ') { const nx = KANA[n] || ''; out += nx[0] === 'c' ? 't' : nx[0] || ''; continue; }
+        if (c === 'ー') continue;
+        let r = KANA[c];
+        if (r == null) { out += /[\s　・]/.test(c) ? ' ' : /[\w-]/.test(c) ? c : ''; continue; }
+        if (YOON[n]) { r = (r === 'shi' ? 'sh' : r === 'chi' ? 'ch' : r === 'ji' ? 'j' : r.slice(0, -1) + 'y') + YOON[n]; i++; }
+        if (r === 'n' && /^[aiueoy]/.test(KANA[n] || '')) r = "n'";
+        out += r;
+    }
+    out = out.replace(/ou/g, 'o').replace(/uu/g, 'u').replace(/\s+/g, ' ').trim();
+    return out.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase());
+}
+const isKana = s => /^[\u3040-\u30ff\s　・ー]+$/.test(s);
+// a name ending in one of these is split: "芝公園 / しばこうえん" → Shiba + Park
+const SUFFIX = [
+    ['植物公園', 'しょくぶつこうえん', 'Vườn thực vật', 'Botanical Garden'], ['植物園', 'しょくぶつえん', 'Vườn thực vật', 'Botanical Garden'],
+    ['恩賜庭園', 'おんしていえん', 'Vườn', 'Garden'], ['庭園', 'ていえん', 'Vườn', 'Garden'], ['公園', 'こうえん', 'Công viên', 'Park'],
+    ['神社', 'じんじゃ', 'Đền', 'Shrine'], ['神宮', 'じんぐう', 'Đền', 'Shrine'], ['大社', 'たいしゃ', 'Đền', 'Grand Shrine'],
+    ['城址', 'じょうし', 'Thành cổ', 'Castle ruins'], ['城跡', 'じょうあと', 'Thành cổ', 'Castle ruins'], ['城', 'じょう', 'Thành', 'Castle'],
+    ['の桜並木', 'のさくらなみき', 'Hàng anh đào', 'cherry avenue'], ['桜並木', 'さくらなみき', 'Hàng anh đào', 'cherry avenue'], ['の桜', 'のさくら', 'Anh đào', 'cherry trees'],
+    ['緑道', 'りょくどう', 'Đường cây xanh', 'Greenway'], ['並木', 'なみき', 'Hàng cây', 'tree avenue'], ['ダム', 'だむ', 'Đập', 'Dam'],
+];
+// otherwise the kind of place is read from the name and the whole reading kept ("Chùa Kiyomizudera")
+const KIND = [[/神社|大社|神宮|天満宮|八幡宮|稲荷|宮$/, 'Đền', 'Shrine'], [/寺|院|堂|庵|坊|大師/, 'Chùa', 'Temple'], [/公園/, 'Công viên', 'Park'], [/城/, 'Thành', 'Castle'], [/庭園|苑|植物園/, 'Vườn', 'Garden']];
+// names with no kana reading (Kawazu cherry spots)
+const JA_PLACE = {
+    '河津桜原木': ['Cây anh đào Kawazu gốc', 'The original Kawazu cherry tree'], '笹原公園': ['Công viên Sasahara', 'Sasahara Park'],
+    '河津桜まつりメイン会場周辺': ['Quanh khu chính của lễ hội anh đào Kawazu', 'Around the main Kawazu Cherry Festival site'],
+    '豊泉橋周辺': ['Quanh cầu Hōsen', 'Around Hōsen Bridge'], '館橋下流側の桜並木': ['Hàng anh đào phía hạ lưu cầu Tachi', 'Cherry row downstream of Tachi Bridge'],
+    '河津駅前の桜並木': ['Hàng anh đào trước ga Kawazu', 'Cherry row in front of Kawazu Station'], '今井浜温泉周辺': ['Quanh suối nước nóng Imaihama', 'Around Imaihama Onsen'],
+    '体感型動物園iZoo周辺': ['Quanh vườn thú iZoo', 'Around iZoo (hands-on zoo)'], '涅槃の桜': ['Cây anh đào Nehan (Niết bàn)', 'Nehan cherry tree'],
+    '河津七滝ループ橋の河津桜': ['Anh đào Kawazu ở cầu xoắn Nanadaru', 'Kawazu cherries at Nanadaru Loop Bridge'],
+};
+/** A Japanese place name (+ optional kana reading) → { title, orig } in the page language, or null when it cannot be made readable. */
+function place(name, reading) {
+    name = String(name || '').trim(); reading = String(reading || '').trim();
+    const en = isEn();
+    if (JA_PLACE[name]) return { title: JA_PLACE[name][en ? 1 : 0], orig: name };
+    if (!HAS_CJK.test(name) || !reading || !isKana(reading)) return null;
+    const orig = `${name} · ${reading}`, r = reading.replace(/\s+/g, '');
+    for (const [kj, kn, vi, e] of SUFFIX) if (name.endsWith(kj) && r.endsWith(kn) && r.length > kn.length) {
+        const stem = romaji(r.slice(0, -kn.length));
+        return { title: en ? `${stem} ${e}` : `${vi} ${stem}`, orig };
+    }
+    const ro = romaji(reading), k = KIND.find(([re]) => re.test(name));
+    return { title: k ? (en ? `${ro} ${k[2]}` : `${k[1]} ${ro}`) : ro, orig };
+}
+
+window.THK_VI = { vi, dm, place, romaji };
 })();

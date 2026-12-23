@@ -330,6 +330,93 @@ const linkChip = (u, kind) => /google\.com\/maps/.test(u)
     ? `<a class="sd-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">📍 Bản đồ</a>`
     : `<a class="sd-chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${kind === 'Official site' ? 'Trang chính thức' : esc(new URL(u).hostname.replace(/^www\./, ''))} ↗</a>`;
 
+// ─── season calendars → one 12-month chart with today marked ───────────────
+// Flowers: "🌸 **Plum** — January–March (peak July, Hokkaido)". Fruit: cards with "**Season:** Dec, Jan…" and "**Peak:** Feb, Mar".
+const MON_IDX = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const monOf = w => MON_IDX[String(w).slice(0, 3).toLowerCase()] || 0;
+const MON_EN3 = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SEASON_COLOR = { plum: '#DB2777', nanohana: '#CA8A04', wisteria: '#7C3AED', iris: '#4F46E5', hydrangea: '#2563EB', lavender: '#9333EA', sunflower: '#D97706', cosmos: '#E11D74', shibazakura: '#EC4899', tulip: '#E11D48', nemophila: '#0284C7', lotus: '#C026D3', 'spider lily': '#DC2626',
+    strawberry: '#E11D48', 'amaou strawberry': '#BE123C', cherry: '#B91C1C', 'plum (ume)': '#65A30D', peach: '#F472B6', blueberry: '#4338CA', watermelon: '#16A34A', grape: '#7E22CE', 'japanese pear': '#A16207', apple: '#DC2626', chestnut: '#92400E', persimmon: '#EA580C', 'mandarin orange': '#F59E0B', kiwi: '#4D7C0F', melon: '#65A30D', loquat: '#D97706' };
+const monthSet = (from, to) => { const m = Array(13).fill(false); for (let i = from; ; i = i % 12 + 1) { m[i] = true; if (i === to) break; } return m; };
+const listSet = txt => { const m = Array(13).fill(false); String(txt).split(/[,、]/).forEach(w => { const i = monOf(w.trim()); if (i) m[i] = true; }); return m; };
+/** flower bullet → row */
+function seasonRow(b) {
+    const m = b.match(/^(\S+\s+)?\*\*(.+?)\*\*\s*[—–-]\s*([A-Za-z]+)\s*[–-]\s*([A-Za-z]+)\s*(?:\((.+)\))?\s*$/);
+    if (!m || !monOf(m[3]) || !monOf(m[4])) return null;
+    const extra = m[5] || '', pk = extra.match(/peak\s+([A-Za-z]+)/i);
+    return { icon: (m[1] || '').trim(), name: m[2], months: monthSet(monOf(m[3]), monOf(m[4])), peak: pk ? listSet(pk[1]) : Array(13).fill(false),
+        sub: extra.split(',').map(x => x.trim()).filter(x => x && !/^peak/i.test(x)).join(', ') };
+}
+/** fruit card ("### 🍓 Strawberry (いちご) ⭐ PEAK" + Season/Peak rows) → row */
+function fruitRow(c) {
+    const get = k => (c.rows.find(r => new RegExp(`^\\*\\*${k}[^*]*:\\*\\*`, 'i').test(r)) || '').replace(/^\*\*[^*]+:\*\*\s*/, '');
+    const season = get('Season'); if (!season) return null;
+    const t = c.title.replace(/\s*⭐\s*PEAK\s*$/i, '').match(/^(\S+)\s+(.+?)(?:\s*[（(]([^()（）]*[\u3040-\u9fff][^()（）]*)[)）])?$/u);
+    if (!t) return null;
+    return { icon: t[1], name: t[2], ja: t[3] || '', months: listSet(season), peak: listSet(get('Peak')), sub: get('Best regions').split(',').slice(0, 3).join(', ') };
+}
+/** contiguous month runs, wrapping over the new year: [[10, 2]] for Oct–Feb */
+function runs(set) {
+    const on = i => set[(i - 1 + 12) % 12 + 1];
+    if ([...Array(12)].every((_, i) => on(i + 1))) return [[1, 12]];
+    const out = [];
+    for (let i = 1; i <= 12; i++) if (on(i) && !on(i - 1)) { let j = i; while (on(j % 12 + 1) && j % 12 + 1 !== i) j = j % 12 + 1; out.push([i, j]); }
+    return out;
+}
+/** month runs → [[from, to]] fractions of the year, split at the new year */
+const runFr = set => runs(set).flatMap(([a, b]) => a <= b ? [[a, b]] : [[a, 12], [1, b]]).map(([a, b]) => [(a - 1) / 12, b / 12]);
+/** "02-10" → fraction of the year */
+const dayFr = (m, d) => (m - 1 + (d - 1) / new Date(Date.UTC(2025, m, 0)).getUTCDate()) / 12;
+/** rows: { icon, name, months, peak (month set) | peakFr + peakTxt (exact dates), sub }. opts.peakWord: [vi, en] */
+function seasonChart(heading, rows, opts = {}) {
+    const en = window.THK_I18N?.lang === 'en', tr = (vi, e) => en ? e : vi;
+    const now = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date());
+    const y = +now.slice(0, 4), mo = +now.slice(5, 7), d = +now.slice(8, 10), dim = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    const todayX = ((mo - 1 + (d - 0.5) / dim) / 12).toFixed(4);
+    const isPeakNow = r => (r.peakFr || runFr(r.peak)).some(([a, b]) => +todayX >= a && +todayX <= b);
+    const monLabel = m => tr(`T${m}`, MON_EN3[m]);
+    const name = r => T(r.name);
+    const color = r => SEASON_COLOR[r.name.toLowerCase()] || '#64748B';
+    const isNow = r => r.months[mo];
+    const wait = r => { for (let k = 0; k < 12; k++) if (r.months[(mo - 1 + k) % 12 + 1]) return k; return 99; };   // months until it starts
+    const nowRows = rows.filter(isNow).sort((a, b) => +isPeakNow(b) - +isPeakNow(a));
+    const nextWait = Math.min(...rows.filter(r => !isNow(r)).map(wait));
+    const nextRows = rows.filter(r => !isNow(r) && wait(r) === nextWait);
+    const range = r => runs(r.months).map(([a, b]) => a === b ? monLabel(a) : a === 1 && b === 12 ? tr('cả năm', 'all year') : `${monLabel(a)}–${monLabel(b)}`).join(', ');
+    const pill = (r, extra) => `<span class="sc-pill" style="--c:${color(r)}">${esc(r.icon)} ${esc(name(r))}${extra ? ` <small>${extra}</small>` : ''}</span>`;
+    const bar = (cls, [a, b]) => `<i class="${cls}" style="left:${((a - 1) / 12 * 100).toFixed(2)}%;width:${((b - a + 1) / 12 * 100).toFixed(2)}%"></i>`;
+    const pw = opts.peakWord || ['chính vụ', 'peak'], PW = tr(pw[0], pw[1]);
+    const frBar = (cls, [a, b], inner = '') => `<i class="${cls}" style="left:${(a * 100).toFixed(2)}%;width:${Math.max(0.8, (b - a) * 100).toFixed(2)}%">${inner}</i>`;
+    const peakFr = r => r.peakFr || runFr(r.peak);
+    const segs = r => runFr(r.months).map(x => frBar('sc-bar', x)).join('')
+        + peakFr(r).map(x => frBar('sc-peak', x, '')).join('');
+    const peakTxt = r => r.peakTxt || (runs(r.peak).length ? runs(r.peak).map(([a, b]) => a === b ? monLabel(a) : `${monLabel(a)}–${monLabel(b)}`).join(', ') : '');
+    const peakNow = r => peakFr(r).some(([a, b]) => +todayX >= a && +todayX <= b);
+    return `
+    <section class="sd-groupwrap sc" data-i18n-skip>
+        <div class="sc-head">
+            <p class="sd-group">${inline(esc(T(heading)))}</p>
+            <span class="sc-today">📍 ${tr('Hôm nay', 'Today')} ${d}/${mo}</span>
+        </div>
+        <div class="sc-now">
+            <div><p class="sc-k">${tr('Đang vào mùa', 'In season now')}</p><p>${nowRows.length ? nowRows.map(r => pill(r, isPeakNow(r) ? tr(`đang ${PW}`, `${PW} now`) : peakTxt(r) ? `${PW} ${peakTxt(r)}` : '')).join('') : `<span class="sc-none">${tr('Chưa có loại nào đang vào mùa', 'Nothing in season right now')}</span>`}</p></div>
+            ${nextRows.length ? `<div><p class="sc-k">${tr('Sắp tới', 'Coming next')}</p><p>${nextRows.map(r => pill(r, tr(`từ ${monLabel((mo - 1 + nextWait) % 12 + 1)} · còn khoảng ${nextWait} tháng`, `from ${monLabel((mo - 1 + nextWait) % 12 + 1)} · in about ${nextWait} ${nextWait === 1 ? 'month' : 'months'}`))).join('')}</p></div>` : ''}
+        </div>
+        <div class="sc-chart" role="table" aria-label="${tr('Lịch mùa theo tháng', 'Seasons by month')}">
+            <div class="sc-row sc-months" role="row"><span role="columnheader" class="sc-name"></span><span class="sc-track">${Array.from({ length: 12 }, (_, i) => `<b class="${i + 1 === mo ? 'is-cur' : ''}" role="columnheader"><span class="sc-ml">${monLabel(i + 1)}</span><span class="sc-ms">${i + 1}</span></b>`).join('')}</span></div>
+            ${rows.map(r => `<div class="sc-row${isNow(r) ? ' is-now' : wait(r) === nextWait ? ' is-next' : ''}" role="row" style="--c:${color(r)}">
+                <span class="sc-name" role="rowheader" tabindex="0" data-full="${esc(`${name(r)}: ${range(r)}${r.sub ? ' · ' + T(r.sub) : ''}${peakTxt(r) ? ` · ${PW} ${peakTxt(r)}` : ''}`)}"><span class="sc-ic" aria-hidden="true">${esc(r.icon)}</span><span><b>${esc(name(r))}</b><small>${range(r)}${r.sub ? `<span class="sc-where"> · ${esc(T(r.sub))}</span>` : ''}</small>${peakTxt(r) ? `<small class="sc-pk">${PW} ${peakTxt(r)}</small>` : ''}</span></span>
+                <span class="sc-track" role="cell" aria-label="${esc(name(r))}: ${range(r)}${peakTxt(r) ? `, ${PW} ${peakTxt(r)}` : ''}${isNow(r) ? ` (${tr('đang vào mùa', 'in season now')})` : ''}" title="${esc(name(r))}: ${range(r)}${peakTxt(r) ? ` · ${PW} ${peakTxt(r)}` : ''}">${segs(r)}</span>
+            </div>`).join('')}
+            <i class="sc-col" style="--xf:${((mo - 1) / 12).toFixed(4)}" aria-hidden="true"></i><i class="sc-line" style="--xf:${todayX}" aria-hidden="true"></i>
+        </div>
+        <p class="sc-legend"><span class="sc-lg-bar"></span>${tr('cả mùa', 'season')} <span class="sc-lg-peak"></span>${PW}${opts.peakNote ? ` <span class="sc-lg-note">(${esc(tr(opts.peakNote[0], opts.peakNote[1]))})</span>` : ''} <span class="sc-lg-line"></span>${tr('hôm nay', 'today')}</p>
+    </section>`;
+}
+
+/** A credited photo: Commons author + licence, linked to the file page as the licences require. */
+const photo = (img, alt) => `<figure class="sd-photo"><img src="${esc(img.src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><a href="${esc(img.file)}" target="_blank" rel="noopener noreferrer">📷 ${esc(img.author)} · ${esc(img.license)}</a></figcaption></figure>`;
+
 function mdCards(text) {
     const doc = parseMd(text);
     const total = doc.groups.reduce((n, g) => n + g.cards.length, 0);
@@ -337,9 +424,14 @@ function mdCards(text) {
         const rows = c.rows.map(cardRow), badges = rows.filter(r => r.badge), chips = rows.flatMap(r => r.links.map(u => linkChip(u, r.linkKind)));
         const dl = rows.filter(r => !r.badge && !r.block && r.html), blocks = rows.filter(r => r.block).map(r => r.block).join('');
         const tm = c.title.match(/^(.*?)\s*[（(]([^()（）]+)[)）]\s*$/);   // "嵐山 (あらしやま)" → name + reading
-        return `<article class="sd-card" data-text="${esc((c.title + ' ' + c.rows.join(' ')).toLowerCase())}">
-            <div class="sd-card-head"><h4>${inline(esc(T(tm ? tm[1] : c.title)))}</h4>${badges.map(b => `<span class="sd-badge ${badgeClass(b.badge)}">${esc(BADGE_VI(b.badge))}</span>`).join('')}</div>
-            ${tm ? `<p class="sd-sub">${esc(T(tm[2]))}</p>` : ''}
+        // Japanese names become readable (romaji + "Temple"/"Chùa"…); the original stays underneath
+        const P = window.THK_VI?.place, pl = P && (P(tm ? tm[1] : c.title, tm ? tm[2] : '') || (!tm && P(c.title, '')));
+        const subPl = pl && tm && !/^[\u3040-\u30ff\s・ー]+$/.test(tm[2]) ? P(tm[2], '') : null;   // "(河津桜まつりメイン会場周辺)" is a description, not a reading
+        const img = window.THK_FEST_IMG?.[(tm ? tm[1] : c.title).trim()];   // festival photo (Wikimedia Commons), when we have one
+        return `<article class="sd-card${img ? ' has-photo' : ''}" data-text="${esc((c.title + ' ' + c.rows.join(' ')).toLowerCase())}">
+            ${img ? photo(img, T(tm ? tm[1] : c.title)) : ''}
+            <div class="sd-card-head"><h4>${pl ? esc(pl.title) : inline(esc(T(tm ? tm[1] : c.title)))}</h4>${badges.map(b => `<span class="sd-badge ${badgeClass(b.badge)}">${esc(BADGE_VI(b.badge))}</span>`).join('')}</div>
+            ${pl ? `<p class="sd-sub" lang="ja">${esc(pl.orig)}${subPl ? ` · <span lang="${window.THK_I18N?.lang === 'en' ? 'en' : 'vi'}">${esc(subPl.title)}</span>` : ''}</p>` : tm ? `<p class="sd-sub">${esc(T(tm[2]))}</p>` : ''}
             ${blocks}
             ${dl.length ? `<dl>${dl.map(r => r.key ? `<div><dt>${esc(r.key)}</dt><dd>${r.html}</dd></div>` : `<div class="sd-plain"><dd>${r.html}</dd></div>`).join('')}</dl>` : ''}
             ${chips.length ? `<p class="sd-links">${[...new Set(chips)].join('')}</p>` : ''}
@@ -355,11 +447,38 @@ function mdCards(text) {
         return `<li class="sd-li">${r.badge ? `<b>${esc(T(r.badge))}</b>` : r.key ? `<b>${esc(r.key)}</b><span>${r.html || ''}</span>` : `<span>${r.html || ''}</span>`}${r.links.map(u => linkChip(u, r.linkKind)).join('')}</li>`;
     };
     const groups = doc.groups.map((g, gi) => {
+        const sRows = /^season overview/i.test(g.heading) && !g.cards.length ? g.bullets.map(seasonRow) : [];
+        if (sRows.length >= 2 && sRows.every(Boolean)) {
+            // exact full-bloom dates from the spot cards below ("**Peak:** 02-10 → 03-20"), earliest start to latest end per flower
+            const pk = {};
+            for (const x of doc.groups) {
+                const type = x.heading.replace(/^[^\p{L}]+/u, '').replace(/\s*[—–].*$/, '').trim().toLowerCase();
+                for (const c of x.cards) for (const row of c.rows) {
+                    const m = row.match(/\*\*Peak:\*\*\s*(\d{2})-(\d{2})\s*→\s*(\d{2})-(\d{2})/); if (!m) continue;
+                    const a = [+m[1], +m[2]], b = [+m[3], +m[4]], cur = pk[type];
+                    const key = ([mm, dd]) => mm * 100 + dd;
+                    pk[type] = cur ? [key(a) < key(cur[0]) ? a : cur[0], key(b) > key(cur[1]) ? b : cur[1]] : [a, b];
+                }
+            }
+            let used = false;
+            for (const r of sRows) {
+                const p = pk[r.name.toLowerCase()]; if (!p) continue;
+                used = true;
+                const [[am, ad], [bm, bd]] = p, a = dayFr(am, ad), b = dayFr(bm, bd) + 1 / 365;
+                r.peakFr = a <= b ? [[a, b]] : [[a, 1], [0, b]];
+                r.peakTxt = `${ad}/${am}–${bd}/${bm}`;
+            }
+            const pref = $('sd-pref')?.value;
+            return seasonChart(g.heading, sRows, { peakWord: ['nở rộ', 'full bloom'], peakNote: used ? (pref ? [`ngày theo điểm ngắm ở ${pref}`, `dates from spots in ${pref}`] : ['ngày theo các điểm ngắm bên dưới', 'dates from the spots below']) : null });
+        }
+        // fruit: every card has a "Season:" month list → the chart first, the detailed cards below it
+        const fRows = g.cards.length >= 2 ? g.cards.map(fruitRow) : [];
+        const fChart = fRows.length && fRows.every(Boolean) ? seasonChart(g.heading, fRows) : '';
         const ja = g.intro.length && isMostlyJa(g.intro.join(''));
         const intro = g.intro.map(p => `<p class="sd-intro"${ja ? ' lang="ja"' : ''}>${inline(esc(ja ? p.replace(URL_RE, '') : T(p.replace(URL_RE, ''))))}</p>`).join('');
         if (ja && !g.cards.length && !g.bullets.length)   // long Japanese source commentary: available, but folded away
             return `<details class="sd-details"><summary>${esc(T(g.heading) || 'Nhận định gốc')} <span>(tiếng Nhật)</span></summary>${intro}</details>`;
-        return `
+        return `${fChart}
         <section class="sd-groupwrap">
             ${g.heading ? `<p class="sd-group">${inline(esc(T(g.heading)))}${g.cards.length ? ` <span>${g.cards.length}</span>` : ''}</p>` : ''}
             ${intro}
