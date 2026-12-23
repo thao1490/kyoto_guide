@@ -196,6 +196,7 @@
                 <a class="nav-link-item is-active" data-nav-target="now-in-kyoto" href="#now-in-kyoto">Đi ngay lúc này</a>
                 <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems">Góc ít người biết</a>
                 <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section">Bốn mùa</a>
+                <a class="nav-link-item" data-nav-target="discover-section" href="#discover-section">Khắp Nhật</a>
                 <a class="nav-link-item" data-nav-target="forecast-map-section" href="#forecast-map-section">Bản đồ &amp; Lộ trình</a>
                 <a class="nav-link-item" data-nav-target="community-section" href="#community-section">Cộng đồng</a>
             </nav>
@@ -241,6 +242,8 @@
                 <span>Bốn mùa</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
             </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="discover-section" href="#discover-section" onclick="closeMobileMenu()"><span>Khắp Nhật</span></a>
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
                data-nav-target="forecast-map-section" href="#forecast-map-section" onclick="closeMobileMenu()">
                 <span>Bản đồ &amp; Lộ trình</span>
@@ -501,7 +504,15 @@
             <div id="popular-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
 
-        <!-- =====================================================================
+                <section id="discover-section" class="rounded-3xl border p-5 sm:p-7 space-y-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá theo mùa khắp Nhật Bản</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3"><label class="text-xs text-inkMuted">Chủ đề<select id="sd-cat" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Kiểu xem<select id="sd-view" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Tỉnh<select id="sd-pref" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Thành phố<select id="sd-city" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></select></label><label class="text-xs text-inkMuted">Từ ngày<input type="date" id="sd-start" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></label><label class="text-xs text-inkMuted">Đến ngày<input type="date" id="sd-end" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white text-inkMain w-full"></label></div>
+            <button type="button" id="sd-go" class="px-4 py-2 rounded-xl text-white text-sm font-semibold cursor-pointer disabled:opacity-40" style="background-color: var(--accent-primary);">Xem kết quả</button>
+            <div id="sd-out" class="text-sm space-y-1 max-h-96 overflow-y-auto" aria-live="polite"></div>
+            <p class="text-xs text-inkMuted">Dữ liệu (tiếng Anh/Nhật) từ <a class="underline" href="https://seasons.kooexperience.com" target="_blank" rel="noopener noreferrer">Japan in Seasons</a>. Không phải bộ lọc nào cũng áp dụng cho mọi kiểu xem. Hãy kiểm tra lại trước khi đi.</p>
+        </section>
+
+<!-- =====================================================================
              6. BẢN ĐỒ KHU VỰC + LỘ TRÌNH GỢI Ý (ROUTE) TIỆN ĐI
         ====================================================================== -->
         <section id="forecast-map-section" class="rounded-3xl border p-5 sm:p-7 shadow-2xs space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
@@ -1311,7 +1322,7 @@
             if (header && !header.contains(e.target)) closeMobileMenu();
         });
 
-        const navSectionIds = ['now-in-kyoto', 'hidden-gems', 'seasons-section', 'forecast-map-section', 'community-section'];
+        const navSectionIds = ['now-in-kyoto', 'hidden-gems', 'seasons-section', 'discover-section', 'forecast-map-section', 'community-section'];
         function setActiveNav(targetId) {
             document.querySelectorAll('[data-nav-target]').forEach(el => {
                 el.classList.toggle('is-active', el.getAttribute('data-nav-target') === targetId);
@@ -1342,5 +1353,6 @@
         selectZone('higashiyama');
         renderUgcFeed();
     </script>
+    <script src="seasons.js"></script>
 </body>
 </html>
