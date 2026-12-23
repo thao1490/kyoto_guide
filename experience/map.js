@@ -1,6 +1,6 @@
 // "Toàn cảnh" map view for the Bản đồ tab: every Kyoto item from Japan in Seasons that has coordinates
 // (festivals, sakura spots, koyo spots, seasonal flowers, fruit farms) as markers, with the date of each one.
-// The area view stays the default; Leaflet and the data load only when the full view is first opened.
+// The full view is the default; Leaflet and the data load only when the Bản đồ tab is first shown.
 // Classic script; needs window.JapanSeasons (mcp-client.js). Optional: window.THK_VI for Vietnamese text.
 (() => {
 'use strict';
@@ -359,7 +359,13 @@ root.addEventListener('click', e => {
     }
 });
 // the tab was hidden while the map was created: Leaflet needs to re-measure once it is visible
-window.addEventListener('thk-tab', e => { if (/** @type {CustomEvent} */ (e).detail === 'forecast-map-section' && st.map) setTimeout(() => st.map.invalidateSize(), 50); });
+// The full view is the default, but its data and Leaflet load only once the Bản đồ tab is actually shown.
+const tabShown = () => !root.closest('[data-tab]')?.hidden;
+window.addEventListener('thk-tab', e => {
+    if (/** @type {CustomEvent} */ (e).detail !== 'forecast-map-section' || root.hidden) return;
+    if (!st.loaded) openFull(); else if (st.map) setTimeout(() => st.map.invalidateSize(), 50);
+});
+if (!root.hidden && tabShown()) openFull();   // page opened straight on #forecast-map-section
 window.addEventListener('thk-lang', () => {
     if (!root.querySelector('.mf-bar')) return;
     renderBar();
