@@ -370,7 +370,7 @@ const SYSTEMS = {
         };
     },
     fireworks() {
-        /** @type {any[]} */ let bursts = []; let wait = 0.8, k = 1;
+        /** @type {any[]} */ let bursts = []; let wait = 0.1, k = 1;
         const palettes = [['#2EC4B6', '#4EA8DE', '#90E0EF'], ['#FF8C61', '#F28482', '#F7C59F'], ['#9B89B3', '#6C9BD2', '#CDB4DB'], ['#E63946', '#F4A261', '#FFD166']];
         return {
             sync(fx) { k = fx.intensity; },
@@ -626,7 +626,7 @@ class FxRenderer {
             if (!s) { s = { sys: make(this.env), fx, alpha: 0, dying: false }; this.systems.set(fx.id, s); }
             s.fx = fx; s.dying = false; s.sys.sync(fx, this.env);
         }
-        for (const [id, s] of this.systems) if (!ids.has(id)) s.dying = true;
+        for (const id of this.systems.keys()) if (!ids.has(id)) this.systems.delete(id);   // never two seasons at once
         if (this.opts.reducedMotion) { for (const s of this.systems.values()) s.alpha = s.dying ? 0 : s.fx.opacity; this.frame(performance.now(), true); }
         else this.start();
     }
@@ -647,7 +647,7 @@ class FxRenderer {
         const ordered = [...this.systems.entries()].sort((a, b) => a[1].fx.zIndex - b[1].fx.zIndex);
         for (const [id, s] of ordered) {
             const targetA = s.dying ? 0 : s.fx.opacity;
-            s.alpha += (targetA - s.alpha) * (still ? 1 : clamp(dt / 1.4));   // ~1.5 s cross-fade
+            s.alpha += (targetA - s.alpha) * (still ? 1 : clamp(dt / 0.4));   // quick fade-in
             if (s.dying && s.alpha < 0.01) { this.systems.delete(id); continue; }
             if (reduced && s.fx.layer === 'front') continue;   // reduced motion: static atmosphere only
             if (dt) s.sys.update(dt, env, s.fx);

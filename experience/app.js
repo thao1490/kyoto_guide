@@ -109,16 +109,34 @@ async function loadSeasonalData() {
 }
 
 // ─── compute & render ──────────────────────────────────────────────────────
+// One effect per season, nothing else (no weather, festival or time-of-day layers).
+// count = particles on desktop; scaled down on tablet, phone and low-power devices.
+const SEASON_ONLY = {
+    spring: { id: 'sakura-petals', count: 28, opacity: 0.75 },
+    summer: { id: 'fireworks', count: 0, opacity: 0.8 },
+    autumn: { id: 'autumn-leaves', count: 22, opacity: 0.7 },
+    winter: { id: 'snow', count: 60, opacity: 0.8 },
+};
+
+function seasonEffects(season, prof) {
+    const s = SEASON_ONLY[season];
+    if (!s || prof.reducedMotion) return [];   // reduced motion: no animation at all
+    const particles = Math.round(s.count * prof.particleLimit / config.performance.desktopParticleLimit);
+    return [{ id: s.id, layer: 'front', opacity: s.opacity, intensity: 0.5, particles, speed: 1, zIndex: 100, params: {} }];
+}
+
 function compute() {
     const prof = profile();
     const pv = { ...state.preview };
     if (state.browsingSeason && !pv.season) pv.season = state.browsingSeason;
-    return getDynamicExperience({
+    const exp = getDynamicExperience({
         weather: state.weather, forecast: state.forecast, location: config.location, currentDate: new Date(), timezone: config.location.timezone,
         festivals: [...FESTIVALS, ...state.mcpFestivals], seasonalForecasts: state.seasonal,
         preferences: { particleLimit: prof.particleLimit, intensity: state.previewIntensity, reducedMotion: prof.reducedMotion },
         config, preview: pv,
     });
+    exp.effects = seasonEffects(exp.seasonalTheme, prof);
+    return exp;
 }
 
 let pending = 0;
