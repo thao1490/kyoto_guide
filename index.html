@@ -618,17 +618,17 @@
             </a>
 
             <!-- Điều hướng nhanh trên desktop (pill nổi bật + scroll-spy theo màu mùa) -->
-            <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-inkMuted p-1 rounded-full border"
+            <nav id="desktop-nav" class="hidden xl:flex items-center gap-1.5 text-xs font-semibold text-inkMuted p-1 rounded-full border"
                  style="background-color: color-mix(in srgb, var(--bg-surface) 80%, transparent); border-color: var(--border-soft);"
                  aria-label="Điều hướng chính">
                 <!-- Nhãn ngắn để đủ chỗ cho cả 7 mục + chip thời tiết; title giữ tên đầy đủ, thứ tự theo đúng thứ tự trên trang -->
-                <a class="nav-link-item is-active" data-nav-target="now-in-kyoto" href="#now-in-kyoto" title="Đi ngay lúc này">Lúc này</a>
-                <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section" title="Kyoto bốn mùa">Bốn mùa</a>
-                <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems" title="Góc ít người biết">Góc vắng</a>
-                <a class="nav-link-item" data-nav-target="calendar-section" href="#calendar-section" title="Lịch sự kiện">Lịch</a>
-                <a class="nav-link-item" data-nav-target="discover-section" href="#discover-section" title="Khám phá theo mùa khắp Nhật Bản">Khắp Nhật</a>
-                <a class="nav-link-item" data-nav-target="forecast-map-section" href="#forecast-map-section" title="Bản đồ &amp; Lộ trình">Bản đồ</a>
-                <a class="nav-link-item" data-nav-target="community-section" href="#community-section" title="Chia sẻ từ cộng đồng">Cộng đồng</a>
+                <a class="nav-link-item is-active" data-nav-target="now-in-kyoto" href="#now-in-kyoto" title="Tiêu điểm">Tiêu điểm</a>
+                <a class="nav-link-item" data-nav-target="calendar-section" href="#calendar-section" title="Lịch sự kiện">Lịch sự kiện</a>
+                <a class="nav-link-item" data-nav-target="discover-section" href="#discover-section" title="Khám phá">Khám phá</a>
+                <a class="nav-link-item" data-nav-target="forecast-map-section" href="#forecast-map-section" title="Bản đồ">Bản đồ</a>
+                <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems" title="Góc khám phá">Góc khám phá</a>
+                <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section" title="Bốn mùa">Bốn mùa</a>
+                <a class="nav-link-item" data-nav-target="community-section" href="#community-section" title="Cộng đồng">Cộng đồng</a>
             </nav>
 
             <!-- Cụm phải: Thời tiết thực tế + Nút menu dropdown cho mobile/tablet -->
@@ -640,8 +640,8 @@
                         <i data-lucide="sun-medium" class="w-4 h-4"></i>
                     </span>
                     <span class="font-bold text-inkMain" id="kyoto-temp">--°C</span>
-                    <span class="hidden sm:inline text-slate-300">|</span>
-                    <span class="hidden sm:inline lg:hidden xl:inline text-inkMuted whitespace-nowrap" id="kyoto-desc">Kyoto</span>
+                    <span class="hidden sm:inline xl:hidden text-slate-300">|</span>
+                    <span class="hidden sm:inline xl:hidden text-inkMuted whitespace-nowrap" id="kyoto-desc">Kyoto</span>
                 </div>
 
                 <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language" data-i18n-skip>
@@ -651,7 +651,7 @@
 
                 <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
                         aria-expanded="false" aria-controls="mobile-nav-dropdown" aria-label="Mở menu điều hướng"
-                        class="lg:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition relative z-50 pointer-events-auto"
+                        class="xl:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition relative z-50 pointer-events-auto"
                         style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--deep-tone);">
                     <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
                 </button>
@@ -660,21 +660,11 @@
 
         <!-- Dropdown điều hướng cho mobile / tablet -->
         <div id="mobile-nav-dropdown"
-             class="hidden lg:hidden border-t px-3 sm:px-6 py-3 space-y-1.5 shadow-lg"
+             class="hidden xl:hidden border-t px-3 sm:px-6 py-3 space-y-1.5 shadow-lg"
              style="background-color: var(--bg-surface); border-color: var(--border-soft);">
             <a class="mobile-nav-item is-active flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
                data-nav-target="now-in-kyoto" href="#now-in-kyoto" onclick="closeMobileMenu()">
-                <span>Đi ngay lúc này</span>
-                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
-            </a>
-            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
-               data-nav-target="hidden-gems" href="#hidden-gems" onclick="closeMobileMenu()">
-                <span>Góc ít người biết</span>
-                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
-            </a>
-            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
-               data-nav-target="seasons-section" href="#seasons-section" onclick="closeMobileMenu()">
-                <span>Bốn mùa</span>
+                <span>Tiêu điểm</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
             </a>
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
@@ -683,10 +673,20 @@
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
             </a>
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
-               data-nav-target="discover-section" href="#discover-section" onclick="closeMobileMenu()"><span>Khắp Nhật</span></a>
+               data-nav-target="discover-section" href="#discover-section" onclick="closeMobileMenu()"><span>Khám phá</span></a>
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
                data-nav-target="forecast-map-section" href="#forecast-map-section" onclick="closeMobileMenu()">
-                <span>Bản đồ &amp; Lộ trình</span>
+                <span>Bản đồ</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="hidden-gems" href="#hidden-gems" onclick="closeMobileMenu()">
+                <span>Góc khám phá</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="seasons-section" href="#seasons-section" onclick="closeMobileMenu()">
+                <span>Bốn mùa</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
             </a>
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
@@ -709,10 +709,10 @@
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-                        Đi Kyoto đúng mùa, <span class="text-amber-200">né đông &amp; chạm góc bình yên.</span>
+                        Khám phá Kyoto theo mùa, <span class="text-amber-200">chạm góc bình yên.</span>
                     </h1>
                     <p class="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
-                        Tổng hợp gợi ý từ cộng đồng địa phương tại Kyoto dành riêng cho người Việt: điểm đang đẹp ngay lúc này, lộ trình tiện đi và cập nhật thực tế.
+                        Tổng hợp gợi ý địa điểm, trải nghiệm theo mùa, lộ trình tham khảo và một số thông tin hữu ích giúp bạn chuẩn bị chuyến đi Kyoto.
                     </p>
 
                     <!-- THANH TÌM KIẾM TOÀN TRANG (ĐƯA LÊN NGAY ĐẦU) -->
@@ -743,26 +743,20 @@
                             <i data-lucide="book-open" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Chia sẻ cùng cộng đồng</span>
-                            <h2 class="font-bold text-base leading-snug text-inkMain">Cẩm nang đi Kyoto gọn nhẹ</h2>
+                            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Cẩm nang dành cho bạn</span>
+                            <h2 class="font-bold text-base leading-snug text-inkMain">Nhận cẩm nang du hí Kyoto</h2>
                         </div>
                     </div>
-                    <p class="text-xs text-inkMuted mb-2.5">Gợi ý lộ trình, khung giờ ít đông và lưu ý di chuyển. Phần phí 500円 chỉ góp một phần nhỏ duy trì và cập nhật tài liệu cho nhóm.</p>
+                    <p class="text-xs text-inkMuted mb-2.5">Gợi ý lộ trình, địa điểm theo mùa và những lưu ý hữu ích để bạn lên kế hoạch khám phá Kyoto thuận tiện hơn.</p>
                     <form id="lead-magnet-form" class="space-y-2.5" novalidate>
-                        <input type="email" id="user-email" required placeholder="Email của bạn (vd: linh@gmail.com)"
-                               class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2"
-                               style="--tw-ring-color: var(--accent-primary);">
-                        <p id="email-error" class="text-xs text-rose-600 hidden">Vui lòng nhập email hợp lệ.</p>
                         <button type="submit"
                                 class="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
                                 style="background-color: var(--accent-primary);">
-                            <span>Nhận thông tin cẩm nang</span>
+                            <span>Đăng ký nhận cẩm nang</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </form>
-                    <div id="lead-magnet-success" class="hidden mt-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                        Đã ghi nhận! <a id="google-form-direct-link" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Mở Google Form nhận PDF &rarr;</a>
-                    </div>
+                    
                 </div>
             </div>
         </section>
@@ -829,7 +823,7 @@
             </div>
 
             <!-- Thanh tình hình hoa & cảnh sắc (nhóm tự chỉnh nhanh 1 lần/tuần) -->
-            <div class="rounded-2xl border p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+            <div class="rounded-2xl border p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
                 <div class="space-y-1">
                     <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
                         <i data-lucide="calendar-heart" class="w-4 h-4"></i>
@@ -837,7 +831,7 @@
                     </div>
                     <p class="text-xs sm:text-sm text-inkMuted">Thanh trạng thái để nhóm cập nhật nhanh tiến độ hoa nở / tuyết nhẹ mỗi tuần.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs shrink-0">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs min-w-0 xl:shrink-0">
                     <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
                         <span class="block text-inkMuted">Hoa trà (Tsubaki)</span>
                         <span class="font-bold text-emerald-700">● Đang nở rải rác</span>
@@ -853,14 +847,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- DỰ BÁO HOA ANH ĐÀO (tự cập nhật) -->
-        <section id="sakura-box" data-tab="now-in-kyoto" class="rounded-2xl border p-4 space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-            <h2 class="font-bold text-base text-inkMain">🌸 Dự báo hoa anh đào Kyoto</h2>
-            <p id="sakura-text" class="text-sm text-inkMain" aria-live="polite">Đang tải dự báo...</p>
-            <p class="text-xs text-inkMuted">Dự báo chung cho thành phố, có thể thay đổi. Nguồn: Japan Meteorological Corporation, lấy qua <a class="underline" href="https://seasons.kooexperience.com/sakura-forecast.txt" target="_blank" rel="noopener noreferrer">seasons.kooexperience.com</a>.</p>
-        </section>
-
 
         <!-- =====================================================================
              4. KHÁM PHÁ BỐN MÙA (THỨ TỰ XUÂN-HẠ-THU-ĐÔNG + MÔ TẢ Ở DƯỚI TAB)
@@ -1040,17 +1026,12 @@
                         <span>Cộng đồng Việt tại Kyoto</span>
                     </div>
                     <h2 class="text-xl font-bold text-inkMain">Ghi nhận thực tế từ người đi trước</h2>
-                    <p class="text-xs text-inkMuted mt-1">Gửi nhanh trực tiếp trên trang hoặc gắn thẻ <b>#ThaHiKyo</b> trên mạng xã hội — không bắt buộc điền Google Form.</p>
+                    <p class="text-xs text-inkMuted mt-1">Gửi trải nghiệm thật qua biểu mẫu. Nhóm ThaHiKyo sẽ xem xét trước khi đăng.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 shrink-0">
-                    <button onclick="toggleUgcForm()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold cursor-pointer" style="background-color: var(--accent-primary);">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Chia sẻ nhanh
+                    <button type="button" data-form="community" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold cursor-pointer" style="background-color: var(--accent-primary);">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Chia sẻ trải nghiệm
                     </button>
-                    <a id="community-google-form-btn" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold"
-                       style="border-color: var(--accent-primary); color: var(--deep-tone); background-color: var(--accent-soft);">
-                        Gửi kèm ảnh (tùy chọn) <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
                 </div>
             </div>
 
@@ -1108,10 +1089,7 @@
 
     <script>
         lucide.createIcons();
-        const LEAD_GOOGLE_FORM_URL = 'https://docs.google.com/forms';
-        const COMMUNITY_GOOGLE_FORM_URL = 'https://docs.google.com/forms';
-        document.getElementById('google-form-direct-link').href = LEAD_GOOGLE_FORM_URL;
-        document.getElementById('community-google-form-btn').href = COMMUNITY_GOOGLE_FORM_URL;
+        // Google Forms: see the popup script at the end of the page
 
         function trackCustomEvent(name, params = {}) {
             if (typeof gtag === 'function' && GA4_ID !== 'G-XXXXXXXXXX') gtag('event', name, params);
@@ -1150,24 +1128,6 @@
         }
         fetchKyotoWeather();
         setInterval(() => { if (!document.hidden) fetchKyotoWeather(); }, 30 * 60 * 1000);
-
-        // Dự báo hoa anh đào: đọc sakura.json trong repo trước, không có thì gọi thẳng API
-        async function fetchSakura() {
-            const el = document.getElementById('sakura-text');
-            for (const url of ['sakura.json', 'https://seasons.kooexperience.com/api/sakura/forecast']) {
-                try {
-                    const res = await fetch(url);
-                    if (!res.ok) continue;
-                    const data = await res.json();
-                    const k = data.regions.flatMap(r => r.cities).find(c => c.cityName === 'Kyoto');
-                    const d = v => v ? new Date(v).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Tokyo' }) : 'chưa có';
-                    el.textContent = `Bắt đầu nở: ${d(k.bloom.forecast)} · Nở rộ: ${d(k.fullBloom.forecast)}`;
-                    return;
-                } catch (e) { /* thử nguồn tiếp theo */ }
-            }
-            el.textContent = 'Chưa tải được dự báo, bạn xem ở link nguồn bên dưới nhé.';
-        }
-        fetchSakura();
 
         // 2. Dữ liệu 4 mùa (cập nhật ảnh lối đi Nakaragi-no-Michi rõ ràng hơn)
         const seasonsData = {
@@ -1573,15 +1533,6 @@
         }
 
         // Lead magnet form
-        document.getElementById('lead-magnet-form').addEventListener('submit', e => {
-            e.preventDefault();
-            const val = document.getElementById('user-email').value.trim();
-            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-            document.getElementById('email-error').classList.toggle('hidden', valid);
-            if (!valid) return;
-            document.getElementById('lead-magnet-success').classList.remove('hidden');
-            trackCustomEvent('lead_magnet_signup');
-        });
 
 
         // 7. Mobile Menu Dropdown + Scroll-Spy tự sáng theo màu mùa
@@ -1633,7 +1584,7 @@
                 el.classList.toggle('is-active', on);
                 if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
             });
-            // a deep link to something inside a tab (e.g. #sakura-box) still lands on it
+            // a deep link to something inside a tab (e.g. #popular-spots) still lands on it
             const target = id && id !== tab ? document.getElementById(id) : null;
             if (scroll) { if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' }); }
             if (focus) { const h = document.querySelector(`main [data-tab="${tab}"]:not([hidden]) h2, main [data-tab="${tab}"]:not([hidden]) h1`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
@@ -1671,5 +1622,43 @@
     <script defer src="experience/calendar.js"></script>
     <script defer src="experience/date-range.js"></script>
     <script defer src="experience/map.js"></script>
+    <!-- Google Forms popup -->
+    <dialog id="form-modal" aria-labelledby="form-modal-title">
+        <div class="fm-head"><strong id="form-modal-title"></strong><button type="button" id="form-modal-close" aria-label="Đóng">✕</button></div>
+        <p class="fm-note"><span>Thông tin chỉ được gửi khi bạn bấm nút Gửi trong biểu mẫu.</span> <a id="form-modal-link" target="_blank" rel="noopener noreferrer">Mở trong tab mới</a></p>
+        <iframe data-frame="lead" data-src="https://docs.google.com/forms/d/e/1FAIpQLScMJSHb9GCjYyGUXm5CWGyK73-IfNNKJO7WL84bZGuzNxW-pw/viewform?embedded=true" title="Đăng ký nhận cẩm nang" hidden></iframe><iframe data-frame="community" data-src="https://docs.google.com/forms/d/e/1FAIpQLSeEusazqJRUvBn6IfF4tQ55h4kFX_o_Q1U3DD4Dv6FhVlszFA/viewform?embedded=true" title="Chia sẻ trải nghiệm" hidden></iframe>
+    </dialog>
+    <style>
+        #form-modal { width: min(680px, calc(100vw - 16px)); height: min(900px, calc(100dvh - 24px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 1rem; overflow: hidden; background: #fff; color: #24292F; }
+        #form-modal[open] { display: flex; flex-direction: column; }
+        #form-modal::backdrop { background: rgba(0,0,0,.55); }
+        .fm-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .75rem .25rem 1rem; }
+        #form-modal-close { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 999px; border: 1px solid #d0d7de; cursor: pointer; }
+        .fm-note { padding: 0 1rem .5rem; font-size: .75rem; color: #57606A; }
+        .fm-note a { text-decoration: underline; }
+        #form-modal iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+        html:has(#form-modal[open]) { overflow: hidden; }
+        @media (min-width: 1280px) { header .nav-link-item { padding-left: .65rem; padding-right: .65rem; white-space: nowrap; } }
+        #calendar-section div:has(> .cal-pill) { flex-wrap: wrap; }
+    </style>
+    <script>
+    (() => {
+        const modal = document.getElementById('form-modal');
+        function openForm(kind) {
+            modal.querySelectorAll('iframe').forEach(f => {
+                f.hidden = f.dataset.frame !== kind;
+                if (f.hidden) return;
+                if (!f.src) f.src = f.dataset.src; // load only when first opened; keeps typed answers after closing
+                document.getElementById('form-modal-title').textContent = f.title;
+                document.getElementById('form-modal-link').href = f.dataset.src.replace('?embedded=true', '');
+            });
+            modal.showModal();
+            window.trackCustomEvent?.(kind + '_form_open'); // opening is not a submission
+        }
+        document.getElementById('lead-magnet-form').addEventListener('submit', e => { e.preventDefault(); openForm('lead'); });
+        document.querySelector('[data-form="community"]').addEventListener('click', () => openForm('community'));
+        document.getElementById('form-modal-close').addEventListener('click', () => modal.close());
+    })();
+    </script>
 </body>
 </html>

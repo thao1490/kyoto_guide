@@ -26,18 +26,27 @@ const EN = {
     'ThaHiKyo — Tha hồ du hí Kyoto: Cẩm nang bốn mùa, góc đẹp ít người biết và lịch trình gọn gàng cho người Việt.': 'ThaHiKyo — Explore Kyoto your way: a four-season guide, little-known spots and easy itineraries.',
     // header & nav
     'Tha hồ du hí Kyoto': 'Explore Kyoto your way', '· Tha hồ du hí Kyoto': '· Explore Kyoto your way', 'Logo ThaHiKyo': 'ThaHiKyo logo',
-    'Điều hướng chính': 'Main navigation', 'Đi ngay lúc này': 'Go right now', 'Lúc này': 'Now', 'Kyoto bốn mùa': 'Kyoto through the seasons', 'Bốn mùa': 'Seasons',
-    'Góc ít người biết': 'Little-known spots', 'Góc vắng': 'Hidden gems', 'Lịch sự kiện': 'Event calendar', 'Lịch': 'Calendar',
+    'Tiêu điểm': 'Highlights', 'Khám phá Nhật Bản': 'Explore Japan', 'Góc khám phá': 'Discoveries',
+    'Khám phá Kyoto theo mùa,': 'Explore Kyoto through the seasons,', 'chạm góc bình yên.': 'find your quiet corner.',
+    'Tổng hợp gợi ý địa điểm, trải nghiệm theo mùa, lộ trình tham khảo và một số thông tin hữu ích giúp bạn chuẩn bị chuyến đi Kyoto.': 'Places to visit, seasonal experiences, sample routes and useful information to help you prepare for your trip to Kyoto.',
+    'Cẩm nang dành cho bạn': 'A guide for you', 'Nhận cẩm nang du hí Kyoto': 'Get the Kyoto travel guide',
+    'Gợi ý lộ trình, địa điểm theo mùa và những lưu ý hữu ích để bạn lên kế hoạch khám phá Kyoto thuận tiện hơn.': 'Route ideas, seasonal places and useful tips to make planning your Kyoto trip easier.',
+    'Đăng ký nhận cẩm nang': 'Sign up for the guide',
+    'Chia sẻ trải nghiệm': 'Share your experience', 'Gửi trải nghiệm thật qua biểu mẫu. Nhóm ThaHiKyo sẽ xem xét trước khi đăng.': 'Send us a real experience through the form. The ThaHiKyo team reviews it before publishing.',
+    'Thông tin chỉ được gửi khi bạn bấm nút Gửi trong biểu mẫu.': 'Nothing is sent until you press Submit in the form.', 'Mở trong tab mới': 'Open in a new tab', 'Đóng': 'Close',
+    'Khám phá': 'Explore',
+    'Điều hướng chính': 'Main navigation', 'Đi ngay lúc này': 'Go right now', 'Lúc này': 'Now', 'Kyoto bốn mùa': 'Kyoto through the seasons', 'Bốn mùa': 'Four Seasons',
+    'Góc ít người biết': 'Little-known spots', 'Góc vắng': 'Hidden gems', 'Lịch sự kiện': 'Events', 'Lịch': 'Calendar',
     'Khám phá theo mùa khắp Nhật Bản': 'Seasonal discovery across Japan', 'Khắp Nhật': 'Japan', 'Bản đồ & Lộ trình': 'Maps & routes', 'Bản đồ': 'Map',
     'Chia sẻ từ cộng đồng': 'Community tips', 'Cộng đồng': 'Community', 'Thời tiết thực tế tại Kyoto': 'Live weather in Kyoto', 'Mở menu điều hướng': 'Open navigation menu',
     'Ngôn ngữ / Language': 'Language / Ngôn ngữ',
     // hero
-    'Đi Kyoto đúng mùa,': 'Visit Kyoto in the right season,', 'né đông & chạm góc bình yên.': 'skip the crowds & find the quiet corners.',
-    'Tổng hợp gợi ý từ cộng đồng địa phương tại Kyoto dành riêng cho người Việt: điểm đang đẹp ngay lúc này, lộ trình tiện đi và cập nhật thực tế.': 'Tips gathered from the local Vietnamese community in Kyoto: what looks great right now, easy routes and on-the-ground updates.',
+    
+    
     'Tìm địa điểm, hoa, mùa hoặc khu vực tại Kyoto': 'Search places, flowers, seasons or areas in Kyoto', 'Tìm nhanh: hoa trà, Enko-ji, Arashiyama, tuyết...': 'Quick search: camellia, Enko-ji, Arashiyama, snow...',
-    'Chia sẻ cùng cộng đồng': 'Share with the community', 'Cẩm nang đi Kyoto gọn nhẹ': 'A compact Kyoto guide',
-    'Gợi ý lộ trình, khung giờ ít đông và lưu ý di chuyển. Phần phí 500円 chỉ góp một phần nhỏ duy trì và cập nhật tài liệu cho nhóm.': 'Suggested routes, quieter time slots and transport tips. The 500円 fee just helps the team keep the guide maintained and up to date.',
-    'Email của bạn (vd: linh@gmail.com)': 'Your email (e.g. linh@gmail.com)', 'Vui lòng nhập email hợp lệ.': 'Please enter a valid email.', 'Nhận thông tin cẩm nang': 'Get the guide',
+    
+    
+    
     'Đã ghi nhận!': 'Got it!', 'Mở Google Form nhận PDF →': 'Open the Google Form to get the PDF →',
     // now in Kyoto
     'Đang đẹp & ít người biết ngay lúc này': 'Beautiful & little-known right now', 'Hoa trà Tsubaki mùa đông tại Kyoto': 'Winter camellias (tsubaki) in Kyoto', 'Ít người biết': 'Little-known',
@@ -48,8 +57,8 @@ const EN = {
     'Chùa Tenju-an (khu Nanzen-ji)': 'Tenju-an Temple (Nanzen-ji area)', 'Nằm sát ga tàu điện ngầm Keage, đi bộ chỉ 7 phút. Vườn rêu và hồ cá koi yên tĩnh hơn nhiều so với khu trung tâm.': 'Just a 7-minute walk from Keage subway station. The moss garden and koi pond are far calmer than the centre.',
     'Tình hình hoa & lá tuần này': 'Flowers & leaves this week', 'Thanh trạng thái để nhóm cập nhật nhanh tiến độ hoa nở / tuyết nhẹ mỗi tuần.': 'A weekly status bar the team updates with bloom / light-snow progress.',
     'Hoa trà (Tsubaki)': 'Camellia (tsubaki)', '● Đang nở rải rác': '● Scattered blooms', 'Lá đỏ muộn (Momiji)': 'Late autumn leaves (momiji)', '● Cuối mùa': '● End of season',
-    'Tuyết vùng núi Bắc': 'Snow in the northern mountains', '● Chưa dày, dễ đi': '● Still thin, easy going', '🌸 Dự báo hoa anh đào Kyoto': '🌸 Kyoto cherry blossom forecast',
-    'Đang tải dự báo...': 'Loading forecast...', 'Dự báo chung cho thành phố, có thể thay đổi. Nguồn: Japan Meteorological Corporation, lấy qua': 'City-wide forecast, subject to change. Source: Japan Meteorological Corporation, via',
+    'Tuyết vùng núi Bắc': 'Snow in the northern mountains', '● Chưa dày, dễ đi': '● Still thin, easy going', 
+    
     'Chưa tải được dự báo, bạn xem ở link nguồn bên dưới nhé.': 'Could not load the forecast; please check the source link below.',
     // seasons section
     'Khám phá Kyoto qua bốn mùa': 'Kyoto through the four seasons', '🌸 Mùa Xuân': '🌸 Spring', '🌿 Mùa Hạ': '🌿 Summer', '🍁 Mùa Thu': '🍁 Autumn', '❄️ Mùa Đông': '❄️ Winter', '🌸 Xuân': '🌸 Spring', '🌿 Hạ': '🌿 Summer', '🍁 Thu': '🍁 Autumn', '❄️ Đông': '❄️ Winter',
