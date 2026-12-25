@@ -26,6 +26,8 @@ const EN = {
     'ThaHiKyo — Tha hồ du hí Kyoto: Cẩm nang bốn mùa, góc đẹp ít người biết và lịch trình gọn gàng cho người Việt.': 'ThaHiKyo — Explore Kyoto your way: a four-season guide, little-known spots and easy itineraries.',
     // header & nav
     'Tha hồ du hí Kyoto': 'Explore Kyoto your way', '· Tha hồ du hí Kyoto': '· Explore Kyoto your way', 'Logo ThaHiKyo': 'ThaHiKyo logo',
+    'Góc đẹp': 'Photo Spots',
+    'ThaHiKyo là dự án được thực hiện bởi nhóm học viên MBA tại Đại học Doshisha trong khuôn khổ môn học eMarketing.': 'ThaHiKyo is a student project created by a team of MBA students at Doshisha University as part of the eMarketing course.',
     'Tiêu điểm': 'Highlights', 'Khám phá Nhật Bản': 'Explore Japan', 'Góc khám phá': 'Discoveries',
     'Khám phá Kyoto theo mùa,': 'Explore Kyoto through the seasons,', 'chạm góc bình yên.': 'find your quiet corner.',
     'Tổng hợp gợi ý địa điểm, trải nghiệm theo mùa, lộ trình tham khảo và một số thông tin hữu ích giúp bạn chuẩn bị chuyến đi Kyoto.': 'Places to visit, seasonal experiences, sample routes and useful information to help you prepare for your trip to Kyoto.',
@@ -331,6 +333,9 @@ function set(next) {
     if (next === lang && document.readyState !== 'loading' && started) return;
     lang = next;
     try { localStorage.setItem(KEY, lang); } catch { /* private mode */ }
+        // a ?lang= link must not undo this choice on refresh
+        const u = new URL(location.href);
+        if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(history.state, '', u); }
     syncHead();
     walk(document.body);
     if (lang === 'en') mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); else mo.disconnect();

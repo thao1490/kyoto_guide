@@ -38,8 +38,8 @@
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        const GA4_ID = 'G-XXXXXXXXXX';
-        if (GA4_ID !== 'G-XXXXXXXXXX') {
+        const GA4_ID = 'G-B360LTP167';
+        if (GA4_ID) {
             const gaScript = document.createElement('script');
             gaScript.async = true;
             gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
@@ -52,8 +52,7 @@
     <!-- 2. MICROSOFT CLARITY -->
     <script type="text/javascript">
         (function(){
-            const CLARITY_ID = 'CLARITY_PROJECT_ID';
-            if (CLARITY_ID === 'CLARITY_PROJECT_ID') return;
+            const CLARITY_ID = 'zy4kzfh8a1';
             (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", CLARITY_ID);
         })();
     </script>
@@ -1084,7 +1083,7 @@
 
     <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 pt-5 border-t text-xs text-inkMuted flex flex-col sm:flex-row items-center justify-between gap-2" style="border-color: var(--border-soft);">
         <span><b>ThaHiKyo</b> · Tha hồ du hí Kyoto</span>
-        <span>© 2026 ThaHiKyo Community Guide</span>
+        <span class="text-center sm:text-right"><span>© 2026 ThaHiKyo Community Guide</span><span class="block text-[11px] max-w-md">ThaHiKyo là dự án được thực hiện bởi nhóm học viên MBA tại Đại học Doshisha trong khuôn khổ môn học eMarketing.</span></span>
     </footer>
 
     <script>
@@ -1092,9 +1091,25 @@
         // Google Forms: see the popup script at the end of the page
 
         function trackCustomEvent(name, params = {}) {
-            if (typeof gtag === 'function' && GA4_ID !== 'G-XXXXXXXXXX') gtag('event', name, params);
+            if (typeof gtag === 'function') gtag('event', name, params);
             console.log('[ThaHiKyo]', name, params);
         }
+
+        // Usage events. Only fixed labels are sent: never typed text, emails or form contents.
+        document.addEventListener('click', e => {
+            const at = s => e.target.closest?.(s);
+            let el;
+            if ((el = at('[id^="tab-"]'))) trackCustomEvent('season_tab_switch', { season: el.id.slice(4) });
+            if ((el = at('[data-lang]'))) trackCustomEvent('language_change', { language: el.dataset.lang });
+            if ((el = at('.mf-kind'))) trackCustomEvent('map_category_filter', { category: el.dataset.kind });
+            if ((el = at('#map-full [data-when]'))) trackCustomEvent('map_date_select', { period: el.dataset.when });
+            if ((el = at('.mf-list button[data-id], .leaflet-marker-icon'))) trackCustomEvent('map_location_click', { source: el.dataset.id ? 'list' : 'marker' });
+            if ((el = at('a[href^="http"]')) && el.hostname !== location.hostname) trackCustomEvent('external_link_click', { link_domain: el.hostname });
+        }, true);
+        let searchSent = false;   // once per visit, without the search words
+        document.addEventListener('input', e => {
+            if (!searchSent && e.target.matches?.('input[type="search"], input[placeholder^="Tìm"], input[placeholder^="Search"]')) { searchSent = true; trackCustomEvent('site_search'); }
+        }, true);
 
         // 1. Thời tiết thực tế (Open-Meteo API)
         async function fetchKyotoWeather() {
@@ -1421,7 +1436,7 @@
                 btn.style.color = active ? '#FFFFFF' : '#57606A';
             });
             renderSpots(seasonKey);
-            trackCustomEvent('season_tab_switch', { season: seasonKey });
+            
         }
 
         // 5. Community UGC Carousel
@@ -1653,7 +1668,7 @@
                 document.getElementById('form-modal-link').href = f.dataset.src.replace('?embedded=true', '');
             });
             modal.showModal();
-            window.trackCustomEvent?.(kind + '_form_open'); // opening is not a submission
+            window.trackCustomEvent?.((kind === 'lead' ? 'signup' : kind) + '_form_open'); // opening is not a submission
         }
         document.getElementById('lead-magnet-form').addEventListener('submit', e => { e.preventDefault(); openForm('lead'); });
         document.querySelector('[data-form="community"]').addEventListener('click', () => openForm('community'));
