@@ -46,17 +46,35 @@ const KINDS = {
     sakura: { vi: 'Hoa anh đào', en: 'Cherry blossoms', icon: '🌸', color: '#C2185B' },
     koyo: { vi: 'Lá đỏ', en: 'Autumn leaves', icon: '🍁', color: '#B45309' },
     flower: { vi: 'Hoa theo mùa', en: 'Seasonal flowers', icon: '🌼', color: '#7C3AED' },
-    fruit: { vi: 'Hái quả', en: 'Fruit picking', icon: '🍓', color: '#15803D' },
+    fruit: { vi: 'Hái quả', en: 'Fruit picking', icon: '🧺', color: '#15803D' },
 };
+// ---- Icons only: reads existing fields, never changes them ----
+// Small drawings for types that have no suitable emoji
+const svg = body => `<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-.25em">${body}</svg>`;
+const petals = (n, c, r) => Array.from({ length: n }, (_, i) => `<ellipse cx="12" cy="6.5" rx="${r}" ry="5" fill="${c}" transform="rotate(${i * 360 / n} 12 12)"/>`).join('');
+const dots = (pts, c, r) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const PERSIMMON = svg('<ellipse cx="12" cy="14" rx="10" ry="8.5" fill="#F97316"/><path d="M12 8 6 5.5 10 9 8 11.5 12 10 16 11.5 14 9 18 5.5Z" fill="#3F7D20"/><rect x="11" y="3" width="2" height="5" fill="#6B4423"/>');
+const FRUIT_ICON = { Strawberries: '🍓', Persimmons: PERSIMMON, Mikan: '🍊', Grapes: '🍇', 'Japanese pears': '🍐', Peaches: '🍑', Melons: '🍈', Blueberries: '🫐', Cherries: '🍒', Apples: '🍎', Chestnuts: '🌰' };
+// Accept singular/plural and small wording differences; null = not recognised (never guess)
+const FRUIT_ALIAS = { strawberry: 'Strawberries', persimmon: 'Persimmons', mikan: 'Mikan', mandarin: 'Mikan', grape: 'Grapes', 'japanese pear': 'Japanese pears', 'nashi pear': 'Japanese pears', nashi: 'Japanese pears', peach: 'Peaches', melon: 'Melons', blueberry: 'Blueberries', cherry: 'Cherries', apple: 'Apples', chestnut: 'Chestnuts' };
+const fruitKey = label => { const s = String(label).trim().toLowerCase(); return FRUIT_ALIAS[s] || FRUIT_ALIAS[s.replace(/ies$/, 'y')] || FRUIT_ALIAS[s.replace(/es$/, '')] || FRUIT_ALIAS[s.replace(/s$/, '')] || null; };
+const GINKGO = svg('<path d="M12 15C5 14 1 10 3 6c3-3 6-2 9 1 3-3 6-4 9-1 2 4-2 8-9 9Z" fill="#EAB308"/><path d="M12 7v4M12 14v8" stroke="#854D0E" stroke-width="1.6" fill="none"/>');
 const kindLabel = k => tr(KINDS[k].vi, KINDS[k].en);
 /** Seasonal flowers: one icon and colour per flower (the API's type names), so plum, wisteria, iris… differ on the map. */
 const FLOWER_LOOK = {
-    Plum: ['💮', '#DB2777'], Nanohana: ['🌼', '#CA8A04'], Wisteria: ['🪻', '#7C3AED'], Iris: ['🌺', '#4F46E5'], Hydrangea: ['💠', '#2563EB'],
+    Plum: [svg(petals(5, '#DB2777', 4.6) + dots([[12, 12]], '#FDE047', 2.5)), '#DB2777'], Nanohana: ['🌼', '#CA8A04'], Wisteria: [svg(dots([[7, 5], [12, 4], [17, 5], [9, 9.5], [15, 9.5], [12, 13], [10, 16.5], [13.5, 17], [12, 21]], '#7C3AED', 2.6)), '#7C3AED'], Iris: ['⚜️', '#4F46E5'], Hydrangea: [svg(dots([[12, 6], [6.5, 10], [17.5, 10], [12, 12], [8, 16.5], [16, 16.5], [12, 18.5]], '#2563EB', 3.6) + dots([[12, 6], [6.5, 10], [17.5, 10], [12, 12], [8, 16.5], [16, 16.5], [12, 18.5]], '#DBEAFE', 1)), '#2563EB'],
     Lavender: ['🪻', '#9333EA'], Sunflower: ['🌻', '#D97706'], Cosmos: ['🌸', '#E11D74'], Shibazakura: ['🌸', '#EC4899'], Tulip: ['🌷', '#E11D48'],
     Nemophila: ['🔹', '#0284C7'], Lotus: ['🪷', '#DB2777'], 'Spider lily': ['🥀', '#DC2626'],
 };
 /** { icon, color } for an item: its kind's, or its own flower's. */
 const look = it => {
+    if (it.kind === 'fruit') {
+        const f = [...new Set((it.ranges || []).map(r => fruitKey(r.label) || r.label))];
+        const one = f.length === 1 ? f[0] : null;   // several or unknown fruit: neutral basket
+        return { icon: FRUIT_ICON[one] || '🧺', color: one === 'Persimmons' ? '#EA580C' : KINDS.fruit.color };
+    }
+    if (it.kind === 'koyo' && it.leaf === 'ginkgo') return { icon: GINKGO, color: '#CA8A04' };
+    if (it.kind === 'koyo' && it.leaf === 'mixed') return { icon: '🍂', color: KINDS.koyo.color };
     const f = it.kind === 'flower' && FLOWER_LOOK[Object.keys(FLOWER_LOOK).find(n => new RegExp(`\\b${n}\\b`, 'i').test(it.type || '')) || ''];
     return f ? { icon: f[0], color: f[1] } : { icon: KINDS[it.kind].icon, color: KINDS[it.kind].color };
 };
@@ -119,7 +137,7 @@ const PARSE = {
     koyo: c => {
         const m = c.body.match(/Best:\s*(\d+)\/(\d+)\s*→\s*peak\s*(\d+)\/(\d+)\s*→\s*end\s*(\d+)\/(\d+)/i); if (!m) return null;
         const at = (a, b) => iso(forecastYear(+a, +b), +a, +b);
-        return withEstimate({ start: at(m[1], m[2]), peak: at(m[3], m[4]), end: at(m[5], m[6]), stage: (c.body.match(/Forecast:\s*(.+)/) || [])[1] });
+        return withEstimate({ start: at(m[1], m[2]), peak: at(m[3], m[4]), end: at(m[5], m[6]), leaf: (c.body.match(/^- (Maple|Ginkgo|Mixed)\b/m) || [])[1]?.toLowerCase(), stage: (c.body.match(/Forecast:\s*(.+)/) || [])[1] });
     },
     flower: c => {
         const m = c.body.match(/\*\*Peak:\*\*\s*(\d{2})-(\d{2})\s*→\s*(\d{2})-(\d{2})/); if (!m) return null;
