@@ -703,19 +703,19 @@
              2. HERO CÓ ẢNH NỀN KYOTO + THANH TÌM KIẾM TOÀN TRANG
         ====================================================================== -->
         <section id="hero-section" data-tab="now-in-kyoto"
-                 class="relative overflow-hidden rounded-3xl text-white p-5 sm:p-8 lg:p-10 shadow-sm transition-all duration-500 bg-cover bg-center"
+                 class="relative overflow-hidden rounded-3xl text-white px-5 py-8 sm:px-8 sm:py-12 lg:py-16 shadow-sm transition-all duration-500 bg-cover bg-center"
                  style="background-image: linear-gradient(135deg, rgba(36,56,77,0.88) 0%, rgba(59,89,120,0.72) 100%), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80');">
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-7 space-y-4">
+                <div class="lg:col-span-12 w-full max-w-3xl mx-auto space-y-5">
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-                        Khám phá Kyoto theo mùa, <span class="text-amber-200">chạm góc bình yên.</span>
+                        Khám phá Kyoto theo mùa, <span class="text-amber-200 inline-block">chạm góc bình yên.</span>
                     </h1>
-                    <p class="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
-                        Tổng hợp gợi ý địa điểm, trải nghiệm theo mùa, lộ trình tham khảo và một số thông tin hữu ích giúp bạn chuẩn bị chuyến đi Kyoto.
+                    <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+                        Kyoto không chỉ có những điểm đến nổi tiếng. Mỗi khu vực còn có những khu vườn, con phố và góc nhỏ mang vẻ đẹp riêng theo mùa. ThaHiKyo giúp bạn khám phá các địa điểm, tham khảo tuyến đi và tìm cảm hứng cho hành trình của mình.
                     </p>
 
                     <!-- THANH TÌM KIẾM TOÀN TRANG (ĐƯA LÊN NGAY ĐẦU) -->
-                    <div class="pt-1 max-w-lg">
+                    <div class="pt-1">
                         <label for="global-search-input" class="sr-only">Tìm địa điểm, hoa, mùa hoặc khu vực tại Kyoto</label>
                         <div class="relative">
                             <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -734,29 +734,6 @@
                         <div id="global-search-results" class="hidden mt-2 bg-white text-inkMain rounded-2xl shadow-lg border p-3 space-y-2 max-h-64 overflow-y-auto" style="border-color: var(--border-soft);"></div>
                     </div>
                 </div>
-
-                <!-- Cột phải: Nhận cẩm nang gọn gàng -->
-                <div class="lg:col-span-5 rounded-2xl p-5 shadow-md text-inkMain" style="background-color: rgba(255,255,255,0.96);">
-                    <div class="flex items-start gap-2.5 mb-2.5">
-                        <div class="p-2 rounded-xl shrink-0" style="background-color: var(--accent-soft); color: var(--accent-primary);">
-                            <i data-lucide="book-open" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Cẩm nang dành cho bạn</span>
-                            <h2 class="font-bold text-base leading-snug text-inkMain">Nhận cẩm nang du hí Kyoto</h2>
-                        </div>
-                    </div>
-                    <p class="text-xs text-inkMuted mb-2.5">Gợi ý lộ trình, địa điểm theo mùa và những lưu ý hữu ích để bạn lên kế hoạch khám phá Kyoto thuận tiện hơn.</p>
-                    <form id="lead-magnet-form" class="space-y-2.5" novalidate>
-                        <button type="submit"
-                                class="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
-                                style="background-color: var(--accent-primary);">
-                            <span>Đăng ký nhận cẩm nang</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </form>
-                    
-                </div>
             </div>
         </section>
 
@@ -766,85 +743,89 @@
         <section id="now-in-kyoto" data-tab="now-in-kyoto" class="space-y-4">
             <div class="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Gợi ý nổi bật · Tháng 12/2026</p>
-                    <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Đang đẹp &amp; ít người biết ngay lúc này</h2>
+                    <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Gợi ý nổi bật</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-inkMain">Khám phá một nét đẹp khác của Kyoto</h2>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                    <div>
-                        <div class="h-40 overflow-hidden bg-slate-100 relative">
-                            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80" alt="Hoa trà Tsubaki mùa đông tại Kyoto" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-700 text-white">Ít người biết</span>
-                        </div>
-                        <div class="p-4 space-y-1.5">
-                            <h3 class="font-bold text-base text-inkMain">Mùa hoa trà (Tsubaki)</h3>
-                            <p class="text-xs text-inkMuted leading-relaxed">Đầu mùa nở rộ ở các chùa phía Bắc và Sakyo-ku. Rất yên tĩnh, hợp đi buổi sáng trời quang.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4">
-                        <a href="https://tsubaki-fan.com/camellia-trip-list/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Xem danh sách địa điểm hoa trà &rarr;</a>
-                    </div>
+                    <div><figure class="spot-photo m-0"><img src="images/spots/amanohashidate.webp" alt="天橋立 (Amanohashidate)" width="1200" height="675" loading="lazy" class="block w-full h-auto aspect-video object-cover" onerror="this.closest('figure').remove()"></figure><div class="p-4 space-y-1.5"><h3 class="font-bold text-base text-inkMain">天橋立 (Amanohashidate)</h3><p class="text-xs text-inkMuted"><span>Thành phố Miyazu (宮津市)</span></p><p class="text-xs font-medium text-inkMain">⏰ <span>Quanh năm (đặc biệt là Mùa hè &amp; Mùa thu)</span></p><p class="text-xs text-inkMuted leading-relaxed">Ngắm dải cát phủ thông từ đài quan sát hoặc đi bộ dọc bờ biển. Có thể dành riêng một ngày cho khu Miyazu.</p></div></div>
+                    <div class="px-4 pb-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%A9%8B%E7%AB%8B%20%28Amanohashidate%29%20Kyoto%20Japan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps →</a></div>
                 </article>
-
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                    <div>
-                        <div class="h-40 overflow-hidden bg-slate-100 relative">
-                            <img src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=900&q=80" alt="Đền Kifune mùa đông" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-700 text-white">Hot mùa đông</span>
-                        </div>
-                        <div class="p-4 space-y-1.5">
-                            <h3 class="font-bold text-base text-inkMain">Đền Kifune (Bắc Kyoto)</h3>
-                            <p class="text-xs text-inkMuted leading-relaxed">Lạnh hơn trung tâm 2–4°C, đèn lồng đỏ dọc bậc đá cực đẹp nếu gặp hôm có tuyết nhẹ.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Kifune+Shrine+Kyoto" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps chỉ đường &rarr;</a>
-                    </div>
+                    <div><figure class="spot-photo m-0"><img src="images/spots/ine-no-funaya.webp" alt="伊根の舟屋 (Ine no Funaya)" width="1200" height="675" loading="lazy" class="block w-full h-auto aspect-video object-cover" onerror="this.closest('figure').remove()"></figure><div class="p-4 space-y-1.5"><h3 class="font-bold text-base text-inkMain">伊根の舟屋 (Ine no Funaya)</h3><p class="text-xs text-inkMuted"><span>Thị trấn Ine, huyện Yosa (与謝郡伊根町)</span></p><p class="text-xs font-medium text-inkMain">⏰ <span>Quanh năm (đặc biệt là Mùa xuân – Mùa thu)</span></p><p class="text-xs text-inkMuted leading-relaxed">Khám phá làng chài ven vịnh với những ngôi nhà thuyền truyền thống. Tôn trọng đời sống riêng tư vì đây vẫn là khu dân cư đang sinh sống.</p></div></div>
+                    <div class="px-4 pb-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BC%8A%E6%A0%B9%E3%81%AE%E8%88%9F%E5%B1%8B%20%28Ine%20no%20Funaya%29%20Kyoto%20Japan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps →</a></div>
                 </article>
-
                 <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                    <div>
-                        <div class="h-40 overflow-hidden bg-slate-100 relative">
-                            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80" alt="Chùa Tenju-an yên tĩnh gần Nanzen-ji" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-700 text-white">Dễ đi · Ít đông</span>
-                        </div>
-                        <div class="p-4 space-y-1.5">
-                            <h3 class="font-bold text-base text-inkMain">Chùa Tenju-an (khu Nanzen-ji)</h3>
-                            <p class="text-xs text-inkMuted leading-relaxed">Nằm sát ga tàu điện ngầm Keage, đi bộ chỉ 7 phút. Vườn rêu và hồ cá koi yên tĩnh hơn nhiều so với khu trung tâm.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Tenju-an+Temple+Kyoto" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps chỉ đường &rarr;</a>
-                    </div>
+                    <div><figure class="spot-photo m-0"><img src="images/spots/miyama-kayabuki.webp" alt="美山かやぶきの里 (Miyama Kayabuki no Sato)" width="1200" height="675" loading="lazy" class="block w-full h-auto aspect-video object-cover" onerror="this.closest('figure').remove()"></figure><div class="p-4 space-y-1.5"><h3 class="font-bold text-base text-inkMain">美山かやぶきの里 (Miyama Kayabuki no Sato)</h3><p class="text-xs text-inkMuted"><span>Thành phố Nantan (南丹市)</span></p><p class="text-xs font-medium text-inkMain">⏰ <span>Mùa đông (Lễ hội Đèn lồng Tuyết) &amp; Mùa thu</span></p><p class="text-xs text-inkMuted leading-relaxed">Một ngôi làng miền núi với những mái nhà tranh truyền thống. Nên kiểm tra phương tiện công cộng và thời tiết trước khi đi.</p></div></div>
+                    <div class="px-4 pb-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%BE%8E%E5%B1%B1%E3%81%8B%E3%82%84%E3%81%B6%E3%81%8D%E3%81%AE%E9%87%8C%20%28Miyama%20Kayabuki%20no%20Sato%29%20Kyoto%20Japan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps →</a></div>
+                </article>
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                    <div><figure class="spot-photo m-0"><img src="images/spots/byodoin-uji.webp" alt="平等院・宇治川周辺 (Byodo-in &amp; Uji River)" width="1200" height="675" loading="lazy" class="block w-full h-auto aspect-video object-cover" onerror="this.closest('figure').remove()"></figure><div class="p-4 space-y-1.5"><h3 class="font-bold text-base text-inkMain">平等院・宇治川周辺 (Byodo-in &amp; Uji River)</h3><p class="text-xs text-inkMuted"><span>Thành phố Uji (宇治市)</span></p><p class="text-xs font-medium text-inkMain">⏰ <span>Mùa xuân (Tháng 4) &amp; Mùa thu (Tháng 11)</span></p><p class="text-xs text-inkMuted leading-relaxed">Kết hợp tham quan Phượng Hoàng Đường, dạo ven sông Uji và khám phá văn hóa trà của khu vực.</p></div></div>
+                    <div class="px-4 pb-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E7%AD%89%E9%99%A2%E3%83%BB%E5%AE%87%E6%B2%BB%E5%B7%9D%E5%91%A8%E8%BE%BA%20%28Byodo-in%20%26%20Uji%20River%29%20Kyoto%20Japan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps →</a></div>
+                </article>
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                    <div><figure class="spot-photo m-0"><img src="images/spots/maizuru-red-brick.webp" alt="舞鶴赤れんがパーク (Maizuru Red Brick Park)" width="1200" height="675" loading="lazy" class="block w-full h-auto aspect-video object-cover" onerror="this.closest('figure').remove()"></figure><div class="p-4 space-y-1.5"><h3 class="font-bold text-base text-inkMain">舞鶴赤れんがパーク (Maizuru Red Brick Park)</h3><p class="text-xs text-inkMuted"><span>Thành phố Maizuru (舞鶴市)</span></p><p class="text-xs font-medium text-inkMain">⏰ <span>Quanh năm</span></p><p class="text-xs text-inkMuted leading-relaxed">Khám phá các nhà kho gạch đỏ lịch sử và không gian ven cảng ở Maizuru.</p></div></div>
+                    <div class="px-4 pb-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%88%9E%E9%B6%B4%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%91%E3%83%BC%E3%82%AF%20%28Maizuru%20Red%20Brick%20Park%29%20Kyoto%20Japan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps →</a></div>
+                </article>
+                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between shadow-2xs" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                    <div><figure class="spot-photo m-0"><img src="images/spots/wazuka-tea.webp" alt="和束茶畑 (Wazuka Tea Plantations)" width="1200" height="675" loading="lazy" class="block w-full h-auto aspect-video object-cover" onerror="this.closest('figure').remove()"></figure><div class="p-4 space-y-1.5"><h3 class="font-bold text-base text-inkMain">和束茶畑 (Wazuka Tea Plantations)</h3><p class="text-xs text-inkMuted"><span>Thị trấn Wazuka, huyện Soraku (相楽郡和束町)</span></p><p class="text-xs font-medium text-inkMain">⏰ <span>Mùa xuân (thu hoạch trà đầu mùa tháng 5) &amp; Mùa hè</span></p><p class="text-xs text-inkMuted leading-relaxed">Ngắm những đồi chè ở Wazuka. Đây là khu vực sản xuất trà; cần kiểm tra quy định tham quan và đặt trước nếu muốn trải nghiệm tại nông trại.</p></div></div>
+                    <div class="px-4 pb-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%92%8C%E6%9D%9F%E8%8C%B6%E7%95%91%20%28Wazuka%20Tea%20Plantations%29%20Kyoto%20Japan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold underline" style="color: var(--accent-primary);">Mở Google Maps →</a></div>
                 </article>
             </div>
 
-            <!-- Thanh tình hình hoa & cảnh sắc (nhóm tự chỉnh nhanh 1 lần/tuần) -->
-            <div class="rounded-2xl border p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-                <div class="space-y-1">
+            <!-- KYOTO TUẦN NÀY: khối độc lập, có thể xoá từ đây đến "HẾT KYOTO TUẦN NÀY". Cập nhật tay: ngày + data-until -->
+            <div id="kyoto-week" class="rounded-2xl border p-4 sm:p-5 space-y-3" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
                         <i data-lucide="calendar-heart" class="w-4 h-4"></i>
-                        <span>Tình hình hoa &amp; lá tuần này</span>
+                        <span>Kyoto tuần này</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-inkMuted">Thanh trạng thái để nhóm cập nhật nhanh tiến độ hoa nở / tuyết nhẹ mỗi tuần.</p>
+                    <span class="text-[11px] text-inkMuted" data-until="2027-01-04T00:00:00+09:00">Cập nhật: 27/12/2026</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs min-w-0 xl:shrink-0">
-                    <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                        <span class="block text-inkMuted">Hoa trà (Tsubaki)</span>
-                        <span class="font-bold text-emerald-700">● Đang nở rải rác</span>
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                    <div class="lg:col-span-3 border-l-4 pl-4 space-y-2 self-center" data-until="2027-01-04T00:00:00+09:00" style="border-color: var(--accent-primary);">
+                        <h3 class="text-lg sm:text-xl font-bold text-inkMain leading-snug">Khép lại năm cũ, chậm rãi đón năm mới</h3>
+                        <p class="text-sm text-inkMuted leading-relaxed">Tuần này Kyoto bước qua giao thừa. Đây là dịp nhiều người đi lễ đền chùa, nên hãy chọn giờ vắng nếu bạn thích không gian yên tĩnh.</p>
+                        <p class="text-sm text-inkMain leading-relaxed" data-until="2027-01-01T05:00:00+09:00">✨ <span>Một nét riêng của đêm 31/12: người dân đến đền Yasaka xin lửa thiêng mang về, gọi là Okera Mairi.</span> <a class="text-[11px] text-inkMuted hover:underline" href="https://souda-kyoto.jp/event/detail/okeramairi.html" target="_blank" rel="noopener noreferrer">Souda Kyoto</a></p>
                     </div>
-                    <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                        <span class="block text-inkMuted">Lá đỏ muộn (Momiji)</span>
-                        <span class="font-bold text-amber-700">● Cuối mùa</span>
+                    <div class="week-side lg:col-span-2 flex flex-col justify-center gap-2.5 text-xs">
+                    <div class="flex gap-3 p-3 rounded-xl border" data-until="2027-01-01T06:00:00+09:00" style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <i data-lucide="train-front" class="w-5 h-5 shrink-0" style="color: var(--accent-primary);"></i>
+                        <div class="space-y-0.5 min-w-0">
+                            <p class="font-bold text-inkMain">Mẹo đi lại đêm giao thừa</p>
+                            <p class="text-inkMuted leading-relaxed">Xe buýt và tàu điện ngầm thành phố không chạy xuyên đêm. Tuyến Keihan có chạy xuyên đêm.</p>
+                            <p class="text-[11px] text-inkMuted"><span>Nguồn:</span> <a class="hover:underline font-semibold" href="https://ja.kyoto.travel/news/format.php?id=459" target="_blank" rel="noopener noreferrer">Kyoto City Tourism</a></p>
+                        </div>
                     </div>
-                    <div class="px-3.5 py-2 rounded-xl border" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                        <span class="block text-inkMuted">Tuyết vùng núi Bắc</span>
-                        <span class="font-bold text-sky-700">● Chưa dày, dễ đi</span>
+                    <div class="flex gap-3 p-3 rounded-xl border" id="week-weather" hidden style="background-color: var(--bg-main); border-color: var(--border-soft);">
+                        <i data-lucide="thermometer" class="w-5 h-5 shrink-0" style="color: var(--accent-primary);"></i>
+                        <div class="space-y-0.5 min-w-0">
+                            <p class="font-bold text-inkMain">Nhiệt độ hiện tại</p>
+                            <p class="text-inkMuted leading-relaxed"><b id="week-temp" class="text-base text-inkMain"></b> <span>Số đo lúc này, không phải dự báo.</span></p>
+                            <p class="text-[11px] text-inkMuted"><span>Nguồn:</span> <a class="hover:underline font-semibold" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+                        </div>
+                    </div>
                     </div>
                 </div>
+                <p id="week-empty" class="text-xs text-inkMuted" hidden>Chưa có thông tin mới đã được kiểm chứng cho tuần này.</p>
             </div>
+            <script>
+                (() => {
+                    const box = document.getElementById('kyoto-week'), temp = document.getElementById('kyoto-temp');
+                    box.querySelectorAll('[data-until]').forEach(e => { if (Date.now() > Date.parse(e.dataset.until)) e.hidden = true; });
+                    const sync = () => {
+                        const v = temp.textContent.trim();
+                        document.getElementById('week-temp').textContent = v;
+                        document.getElementById('week-weather').hidden = !/\d/.test(v);
+                        document.getElementById('week-empty').hidden = !!box.querySelector('[data-until]:not([hidden])');
+                    };
+                    new MutationObserver(sync).observe(temp, { childList: true, characterData: true, subtree: true });
+                    sync();
+                })();
+            </script>
+            <!-- HẾT KYOTO TUẦN NÀY -->
         </section>
 
         <!-- =====================================================================
@@ -1343,7 +1324,7 @@
             document.getElementById('zone-detail-card').innerHTML = `
                 <div class="space-y-4">
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Tuyến đi gợi ý tiện &amp; né đông</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Tuyến đi gợi ý</span>
                         <h3 class="text-lg font-bold text-inkMain mt-0.5">${z.name}</h3>
                     </div>
                     <ol class="space-y-2">
@@ -1367,6 +1348,20 @@
             `;
         }
 
+        // "Góc đẹp": fixed editorial lists (source: ThaHiKyo_Content_Master_FINAL_v4.xlsx)
+        const PHOTO_SPOTS_SLOW = [
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/genko-an.webp\" alt=\"源光庵 (Genko-an)\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">源光庵 (Genko-an)</h3><p class=\"text-xs text-inkMuted\"><span>Quận Kita (北区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Mùa thu (Tháng 11)</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Hai ô cửa sổ tròn và vuông tạo khung nhìn rất đặc trưng cho khu vườn; kết hợp câu chuyện lịch sử của trần nhà. Phù hợp với người thích kiến trúc, thiền và nhiếp ảnh.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E6%BA%90%E5%85%89%E5%BA%B5%20%28Genko-an%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>",
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/shoden-ji.webp\" alt=\"正伝寺 (Shoden-ji)\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">正伝寺 (Shoden-ji)</h3><p class=\"text-xs text-inkMuted\"><span>Quận Kita (北区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Quanh năm (đặc biệt mùa thu)</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Vườn khô sử dụng núi Hiei làm cảnh nền; có trần lịch sử và không gian tĩnh, khác với các điểm ngắm cảnh phổ biến.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E6%AD%A3%E4%BC%9D%E5%AF%BA%20%28Shoden-ji%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>",
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/shosei-en.webp\" alt=\"渉成園 (枳殻邸) (Shosei-en Garden)\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">渉成園 (枳殻邸) (Shosei-en Garden)</h3><p class=\"text-xs text-inkMuted\"><span>Quận Shimogyo (下京区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Mùa xuân &amp; mùa thu (theo file nhóm)</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Vườn dạo bộ có ao, cầu, trà thất và cảnh quan thay đổi theo mùa; vị trí thuận tiện gần Kyoto Station.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%89%E6%88%90%E5%9C%92%20%28%E6%9E%B3%E6%AE%BB%E9%82%B8%29%20%28Shosei-en%20Garden%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>",
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/jizo-in.webp\" alt=\"地蔵院 (竹の寺) (Jizo-in / Bamboo Temple)\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">地蔵院 (竹の寺) (Jizo-in / Bamboo Temple)</h3><p class=\"text-xs text-inkMuted\"><span>Quận Nishikyo (西京区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Quanh năm</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Lối vào rợp tre và vườn rêu tạo trải nghiệm ngắn, xanh và yên tĩnh ở phía tây Kyoto.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%9C%B0%E8%94%B5%E9%99%A2%20%28%E7%AB%B9%E3%81%AE%E5%AF%BA%29%20%28Jizo-in%20/%20Bamboo%20Temple%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>"
+];
+        const PHOTO_SPOTS_FEATURED = [
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/ruriko-in.webp\" alt=\"Ruriko-in\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">Ruriko-in</h3><p class=\"text-xs text-inkMuted\"><span>瑠璃光院 (Ruriko-in)</span> · <span>Quận Sakyo (左京区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Mùa xuân (Tháng 5–6) &amp; Mùa thu (Tháng 11)</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Ngôi chùa mở cửa theo mùa nổi tiếng với hình ảnh lá phong phản chiếu như gương trên mặt bàn sơn mài. Chỉ mở cửa trong các đợt tham quan đặc biệt vào mùa xuân/thu.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E7%91%A0%E7%92%83%E5%85%89%E9%99%A2%20%28Ruriko-in%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>",
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/daigo-ji.webp\" alt=\"Daigo-ji\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">Daigo-ji</h3><p class=\"text-xs text-inkMuted\"><span>醍醐寺 (Daigo-ji)</span> · <span>Quận Fushimi (伏見区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Mùa xuân (Tháng 4) &amp; Mùa thu (Tháng 11)</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Quần thể chùa Di sản Thế giới UNESCO nổi bật với vườn Sanbo-in và ngôi chùa tháp gỗ cổ nhất Kyoto (năm 951), nhưng yên tĩnh hơn hẳn các quận trung tâm.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E9%86%8D%E9%86%90%E5%AF%BA%20%28Daigo-ji%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>",
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/shogunzuka-seiryuden.webp\" alt=\"Shogunzuka Seiryuden\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">Shogunzuka Seiryuden</h3><p class=\"text-xs text-inkMuted\"><span>将軍塚青龍殿 (Shogunzuka Seiryuden)</span> · <span>Quận Higashiyama (東山区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Mùa thu (Tháng 11) &amp; Quanh năm</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Đài quan sát bằng gỗ trên cao thuộc núi Higashiyama, mang đến tầm nhìn toàn cảnh thành phố và có quán trà bằng kính yên tĩnh.</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%86%E8%BB%8D%E5%A1%9A%E9%9D%92%E9%BE%8D%E6%AE%BF%20%28Shogunzuka%20Seiryuden%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>",
+                "<article class=\"rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs\" style=\"background-color: var(--bg-surface); border-color: var(--border-soft);\">\n                    <div><figure class=\"spot-photo m-0\"><img src=\"images/spots/myoshin-ji-taizo-in.webp\" alt=\"Myoshin-ji Taizo-in\" width=\"1200\" height=\"675\" loading=\"lazy\" class=\"block w-full h-auto aspect-video object-cover\" onerror=\"this.closest('figure').remove()\"></figure><div class=\"p-4 space-y-1.5\"><h3 class=\"font-bold text-base text-inkMain\">Myoshin-ji Taizo-in</h3><p class=\"text-xs text-inkMuted\"><span>妙心寺退蔵院 (Myoshin-ji Taizo-in)</span> · <span>Quận Ukyo (右京区)</span></p><p class=\"text-xs font-medium text-inkMain\">⏰ <span>Mùa xuân (anh đào rủ tháng 4) &amp; Mùa thu (Tháng 11)</span></p><p class=\"text-xs text-inkMuted leading-relaxed\">Tiểu viện nằm trong quần thể Thiền tông lớn nhất Nhật Bản, sở hữu khu vườn cổ điển \"Motonobu-no-Niwa\" và vườn dạo bộ hiện đại \"Yoko-en\".</p></div></div>\n                    <div class=\"px-4 pb-4\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%A6%99%E5%BF%83%E5%AF%BA%E9%80%80%E8%94%B5%E9%99%A2%20%28Myoshin-ji%20Taizo-in%29%20Kyoto%20Japan\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs font-semibold underline\" style=\"color: var(--accent-primary);\">Mở Google Maps →</a></div>\n                </article>"
+];
+
         function renderSpots(seasonKey) {
             const data = seasonsData[seasonKey];
             document.getElementById('spotlight-label').textContent = data.spotlightLabel;
@@ -1387,39 +1382,8 @@
             hiddenGrid.innerHTML = '';
             popularGrid.innerHTML = '';
 
-            data.spots.forEach(s => {
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery)}`;
-                const isHidden = s.type === 'hidden';
-                const card = document.createElement('article');
-                card.className = 'rounded-3xl border overflow-hidden flex flex-col justify-between shadow-2xs';
-                card.style.backgroundColor = 'var(--bg-surface)';
-                card.style.borderColor = 'var(--border-soft)';
-                card.innerHTML = `
-                    <div>
-                        <div class="relative h-48 overflow-hidden bg-slate-100">
-                            <img src="${s.image}" alt="${s.name}" class="w-full h-full object-cover">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold ${isHidden ? 'text-white' : 'bg-white text-inkMain'}"
-                                  style="${isHidden ? 'background-color: var(--deep-tone);' : ''}">${s.badge}</span>
-                        </div>
-                        <div class="p-4 sm:p-5 space-y-2.5">
-                            <h3 class="font-bold text-lg text-inkMain">${s.name}</h3>
-                            <div class="flex flex-wrap gap-2 text-xs">
-                                <span class="px-2.5 py-0.5 rounded-lg font-medium ${s.statusColor}">${s.status}</span>
-                                <span class="px-2.5 py-0.5 rounded-lg border" style="background-color: var(--bg-main); border-color: var(--border-soft);">⏰ ${s.bestTime}</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${s.description}</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 pb-4">
-                        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
-                           class="w-full py-2.5 rounded-xl border font-semibold text-xs text-center block"
-                           style="border-color: var(--accent-primary); background-color: var(--accent-soft); color: var(--deep-tone);">
-                            Mở Google Maps xem độ đông &amp; đường đi
-                        </a>
-                    </div>
-                `;
-                (isHidden ? hiddenGrid : popularGrid).appendChild(card);
-            });
+            hiddenGrid.innerHTML = PHOTO_SPOTS_SLOW.join('');
+            popularGrid.innerHTML = PHOTO_SPOTS_FEATURED.join('');
             lucide.createIcons();
         }
 
@@ -1670,7 +1634,7 @@
             modal.showModal();
             window.trackCustomEvent?.((kind === 'lead' ? 'signup' : kind) + '_form_open'); // opening is not a submission
         }
-        document.getElementById('lead-magnet-form').addEventListener('submit', e => { e.preventDefault(); openForm('lead'); });
+        document.getElementById('lead-magnet-form')?.addEventListener('submit', e => { e.preventDefault(); openForm('lead'); });
         document.querySelector('[data-form="community"]').addEventListener('click', () => openForm('community'));
         document.getElementById('form-modal-close').addEventListener('click', () => modal.close());
     })();
