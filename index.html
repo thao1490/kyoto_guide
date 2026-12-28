@@ -583,6 +583,8 @@
         .fx-preview pre { white-space: pre-wrap; font-size: 11px; color: #A7F3D0; margin: 0; }
 
         @media (prefers-reduced-motion: reduce) { .fx-prompt { animation: none; } }
+        /* 8 menu items: tighter spacing so the header stays on one row */
+        @media (min-width: 1280px) and (max-width: 1439px) { #desktop-nav { gap: 1px !important; } #desktop-nav .nav-link-item { padding-left: .45rem !important; padding-right: .45rem !important; } }
     </style>
 </head>
 <body class="antialiased pb-20">
@@ -628,6 +630,7 @@
                 <a class="nav-link-item" data-nav-target="hidden-gems" href="#hidden-gems" title="Góc đẹp">Góc đẹp</a>
                 <a class="nav-link-item" data-nav-target="seasons-section" href="#seasons-section" title="Bốn mùa">Bốn mùa</a>
                 <a class="nav-link-item" data-nav-target="community-section" href="#community-section" title="Cộng đồng">Cộng đồng</a>
+                <a class="nav-link-item" data-nav-target="about-section" href="#about-section" title="Về ThaHiKyo">Về ThaHiKyo</a>
             </nav>
 
             <!-- Cụm phải: Thời tiết thực tế + Nút menu dropdown cho mobile/tablet -->
@@ -691,6 +694,11 @@
             <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
                data-nav-target="community-section" href="#community-section" onclick="closeMobileMenu()">
                 <span>Cộng đồng</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+            </a>
+            <a class="mobile-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-sm text-inkMain"
+               data-nav-target="about-section" href="#about-section" onclick="closeMobileMenu()">
+                <span>Về ThaHiKyo</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
             </a>
         </div>
@@ -1015,50 +1023,22 @@
                 </div>
             </div>
 
-            <div id="ugc-form-container" class="hidden p-4 rounded-2xl border space-y-3" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                <form id="ugc-quick-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <input type="text" id="ugc-location" required placeholder="Địa điểm (vd: Enko-ji...)" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                    <select id="ugc-status" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                        <option value="Khá vắng, dễ chụp ảnh">Khá vắng, dễ chụp ảnh</option>
-                        <option value="Màu lá / hoa đang đẹp">Màu lá / hoa đang đẹp</option>
-                        <option value="Bắt đầu đông, nên đi sớm">Bắt đầu đông, nên đi sớm</option>
-                        <option value="Rất đông khách tham quan">Rất đông khách tham quan</option>
-                    </select>
-                    <div class="flex gap-2">
-                        <input type="text" id="ugc-author" placeholder="Tên bạn" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white">
-                        <button type="submit" class="px-4 py-2 text-white text-sm font-semibold rounded-xl cursor-pointer shrink-0" style="background-color: var(--deep-tone);">Đăng</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="ugc-filter-chips">
-                    <button type="button" onclick="setUgcFilter('all')" data-ugc-filter="all" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Tất cả</button>
-                    <button type="button" onclick="setUgcFilter('vắng')" data-ugc-filter="vắng" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Khá vắng</button>
-                    <button type="button" onclick="setUgcFilter('đẹp')" data-ugc-filter="đẹp" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Cảnh đẹp</button>
-                    <button type="button" onclick="setUgcFilter('đông')" data-ugc-filter="đông" class="ugc-filter-chip px-3 py-1 rounded-full text-xs cursor-pointer">Lưu ý đông</button>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span id="ugc-page-indicator" class="text-xs text-inkMuted"></span>
-                    <button type="button" id="ugc-prev-btn" onclick="slideUgcCards(-1)" class="px-3 py-1.5 rounded-xl border text-xs font-semibold bg-white disabled:opacity-40 cursor-pointer">← Trước</button>
-                    <button type="button" id="ugc-next-btn" onclick="slideUgcCards(1)" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white disabled:opacity-40 cursor-pointer" style="background-color: var(--accent-primary);">Tiếp →</button>
-                </div>
-            </div>
-
             <div class="relative flex items-center gap-2 sm:gap-3">
                 <button type="button" id="ugc-left-arrow" onclick="slideUgcCards(-1)" aria-label="Xem chia sẻ trước"
-                        class="w-10 h-10 rounded-full border bg-white shadow-xs flex items-center justify-center shrink-0 disabled:opacity-35 cursor-pointer hover:bg-slate-50 transition"
+                        class="absolute sm:static -left-2 top-24 z-10 w-10 h-10 rounded-full border bg-white shadow-xs flex items-center justify-center shrink-0 disabled:opacity-35 cursor-pointer hover:bg-slate-50 transition"
                         style="border-color: var(--border-soft); color: var(--deep-tone);">
                     <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
-                <div id="ugc-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 min-w-0"></div>
+                <div id="ugc-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 flex-1 min-w-0 items-start"></div>
                 <button type="button" id="ugc-right-arrow" onclick="slideUgcCards(1)" aria-label="Xem chia sẻ tiếp theo"
-                        class="w-10 h-10 rounded-full border bg-white shadow-xs flex items-center justify-center shrink-0 disabled:opacity-35 cursor-pointer hover:bg-slate-50 transition"
+                        class="absolute sm:static -right-2 top-24 z-10 w-10 h-10 rounded-full border bg-white shadow-xs flex items-center justify-center shrink-0 disabled:opacity-35 cursor-pointer hover:bg-slate-50 transition"
                         style="border-color: var(--border-soft); color: var(--deep-tone);">
                     <i data-lucide="chevron-right" class="w-5 h-5"></i>
                 </button>
             </div>
         </section>
+
+        <section id="about-section" data-tab="about-section" class="rounded-3xl border p-5 sm:p-7 space-y-5" style="background-color: var(--bg-surface); border-color: var(--border-soft);"></section>
 
     </main>
 
@@ -1404,72 +1384,7 @@
         }
 
         // 5. Community UGC Carousel
-        let ugcPosts = [
-            { location: 'Chùa Enko-ji', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Khu vườn nhìn từ phòng thiền rất yên tĩnh, đi sớm cực thích.', author: 'Minh Anh', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80' },
-            { location: 'Khu vực Arashiyama', status: 'Bắt đầu đông, nên đi sớm', badgeClass: 'bg-amber-100 text-amber-800', note: 'Tuyến chính đông từ giữa sáng, đi lên phía sau thoáng hơn hẳn.', author: 'Hoàng Nam', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80' },
-            { location: 'Đền Kifune', status: 'Màu lá / hoa đang đẹp', badgeClass: 'bg-sky-100 text-sky-800', note: 'Đường lên núi lạnh hơn trung tâm, bậc thang đèn lồng rất đẹp.', author: 'Thu Thảo', image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=800&q=80' },
-            { location: 'Làng cổ Ohara', status: 'Khá vắng, dễ chụp ảnh', badgeClass: 'bg-emerald-100 text-emerald-800', note: 'Không khí vùng núi phía Bắc nhẹ nhàng, rất hợp đi chậm.', author: 'Lan Phương', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80' }
-        ];
-        let ugcStartIndex = 0;
-        let ugcActiveFilter = 'all';
-
-        function getFilteredUgc() {
-            return ugcPosts.filter(i => ugcActiveFilter === 'all' || i.status.toLowerCase().includes(ugcActiveFilter));
-        }
-
-        function renderUgcFeed() {
-            const perPage = window.innerWidth < 768 ? 1 : 3;
-            const list = getFilteredUgc();
-            const maxStart = Math.max(0, list.length - perPage);
-            ugcStartIndex = Math.min(maxStart, Math.max(0, ugcStartIndex));
-            const slice = list.slice(ugcStartIndex, ugcStartIndex + perPage);
-
-            document.querySelectorAll('.ugc-filter-chip').forEach(b => {
-                const active = b.getAttribute('data-ugc-filter') === ugcActiveFilter;
-                b.style.backgroundColor = active ? 'var(--deep-tone)' : '#FFFFFF';
-                b.style.color = active ? '#FFFFFF' : '#57606A';
-                b.style.border = '1px solid var(--border-soft)';
-            });
-
-            document.getElementById('ugc-page-indicator').textContent = list.length ? `${ugcStartIndex+1}–${Math.min(ugcStartIndex+perPage, list.length)} / ${list.length}` : '0 thẻ';
-            const atStart = ugcStartIndex <= 0;
-            const atEnd = ugcStartIndex >= maxStart;
-            document.getElementById('ugc-prev-btn').disabled = atStart;
-            document.getElementById('ugc-next-btn').disabled = atEnd;
-            const leftArr = document.getElementById('ugc-left-arrow');
-            const rightArr = document.getElementById('ugc-right-arrow');
-            if (leftArr) leftArr.disabled = atStart;
-            if (rightArr) rightArr.disabled = atEnd;
-
-            document.getElementById('ugc-feed').innerHTML = slice.map(item => `
-                <article class="rounded-2xl border overflow-hidden flex flex-col justify-between" style="background-color: var(--bg-main); border-color: var(--border-soft);">
-                    <div>
-                        <img src="${item.image}" alt="${item.location}" class="w-full h-36 object-cover bg-slate-100">
-                        <div class="p-4 space-y-2">
-                            <h3 class="font-bold text-sm text-inkMain">${item.location}</h3>
-                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium ${item.badgeClass}">${item.status}</span>
-                            <p class="text-xs text-inkMuted">"${item.note}"</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-3 flex items-center gap-1.5 text-[11px] text-inkMuted">
-                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                        <span>${item.author}</span>
-                    </div>
-                </article>
-            `).join('');
-            lucide.createIcons();
-        }
-        function slideUgcCards(step) { ugcStartIndex += step; renderUgcFeed(); }
-        function setUgcFilter(f) { ugcActiveFilter = f; ugcStartIndex = 0; renderUgcFeed(); }
-        function toggleUgcForm() { document.getElementById('ugc-form-container').classList.toggle('hidden'); }
-        document.getElementById('ugc-quick-form').addEventListener('submit', e => {
-            e.preventDefault();
-            const loc = document.getElementById('ugc-location').value.trim();
-            const status = document.getElementById('ugc-status').value;
-            const author = document.getElementById('ugc-author').value.trim() || 'Thành viên';
-            ugcPosts.unshift({ location: loc, status, badgeClass: 'bg-sky-100 text-sky-800', note: 'Chia sẻ mới từ cộng đồng ThaHiKyo.', author, image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80' });
-            ugcActiveFilter = 'all'; ugcStartIndex = 0; renderUgcFeed(); e.target.reset(); toggleUgcForm();
-        });
+        let ugcPosts = [];   // filled by community.js so search keeps working
 
         // 6. Global Search (tìm xuyên suốt cả địa điểm 4 mùa + bài cộng đồng)
         function runGlobalSearch() {
@@ -1546,7 +1461,7 @@
         });
 
         // Tabs: the header nav shows one section at a time; the URL #hash says which (shareable, back/forward work).
-        const TABS = ['now-in-kyoto', 'seasons-section', 'hidden-gems', 'calendar-section', 'discover-section', 'forecast-map-section', 'community-section'];
+        const TABS = ['now-in-kyoto', 'seasons-section', 'hidden-gems', 'calendar-section', 'discover-section', 'forecast-map-section', 'community-section', 'about-section'];
         function setHeaderVar() { document.documentElement.style.setProperty('--header-h', document.querySelector('header').offsetHeight + 'px'); }
         setHeaderVar(); window.addEventListener('resize', setHeaderVar, { passive: true });
         /** Tab that owns an id (a tab id itself, or any element inside a tab's blocks). */
@@ -1587,7 +1502,7 @@
         // Init mặc định
         switchSeason('winter');
         selectZone('higashiyama');
-        renderUgcFeed();
+        
     </script>
     <script src="i18n.js"></script>
     <script src="experience/mcp-client.js"></script>
@@ -1639,5 +1554,7 @@
         document.getElementById('form-modal-close').addEventListener('click', () => modal.close());
     })();
     </script>
+    <script src="community.js"></script>
+    <script src="details.js"></script>
 </body>
 </html>

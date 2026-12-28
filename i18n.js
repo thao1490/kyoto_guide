@@ -92,6 +92,8 @@ const EN = {
     "Gợi ý nổi bật": "Featured picks",
     "Khám phá một nét đẹp khác của Kyoto": "Discover another side of Kyoto",
     "Ảnh minh họa tạm: vườn đá Ryoan-ji, không phải Shoden-ji": "Temporary illustration: Ryoan-ji rock garden, not Shoden-ji",
+    'Xem thêm': 'Read more', 'Thu gọn': 'Show less', 'Chưa có bài chia sẻ nào. Hãy là người đầu tiên kể về chuyến đi của bạn!': 'No stories yet. Be the first to share your trip!', 'Chưa tải được bài chia sẻ. Bạn thử tải lại trang nhé.': 'Could not load the stories. Please reload the page.',
+    'Về ThaHiKyo': 'About Us',
     'Tiêu điểm': 'Highlights', 'Khám phá Nhật Bản': 'Explore Japan', 'Góc khám phá': 'Discoveries',
     'Khám phá Kyoto theo mùa,': "Explore Kyoto through the seasons", 'chạm góc bình yên.': "and find your own quiet corner.",
     'Tổng hợp gợi ý địa điểm, trải nghiệm theo mùa, lộ trình tham khảo và một số thông tin hữu ích giúp bạn chuẩn bị chuyến đi Kyoto.': 'Places to visit, seasonal experiences, sample routes and useful information to help you prepare for your trip to Kyoto.',
