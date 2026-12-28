@@ -1,0 +1,62 @@
+[
+  {
+    "id": "community-001",
+    "place": "Kinkaku-ji – Chùa Vàng",
+    "area": "Kyoto",
+    "author": "Thảo",
+    "title": "Một khung cảnh mùa đông khó quên ở Chùa Vàng",
+    "review": "Có lẽ đây là một trong những khung cảnh Kyoto mà mình nhớ nhất. Mình đến đây vào mùa đông năm ngoái, đúng hôm tuyết rơi. Ngôi chùa vàng nổi bật giữa khung cảnh trắng xóa, nhìn vừa đẹp vừa có cảm giác rất yên bình. Bình thường Kinkaku-ji đã đẹp rồi, nhưng khi có tuyết thì đúng là một vẻ đẹp rất khác!",
+    "image": "images/community/community-001-kinkakuji.jpg",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "community-002",
+    "place": "Shinnyo-do",
+    "area": "Kyoto",
+    "author": "Lucy",
+    "title": "Sắc lá đỏ rực rỡ cuối tháng 11",
+    "review": "Mình ghé Shinnyo-do vào cuối tháng 11 năm nay và thật sự bất ngờ vì lá đỏ ở đây đẹp quá. Những tán cây đỏ rực xen lẫn sắc vàng, tạo nên một khung cảnh rất ấn tượng. Mình thích cảm giác nơi này khá nhẹ nhàng, không cần đi đâu vội, chỉ cần thong thả ngắm cảnh và chụp vài tấm ảnh là đã thấy vui rồi.",
+    "image": "images/community/community-002-shinnyodo.jpg",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "community-003",
+    "place": "Kiyomizu-dera",
+    "area": "Kyoto",
+    "author": "Minion",
+    "title": "Một ngày ngắm hoa anh đào ở Kiyomizu-dera",
+    "review": "Kyoto vào mùa sakura lúc nào cũng có sức hút riêng. Mình rất thích khung cảnh hoa anh đào ở Kiyomizu-dera, đặc biệt khi những cánh hoa nở rộ quanh khuôn viên chùa. Vừa được ngắm hoa, vừa có thể nhìn ra khung cảnh Kyoto từ trên cao. Nếu có dịp đến Kyoto vào mùa xuân, đây chắc chắn là một nơi đáng để ghé thăm.",
+    "image": "images/community/community-003-kiyomizudera.jpg",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "community-004",
+    "place": "Maruyama Park",
+    "area": "Kyoto",
+    "author": "Minh Anh",
+    "title": "Dạo chơi giữa sắc thu ở Maruyama Park",
+    "review": "Một trong những điều mình thích nhất ở mùa thu Kyoto là chỉ cần đi dạo trong công viên cũng có thể bắt gặp rất nhiều góc đẹp. Ở Maruyama Park, lá đỏ và lá vàng tạo nên những mảng màu rất dễ chịu. Đây là nơi mình nghĩ phù hợp để đi dạo chậm rãi, nghỉ chân một chút và tận hưởng không khí mùa thu.",
+    "image": "images/community/community-004-maruyamapark.jpeg",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "community-005",
+    "place": "Ine no Funaya",
+    "area": "Kyoto Prefecture",
+    "author": "Thảo",
+    "title": "Một chuyến đi đáng nhớ đến Ine",
+    "review": "Mình từng có dịp đến Ine và rất thích không khí yên bình ở đây. Những ngôi nhà thuyền nằm dọc theo mặt biển tạo nên khung cảnh rất đặc biệt, khác hẳn với Kyoto mà mọi người thường biết đến. Mình thích nhất là cảm giác được đi dạo ven biển, ngắm những ngôi nhà nhỏ và tận hưởng một nhịp sống chậm hơn.",
+    "image": "images/community/community-005-ine-funaya.jpeg",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "community-006",
+    "place": "Mount Hiei",
+    "area": "Kyoto / Shiga",
+    "author": "Lucy",
+    "title": "Một chuyến hiking thú vị ở Mount Hiei",
+    "review": "Chuyến đi Mount Hiei năm ngoái là một trải nghiệm khá đáng nhớ với mình. Mình chọn hiking lên núi thay vì đi cáp treo. Đường đi có những đoạn hơi mất sức, nhưng khi lên đến khu vực chùa trên núi thì cảm giác rất xứng đáng. Đây cũng là khu vực mà nhiều người thường đến bằng cáp treo. Nếu thích thiên nhiên và muốn thử một trải nghiệm khác ngoài việc tham quan trong thành phố, bạn có thể cân nhắc chuyến đi này.",
+    "image": "images/community/community-006-mount-hiei.JPG",
+    "date": "2026-12-28"
+  }
+]
