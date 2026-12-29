@@ -227,6 +227,7 @@ const PLACES = [
   ]
  }
 ];
+const LOC = {"Amanohashidate": ["Miyazu, Kyoto", "Miyazu City, Kyoto Prefecture"], "Ine no Funaya": ["Ine, Kyoto", "Ine, Kyoto Prefecture"], "Miyama": ["Nantan, Kyoto", "Nantan City, Kyoto Prefecture"], "Byodo-in": ["Uji, Kyoto", "Uji City, Kyoto Prefecture"], "Maizuru": ["Maizuru, Kyoto", "Maizuru City, Kyoto Prefecture"], "Wazuka": ["Wazuka, Kyoto", "Wazuka, Kyoto Prefecture"], "Genko-an": ["Kita, Kyoto", "Kita Ward, Kyoto"], "Shoden-ji": ["Kita, Kyoto", "Kita Ward, Kyoto"], "Shosei-en": ["Shimogyo, Kyoto", "Shimogyo Ward, Kyoto"], "Jizo-in": ["Nishikyo, Kyoto", "Nishikyo Ward, Kyoto"], "Ruriko-in": ["Sakyo, Kyoto", "Sakyo Ward, Kyoto"], "Daigo-ji": ["Fushimi, Kyoto", "Fushimi Ward, Kyoto"], "Shogunzuka": ["Yamashina, Kyoto", "Yamashina Ward, Kyoto"], "Taizo-in": ["Ukyo, Kyoto", "Ukyo Ward, Kyoto"]};   // [Vietnamese, English]
 const CHECKED = '28/12/2026';
 const L = () => (window.THK_I18N?.lang === 'en' ? 1 : 0);
 const t = (vi, en) => [vi, en][L()];
@@ -245,9 +246,9 @@ function open(card, d) {
     const close = el('button', 'float-right text-xs font-semibold border rounded-full px-3 py-1 cursor-pointer', t('Đóng ✕', 'Close ✕'));
     close.type = 'button'; close.onclick = () => dlg.close();
     const meta = [...card.querySelectorAll('h3 ~ p')];   // card text is already in the chosen language: area, season, description
-    const [area, season, intro] = [meta[0], meta[1], meta[2]].map(p => p?.textContent.replace('⏰', '').trim() || '');
+    const [, season, intro] = [meta[0], meta[1], meta[2]].map(p => p?.textContent.replace('⏰', '').trim() || '');
     box.append(close, el('h3', 'font-bold text-lg pr-20', card.querySelector('h3').textContent));
-    row(t('Vị trí', 'Location'), area);
+    row(t('Vị trí', 'Location'), LOC[d.key][L()]);
     row(t('Giới thiệu & điểm nổi bật', 'Introduction & highlights'), `${intro} ${d.hi[L()]}`);
     row(t('Mùa gợi ý', 'Recommended season'), season);
     row(t('Ga / trạm gần nhất', 'Nearest station or stop'), `${d.stop} — ${t('theo ghi chép của nhóm, chưa xác minh', 'from team notes, not verified')}`);
@@ -288,8 +289,15 @@ const ABOUT = [
 ];
 function renderAbout() {
     const box = document.getElementById('about-section');
-    box.replaceChildren(...ABOUT.map(([vi, en, ...paras], i) => { const s = el('div', 'space-y-1.5'); s.append(el(i ? 'h3' : 'h2', `font-bold text-inkMain ${i ? 'text-base' : 'text-xl'}`, t(vi, en)), ...paras.map(p => el('p', 'text-sm text-inkMuted leading-relaxed max-w-3xl', p[L()]))); return s; }),
-        el('p', 'text-sm font-semibold text-inkMain', t('Cảm ơn bạn đã ghé thăm ThaHiKyo!', 'Thank you for visiting ThaHiKyo!')));
+    const grid = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-4');
+    const sections = ABOUT.map(([vi, en, ...paras], i) => {
+        const s = el('div', i ? 'rounded-2xl border p-4 sm:p-5 space-y-2' : 'text-center max-w-2xl mx-auto space-y-2 pb-1');
+        if (i) s.style.cssText = 'background-color: var(--bg-main); border-color: var(--border-soft)';
+        s.append(el(i ? 'h3' : 'h2', `font-bold text-inkMain ${i ? 'text-base' : 'text-xl'}`, t(vi, en)), ...paras.map(p => el('p', 'text-sm text-inkMuted leading-relaxed', p[L()])));
+        return s;
+    });
+    grid.append(...sections.slice(1));
+    box.replaceChildren(sections[0], grid, el('p', 'text-center text-sm font-semibold text-inkMain', t('Cảm ơn bạn đã ghé thăm ThaHiKyo!', 'Thank you for visiting ThaHiKyo!')));
 }
 
 renderAbout(); addButtons();
